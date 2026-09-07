@@ -1,0 +1,26 @@
+# Binaries
+server
+jadwal-sholat-api
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# macOS
+.DS_Store
+
+# Temporary & Log files
+cookies.txt
+*.log
+
+# Fly.io
+.fly/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo

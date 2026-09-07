@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1101",
+    "lokasi": "KAB. ACEH SELATAN",
+    "provinsi": "ACEH",
+    "lat": 2.9845,
+    "lng": 97.3503,
+    "elevation": 10.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3171",
+    "lokasi": "KOTA JAKARTA PUSAT",
+    "provinsi": "DKI JAKARTA",
+    "lat": -6.1862,
+    "lng": 106.8340,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3204",
+    "lokasi": "KAB. BANDUNG",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.0253,
+    "lng": 107.5258,
+    "elevation": 725.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3217",
+    "lokasi": "KAB. BANDUNG BARAT",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.8407,
+    "lng": 107.4586,
+    "elevation": 700.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3273",
+    "lokasi": "KOTA BANDUNG",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.9218,
+    "lng": 107.6062,
+    "elevation": 710.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3471",
+    "lokasi": "KOTA YOGYAKARTA",
+    "provinsi": "DI YOGYAKARTA",
+    "lat": -7.8039,
+    "lng": 110.3621,
+    "elevation": 113.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "7371",
+    "lokasi": "KOTA MAKASSAR",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.1354,
+    "lng": 119.4238,
+    "elevation": 10.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "9171",
+    "lokasi": "KOTA JAYAPURA",
+    "provinsi": "PAPUA",
+    "lat": -2.5337,
+    "lng": 140.7181,
+    "elevation": 10.0,
+    "timezone": "Asia/Jayapura"
+  }
+]

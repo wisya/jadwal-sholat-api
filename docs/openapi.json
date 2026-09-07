@@ -1,0 +1,442 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Jadwal Sholat API",
+    "description": "API jadwal sholat dengan metode perhitungan Kementerian Agama RI (SIHAT). Dibuat menggunakan Go, sangat ringan, dan tanpa *external dependency*.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "{scheme}://{host}/api/v1",
+      "description": "Current Server",
+      "variables": {
+        "scheme": {
+          "default": "https",
+          "enum": ["http", "https"]
+        },
+        "host": {
+          "default": "jadwal-sholat-api.fly.dev"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "General",
+      "description": "Informasi dasar API"
+    },
+    {
+      "name": "Kota",
+      "description": "Endpoint pencarian dan data kota"
+    },
+    {
+      "name": "Jadwal",
+      "description": "Endpoint perhitungan jadwal sholat harian dan bulanan"
+    }
+  ],
+  "paths": {
+    "/sholat": {
+      "get": {
+        "tags": ["General"],
+        "summary": "Informasi Metadata API",
+        "description": "Mengembalikan informasi dasar mengenai API dan metode yang digunakan.",
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "desc": "API jadwal sholat dengan perhitungan metode Kemenag RI",
+                    "lang": "Indonesia",
+                    "method": "Kemenag RI (SIHAT)",
+                    "name": "Jadwal Sholat API",
+                    "parameters": {
+                      "ashar": "Syafi'i (shadow factor 1)",
+                      "dhuha": "+4.5°",
+                      "ihtiyati": "+2 menit",
+                      "isya": "-18°",
+                      "subuh": "-20°"
+                    },
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sholat/kota/semua": {
+      "get": {
+        "tags": ["Kota"],
+        "summary": "Daftar Semua Kota",
+        "description": "Mengembalikan daftar semua kota/kabupaten yang tersedia di database internal.",
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": [
+                    {
+                      "id": "3171",
+                      "lokasi": "KOTA JAKARTA PUSAT"
+                    },
+                    {
+                      "id": "3273",
+                      "lokasi": "KOTA BANDUNG"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sholat/kota/cari/{keyword}": {
+      "get": {
+        "tags": ["Kota"],
+        "summary": "Cari Kota",
+        "description": "Mencari kota berdasarkan nama (minimal 3 karakter).",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Kata kunci pencarian (misal: jakarta)",
+            "example": "jakarta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": [
+                    {
+                      "id": "3171",
+                      "lokasi": "KOTA JAKARTA PUSAT"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Keyword kurang dari 3 karakter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": false,
+                  "message": "Keyword minimal 3 karakter."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kota tidak ditemukan"
+          }
+        }
+      }
+    },
+    "/sholat/kota/{id}": {
+      "get": {
+        "tags": ["Kota"],
+        "summary": "Detail Kota",
+        "description": "Mendapatkan data kota spesifik berdasarkan ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "3171"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "3171",
+                    "lokasi": "KOTA JAKARTA PUSAT"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sholat/jadwal/{id}/today": {
+      "get": {
+        "tags": ["Jadwal"],
+        "summary": "Jadwal Hari Ini",
+        "description": "Mendapatkan jadwal sholat hari ini untuk kota tertentu sesuai zona waktunya.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "3171"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "3171",
+                    "lokasi": "KOTA JAKARTA PUSAT",
+                    "provinsi": "DKI JAKARTA",
+                    "koordinat": {
+                      "lat": -6.1862,
+                      "lng": 106.834
+                    },
+                    "jadwal": {
+                      "tanggal": "Kamis, 16/07/2026",
+                      "imsak": "04:34",
+                      "subuh": "04:44",
+                      "terbit": "06:03",
+                      "dhuha": "06:30",
+                      "dzuhur": "12:01",
+                      "ashar": "15:23",
+                      "maghrib": "17:54",
+                      "isya": "19:08"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sholat/jadwal/{id}/{period}": {
+      "get": {
+        "tags": ["Jadwal"],
+        "summary": "Jadwal Harian/Bulanan",
+        "description": "Mendapatkan jadwal sholat harian (YYYY-MM-DD) atau bulanan (YYYY-MM).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "3171"
+          },
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Format YYYY-MM-DD (Harian) atau YYYY-MM (Bulanan)",
+            "example": "2026-07-16"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "3171",
+                    "lokasi": "KOTA JAKARTA PUSAT",
+                    "provinsi": "DKI JAKARTA",
+                    "koordinat": {
+                      "lat": -6.1862,
+                      "lng": 106.834
+                    },
+                    "jadwal": {
+                      "tanggal": "Kamis, 16/07/2026",
+                      "imsak": "04:34",
+                      "subuh": "04:44",
+                      "terbit": "06:03",
+                      "dhuha": "06:30",
+                      "dzuhur": "12:01",
+                      "ashar": "15:23",
+                      "maghrib": "17:54",
+                      "isya": "19:08"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sholat/jadwal/koordinat": {
+      "get": {
+        "tags": ["Jadwal"],
+        "summary": "Jadwal Berdasarkan Koordinat",
+        "description": "Menghitung jadwal sholat berdasarkan koordinat lintang, bujur, dan elevasi manapun di dunia.",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "float"
+            },
+            "description": "Latitude (Lintang, -90 hingga 90)",
+            "example": -7.7956
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "float"
+            },
+            "description": "Longitude (Bujur, -180 hingga 180)",
+            "example": 110.3695
+          },
+          {
+            "name": "elev",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "format": "float",
+              "default": 0
+            },
+            "description": "Ketinggian tempat/elevasi di atas permukaan laut (meter, misal 710 untuk Bandung)",
+            "example": 710
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Asia/Jakarta"
+            },
+            "description": "Timezone (misal: Asia/Jakarta, Asia/Makassar, Asia/Jayapura)",
+            "example": "Asia/Jakarta"
+          },
+          {
+            "name": "tanggal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tanggal (YYYY-MM-DD). Default: Hari ini",
+            "example": "2026-07-16"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "koordinat",
+                    "lokasi": "Lat: -7.795600, Lng: 110.369500",
+                    "provinsi": "N/A",
+                    "koordinat": {
+                      "lat": -7.7956,
+                      "lng": 110.3695
+                    },
+                    "jadwal": {
+                      "tanggal": "Kamis, 16/07/2026",
+                      "imsak": "04:22",
+                      "subuh": "04:32",
+                      "terbit": "05:49",
+                      "dhuha": "06:17",
+                      "dzuhur": "11:47",
+                      "ashar": "15:08",
+                      "maghrib": "17:40",
+                      "isya": "18:54"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "APIResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
