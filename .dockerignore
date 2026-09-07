@@ -1,0 +1,28 @@
+# Fly.io
+.fly/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Binary
+server
+jadwal-sholat-api
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tools (tidak perlu di-deploy)
+tools/
