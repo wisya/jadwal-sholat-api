@@ -49,9 +49,6 @@ func TestCityCoverage(t *testing.T) {
 		} else if !strings.HasPrefix(c.Lokasi, "KAB. ") {
 			t.Errorf("invalid name %q", c.Lokasi)
 		}
-		if (c.Elevation == 0) != (added && c.ID != "3191") {
-			t.Errorf("unexpected elevation fallback %s", c.ID)
-		}
 		if c.Provinsi == "" || c.Lat < -11.5 || c.Lat > 6.5 || c.Lng < 94 || c.Lng > 141.1 || c.Elevation < -100 || c.Elevation > 4900 {
 			t.Errorf("invalid location %+v", c)
 		}
@@ -119,5 +116,40 @@ func TestSIHATMapping(t *testing.T) {
 	}
 	if matched != 517 || len(byName) != 522 {
 		t.Fatalf("locations %d, SIHAT %d", len(byName), matched)
+	}
+}
+
+func TestElevationSamples(t *testing.T) {
+	f, err := os.Open("../docs/elevasi-glo30.csv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	rows, err := csv.NewReader(f).ReadAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cities []struct {
+		ID        string
+		Lat, Lng  float64
+		Elevation *float64
+	}
+	if err = json.Unmarshal(data.CitiesJSON, &cities); err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != len(cities)+1 {
+		t.Fatal("incomplete elevation data")
+	}
+	for i, c := range cities {
+		row := rows[i+1]
+		if row[0] != c.ID || c.Elevation == nil {
+			t.Fatalf("missing sample for %s", c.ID)
+		}
+		for col, want := range map[int]float64{2: c.Lat, 3: c.Lng, 5: *c.Elevation} {
+			value, err := strconv.ParseFloat(row[col], 64)
+			if err != nil || value != want {
+				t.Errorf("%s: mismatch in column %s", c.ID, rows[0][col])
+			}
+		}
 	}
 }
