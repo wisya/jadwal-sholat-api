@@ -1,10 +1,11 @@
 package model
 
-// City merepresentasikan satu kabupaten/kota.
+// City merepresentasikan satu lokasi jadwal.
 type City struct {
-	ID       string  `json:"id"`
-	Lokasi   string  `json:"lokasi"`
-	Provinsi string  `json:"provinsi"`
+	Alias     string  `json:"alias,omitempty"`
+	ID        string  `json:"id"`
+	Lokasi    string  `json:"lokasi"`
+	Provinsi  string  `json:"provinsi"`
 	Lat       float64 `json:"lat"`
 	Lng       float64 `json:"lng"`
 	Elevation float64 `json:"elevation"`
@@ -32,11 +33,11 @@ type Jadwal struct {
 
 // JadwalResult untuk jadwal harian (1 hari) atau bulanan.
 type JadwalResult struct {
-	ID        string            `json:"id"`
-	Lokasi    string            `json:"lokasi"`
-	Provinsi  string            `json:"provinsi"`
-	Koordinat Koordinat         `json:"koordinat"`
-	Jadwal    any               `json:"jadwal"` // Jadwal (harian) atau map[string]Jadwal (bulanan)
+	ID        string    `json:"id"`
+	Lokasi    string    `json:"lokasi"`
+	Provinsi  string    `json:"provinsi"`
+	Koordinat Koordinat `json:"koordinat"`
+	Jadwal    any       `json:"jadwal"` // Jadwal (harian) atau map[string]Jadwal (bulanan)
 }
 
 // Koordinat lokasi.

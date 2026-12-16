@@ -17,6 +17,7 @@ var sampleCitiesJSON = []byte(`[
   {
     "id": "3273",
     "lokasi": "KOTA BANDUNG",
+    "alias": "NAMA LAMA",
     "provinsi": "JAWA BARAT",
     "lat": -6.9218,
     "lng": 107.6062,
@@ -41,6 +42,9 @@ func TestInitAndGetCities(t *testing.T) {
 		t.Errorf("GetCityByID 3171 failed, got %+v", city)
 	}
 
+	if found := SearchCities("nama lama"); len(found) != 1 || found[0].ID != "3273" || found[0].Lokasi != "KOTA BANDUNG" {
+		t.Fatalf("alias lookup: %+v", found)
+	}
 	searchResults := SearchCities("bandung")
 	if len(searchResults) != 1 || searchResults[0].ID != "3273" {
 		t.Errorf("SearchCities 'bandung' failed, got %+v", searchResults)

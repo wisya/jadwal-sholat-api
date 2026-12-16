@@ -1,4 +1,4 @@
-"""Konversi snapshot SQL wilayah ke JSON tanpa mengeksekusi SQL."""
+"""Gabungkan titik SIHAT dengan ID, elevasi dan zona waktu wilayah."""
 import csv
 import hashlib
 import json
@@ -7,42 +7,65 @@ import sys
 
 SHA256 = "98287d5f1e4000ae1df3f97b3c47cccb52ba7562f81096594bd6c0a15d078572"
 ZONES = {7: "Asia/Jakarta", 8: "Asia/Makassar", 9: "Asia/Jayapura"}
-# Titik rujukan sebelum perluasan data, agar jadwal lama tetap sama.
-LEGACY = {
-    "1101": (2.9845, 97.3503, 10.0),
-    "3171": (-6.1862, 106.8340, 8.0),
-    "3204": (-7.0253, 107.5258, 725.0),
-    "3217": (-6.8407, 107.4586, 700.0),
-    "3273": (-6.9218, 107.6062, 710.0),
-    "3471": (-7.8039, 110.3621, 113.0),
-    "7371": (-5.1354, 119.4238, 10.0),
-    "9171": (-2.5337, 140.7181, 10.0),
+# Elevasi lokal yang dipakai sejak versi awal.
+LEGACY = {"1101": 10, "3171": 8, "3204": 725, "3217": 700,
+          "3273": 710, "3471": 113, "7371": 10, "9171": 10}
+
+# ID internal API untuk titik SIHAT tanpa kode administratif yang setara.
+EXTRA = {
+    "PULAU TAMBELAN KAB. BINTAN": ("2191", 7),
+    "PEKAJANG KAB. LINGGA": ("2192", 7),
+    "PULAU SERASAN KAB. NATUNA": ("2193", 7),
+    "PULAU MIDAI KAB. NATUNA": ("2194", 7),
+    "PULAU LAUT KAB. NATUNA": ("2195", 7),
+    "KOTA JAKARTA": ("3191", 7),
+    "KOTA SOFIFI": ("8291", 9),
+    "KAB. YAPEN WAROPEN": ("9191", 9),
 }
+JAKARTA = {"3171", "3172", "3173", "3174", "3175"}
+MAPPING = Path(__file__).resolve().parents[1] / "docs" / "pemetaan-sihat.csv"
 
 
 def convert(raw):
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Checksum sumber berbeda. Periksa versi dan format SQL.")
-    provinces = {}
-    cities = {}
+    base = {}
     for line in raw.decode().splitlines():
         if not line.startswith("('"):
             continue
-        # Ambil tujuh kolom pertama. Abaikan poligon dan statistik.
         prefix = line[1:].split(",", 7)
         fields = next(csv.reader([",".join(prefix[:7])], quotechar="'", escapechar="\\"))
-        code, name, _, lat, lng, elevation, offset = fields
-        name = name.upper()
-        if "." not in code:
-            provinces[code] = {"31": "DKI JAKARTA", "34": "DI YOGYAKARTA"}.get(code, name)
-            continue
-        key = code.replace(".", "")
-        name = name.replace("ADMINISTRASI ", "").replace("KABUPATEN ", "KAB. ")
-        point = (round(float(lat), 6), round(float(lng), 6), float(elevation))
-        lat, lng, elevation = LEGACY.get(key, point)
-        cities[key] = dict(id=key, lokasi=name, provinsi=provinces[key[:2]],
-                           lat=lat, lng=lng, elevation=elevation, timezone=ZONES[int(offset)])
-    if len(provinces) != 38 or len(cities) != 514 or not LEGACY.keys() <= cities.keys():
+        code, _, _, _, _, elevation, offset = fields
+        if "." in code:
+            key = code.replace(".", "")
+            base[key] = (float(LEGACY.get(key, elevation)), int(offset))
+
+    with MAPPING.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    jakarta, = [r for r in rows if r["nama_sihat"] == "KOTA JAKARTA"]
+    cities = {}
+    for row in rows:
+        key = row["id"]
+        point = jakarta if key in JAKARTA else row
+        name = row["nama_api"] if key in JAKARTA else point["nama_sihat"]
+        if key:
+            elevation, offset = base[key]
+        else:
+            key, offset = EXTRA[name]
+            elevation = 0.0
+        if key in JAKARTA or key == "3191":
+            elevation = base["3171"][0]
+        if key in cities or not name or not point["provinsi_sihat"]:
+            raise ValueError(f"Pemetaan tidak valid untuk {key}")
+        city = dict(id=key, lokasi=name, provinsi=point["provinsi_sihat"],
+                    lat=float(point["lat_sihat"]), lng=float(point["lng_sihat"]),
+                    elevation=elevation, timezone=ZONES[offset])
+        if row["nama_api"] and row["nama_api"] != name:
+            city["alias"] = row["nama_api"]
+        cities[key] = city
+
+    extra_ids = {key for key, _ in EXTRA.values()}
+    if len(base) != 514 or base.keys() & extra_ids or cities.keys() != base.keys() | extra_ids:
         raise ValueError("Cakupan wilayah tidak lengkap")
     return [cities[key] for key in sorted(cities)]
 

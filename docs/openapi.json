@@ -76,7 +76,7 @@
       "get": {
         "tags": ["Kota"],
         "summary": "Daftar Semua Kota",
-        "description": "Mengembalikan daftar semua kota/kabupaten yang tersedia di database internal.",
+        "description": "517 lokasi SIHAT dan 5 ID kompatibilitas Jakarta. Gunakan ID dari daftar ini untuk meminta jadwal.",
         "responses": {
           "200": {
             "description": "Berhasil",
@@ -109,7 +109,7 @@
       "get": {
         "tags": ["Kota"],
         "summary": "Cari Kota",
-        "description": "Mencari kota berdasarkan nama (minimal 3 karakter).",
+        "description": "Mencari lokasi berdasarkan nama SIHAT atau alias lokal (minimal 3 karakter).",
         "parameters": [
           {
             "name": "keyword",
@@ -246,18 +246,18 @@
                     "lokasi": "KOTA JAKARTA PUSAT",
                     "provinsi": "DKI JAKARTA",
                     "koordinat": {
-                      "lat": -6.1862,
-                      "lng": 106.834
+                      "lat": -6.1700889,
+                      "lng": 106.83105
                     },
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:34",
                       "subuh": "04:44",
-                      "terbit": "06:03",
-                      "dhuha": "06:30",
-                      "dzuhur": "12:01",
-                      "ashar": "15:23",
-                      "maghrib": "17:54",
+                      "terbit": "06:02",
+                      "dhuha": "06:29",
+                      "dzuhur": "12:00",
+                      "ashar": "15:22",
+                      "maghrib": "17:55",
                       "isya": "19:08"
                     }
                   }
@@ -323,18 +323,18 @@
                     "lokasi": "KOTA JAKARTA PUSAT",
                     "provinsi": "DKI JAKARTA",
                     "koordinat": {
-                      "lat": -6.1862,
-                      "lng": 106.834
+                      "lat": -6.1700889,
+                      "lng": 106.83105
                     },
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:34",
                       "subuh": "04:44",
-                      "terbit": "06:03",
-                      "dhuha": "06:30",
-                      "dzuhur": "12:01",
-                      "ashar": "15:23",
-                      "maghrib": "17:54",
+                      "terbit": "06:02",
+                      "dhuha": "06:29",
+                      "dzuhur": "12:00",
+                      "ashar": "15:22",
+                      "maghrib": "17:55",
                       "isya": "19:08"
                     }
                   }

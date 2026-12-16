@@ -135,3 +135,14 @@ Ekstrak audit-sihat-2026.zip di luar repositori. Berkas jan, year, holdout, high
 ```sh
 SIHAT_SAMPLE=/tmp/audit/jan.json go test -count=1 -tags audit -run '^TestHorizon$' -v ./internal/calculation
 ```
+
+## Sesudah migrasi data SIHAT
+
+Angka di bagian sebelumnya memakai data lokal sebelum migrasi (commit df7d35e). Setelah migrasi, nama, provinsi dan koordinat seluruh 517 lokasi SIHAT diperiksa terhadap respons Januari 2026. ID 3171 sampai 3175 memakai acuan 3191 dan dikeluarkan dari agregat untuk mencegah penghitungan ganda. Seluruh 522 ID diuji melalui HTTP dengan kedua metode.
+
+| Metode API | Nilai dibandingkan | Rerata absolut (menit) | Sama persis | Maksimum absolut (menit) |
+|---|---:|---:|---:|---:|
+| default | 128.216 | 1,1102 | 11,33% | 6 |
+| mixed | 128.216 | 0,1887 | 86,27% | 5 |
+
+Ini pengukuran Januari saja. Waktu dihitung lokal dengan elevasi yang dijelaskan di README. Data Kemenag tidak memuat elevasi. Karena itu, kecocokan koordinat tidak menjamin jadwal identik.

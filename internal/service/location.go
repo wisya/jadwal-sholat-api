@@ -31,6 +31,9 @@ func InitCities(jsonData []byte) error {
 		searchNames = make([]string, len(cities))
 		for i := range cities {
 			searchNames[i] = strings.ToUpper(cities[i].Lokasi)
+			if cities[i].Alias != "" {
+				searchNames[i] += "\x00" + strings.ToUpper(cities[i].Alias)
+			}
 			cityMap[cities[i].ID] = &cities[i]
 			allCitiesShort[i] = model.CityShort{ID: cities[i].ID, Lokasi: cities[i].Lokasi}
 		}
