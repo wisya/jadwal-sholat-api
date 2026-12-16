@@ -2,11 +2,14 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
+	"math"
 	"net/http"
 	"regexp"
 	"strconv"
 	"time"
 
+	"github.com/wisya/jadwal-sholat-api/internal/config"
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 	"github.com/wisya/jadwal-sholat-api/internal/service"
 )
@@ -106,9 +109,15 @@ func SearchCities(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func todayCacheControl(now time.Time) string {
+	midnight := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, now.Location())
+	seconds := min(3600, int(midnight.Sub(now)/time.Second))
+	return "public, max-age=" + strconv.Itoa(seconds)
+}
+
 func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	result, err := service.GetJadwalHariIni(id)
+	result, now, err := service.GetJadwalHariIni(id)
 
 	if err != nil {
 		writeJSON(w, http.StatusNotFound, model.APIResponse{
@@ -118,7 +127,7 @@ func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Cache-Control", "public, max-age=3600")
+	w.Header().Set("Cache-Control", todayCacheControl(now))
 	writeJSON(w, http.StatusOK, model.APIResponse{
 		Status:  true,
 		Message: "success",
@@ -147,7 +156,11 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err != nil {
-		writeJSON(w, http.StatusNotFound, model.APIResponse{
+		status := http.StatusNotFound
+		if errors.Is(err, service.ErrInvalidPeriod) {
+			status = http.StatusBadRequest
+		}
+		writeJSON(w, status, model.APIResponse{
 			Status:  false,
 			Message: err.Error(),
 		})
@@ -163,11 +176,12 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
-	latStr := r.URL.Query().Get("lat")
-	lngStr := r.URL.Query().Get("lng")
-	tzStr := r.URL.Query().Get("tz")
-	elevStr := r.URL.Query().Get("elev")
-	dateStr := r.URL.Query().Get("tanggal")
+	q := r.URL.Query()
+	latStr := q.Get("lat")
+	lngStr := q.Get("lng")
+	tzStr := q.Get("tz")
+	elevStr := q.Get("elev")
+	dateStr := q.Get("tanggal")
 
 	if latStr == "" || lngStr == "" {
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
@@ -179,7 +193,7 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 
 	lat, err1 := strconv.ParseFloat(latStr, 64)
 	lng, err2 := strconv.ParseFloat(lngStr, 64)
-	if err1 != nil || err2 != nil {
+	if err1 != nil || err2 != nil || math.IsNaN(lat) || math.IsNaN(lng) {
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
 			Status:  false,
 			Message: "Format lat/lng tidak valid.",
@@ -205,7 +219,7 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 	var elev float64
 	if elevStr != "" {
 		if parsedElev, err := strconv.ParseFloat(elevStr, 64); err == nil {
-			if parsedElev < -500 || parsedElev > 9000 {
+			if math.IsNaN(parsedElev) || parsedElev < -500 || parsedElev > 9000 {
 				writeJSON(w, http.StatusBadRequest, model.APIResponse{
 					Status:  false,
 					Message: "Elevasi harus berada dalam rentang -500 hingga 9000 meter.",
@@ -225,11 +239,19 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 	if tzStr == "" {
 		tzStr = "Asia/Jakarta" // Default
 	}
+	offset, ok := config.TimezoneOffset[tzStr]
+	if !ok {
+		writeJSON(w, http.StatusBadRequest, model.APIResponse{Status: false, Message: "Zona waktu tidak valid."})
+		return
+	}
+	cacheControl := "public, max-age=3600"
 	if dateStr == "" {
-		dateStr = time.Now().Format("2006-01-02") // Default hari ini
+		now := service.LocalTime(time.Now(), offset)
+		dateStr = now.Format(time.DateOnly)
+		cacheControl = todayCacheControl(now)
 	}
 
-	result, err := service.GetJadwalByKoordinat(lat, lng, elev, tzStr, dateStr)
+	result, err := service.GetJadwalByKoordinat(lat, lng, elev, offset, dateStr)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
 			Status:  false,
@@ -238,7 +260,7 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Cache-Control", "public, max-age=3600")
+	w.Header().Set("Cache-Control", cacheControl)
 	writeJSON(w, http.StatusOK, model.APIResponse{
 		Status:  true,
 		Message: "success",
