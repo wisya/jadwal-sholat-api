@@ -5,10 +5,12 @@ import (
 	"errors"
 	"math"
 	"net/http"
+	"net/url"
 	"regexp"
 	"strconv"
 	"time"
 
+	"github.com/wisya/jadwal-sholat-api/internal/calculation"
 	"github.com/wisya/jadwal-sholat-api/internal/config"
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 	"github.com/wisya/jadwal-sholat-api/internal/service"
@@ -115,9 +117,28 @@ func todayCacheControl(now time.Time) string {
 	return "public, max-age=" + strconv.Itoa(seconds)
 }
 
+func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bool) {
+	values, exists := q["method"]
+	if !exists {
+		return calculation.Default, true
+	}
+	if len(values) == 1 {
+		method := calculation.Method(values[0])
+		if method == calculation.Default || method == calculation.Mixed {
+			return method, true
+		}
+	}
+	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default atau mixed."})
+	return "", false
+}
+
 func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
+	method, valid := scheduleMethod(w, r.URL.Query())
+	if !valid {
+		return
+	}
 	id := r.PathValue("id")
-	result, now, err := service.GetJadwalHariIni(id)
+	result, now, err := service.GetJadwalHariIni(id, method)
 
 	if err != nil {
 		writeJSON(w, http.StatusNotFound, model.APIResponse{
@@ -136,6 +157,10 @@ func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetJadwal(w http.ResponseWriter, r *http.Request) {
+	method, valid := scheduleMethod(w, r.URL.Query())
+	if !valid {
+		return
+	}
 	id := r.PathValue("id")
 	period := r.PathValue("period")
 
@@ -144,9 +169,9 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 
 	switch {
 	case dailyPattern.MatchString(period):
-		result, err = service.GetJadwalHarian(id, period)
+		result, err = service.GetJadwalHarian(id, period, method)
 	case monthlyPattern.MatchString(period):
-		result, err = service.GetJadwalBulanan(id, period)
+		result, err = service.GetJadwalBulanan(id, period, method)
 	default:
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
 			Status:  false,
@@ -177,6 +202,10 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 
 func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
+	method, valid := scheduleMethod(w, q)
+	if !valid {
+		return
+	}
 	latStr := q.Get("lat")
 	lngStr := q.Get("lng")
 	tzStr := q.Get("tz")
@@ -251,7 +280,7 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 		cacheControl = todayCacheControl(now)
 	}
 
-	result, err := service.GetJadwalByKoordinat(lat, lng, elev, offset, dateStr)
+	result, err := service.GetJadwalByKoordinat(lat, lng, elev, offset, dateStr, method)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
 			Status:  false,

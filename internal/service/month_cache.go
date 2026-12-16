@@ -5,6 +5,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/wisya/jadwal-sholat-api/internal/calculation"
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 )
 
@@ -12,6 +13,7 @@ type monthKey struct {
 	cityID string
 	year   int
 	month  time.Month
+	method calculation.Method
 }
 
 type monthEntry struct {

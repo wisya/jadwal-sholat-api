@@ -208,6 +208,16 @@
         "description": "Mendapatkan jadwal sholat hari ini untuk kota tertentu sesuai zona waktunya.",
         "parameters": [
           {
+            "name": "method",
+            "in": "query",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. Metode eksperimen ini belum disahkan Kemenag.",
+            "schema": {
+              "type": "string",
+              "enum": ["default", "mixed"],
+              "default": "default"
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -218,6 +228,9 @@
           }
         ],
         "responses": {
+          "400": {
+            "description": "Parameter tidak valid, termasuk method kosong, berulang atau tidak dikenal."
+          },
           "200": {
             "description": "Berhasil",
             "content": {
@@ -262,6 +275,16 @@
         "description": "Mendapatkan jadwal sholat harian (YYYY-MM-DD) atau bulanan (YYYY-MM).",
         "parameters": [
           {
+            "name": "method",
+            "in": "query",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. Metode eksperimen ini belum disahkan Kemenag.",
+            "schema": {
+              "type": "string",
+              "enum": ["default", "mixed"],
+              "default": "default"
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -282,6 +305,9 @@
           }
         ],
         "responses": {
+          "400": {
+            "description": "Parameter tidak valid, termasuk method kosong, berulang atau tidak dikenal."
+          },
           "200": {
             "description": "Berhasil",
             "content": {
@@ -325,6 +351,16 @@
         "summary": "Jadwal Berdasarkan Koordinat",
         "description": "Menghitung jadwal sholat berdasarkan koordinat lintang, bujur, dan elevasi manapun di dunia.",
         "parameters": [
+          {
+            "name": "method",
+            "in": "query",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. Metode eksperimen ini belum disahkan Kemenag.",
+            "schema": {
+              "type": "string",
+              "enum": ["default", "mixed"],
+              "default": "default"
+            }
+          },
           {
             "name": "lat",
             "in": "query",
@@ -383,6 +419,9 @@
           }
         ],
         "responses": {
+          "400": {
+            "description": "Parameter tidak valid, termasuk method kosong, berulang atau tidak dikenal."
+          },
           "200": {
             "description": "Berhasil",
             "content": {

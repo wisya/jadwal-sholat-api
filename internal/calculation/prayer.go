@@ -9,8 +9,20 @@ import (
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 )
 
+type Method string
+
+const (
+	Default Method = "default"
+	Mixed   Method = "mixed"
+)
+
 // CalculatePrayerTimes menghitung jadwal sholat untuk satu hari.
 func CalculatePrayerTimes(lat, lng, elevation, timezone float64, date time.Time) model.Jadwal {
+	return Default.Calculate(lat, lng, elevation, timezone, date)
+}
+
+// Calculate menggunakan metode pilihan tanpa mengubah konfigurasi global.
+func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.Time) model.Jadwal {
 	year := date.Year()
 	month := int(date.Month())
 	day := date.Day()
@@ -46,6 +58,41 @@ func CalculatePrayerTimes(lat, lng, elevation, timezone float64, date time.Time)
 
 	dayName := config.NamaHari[date.Weekday()]
 	tanggal := fmt.Sprintf("%s, %02d/%02d/%04d", dayName, day, month, year)
+
+	if method == Mixed {
+		// Konversi perkiraan jam lokal ke UTC sebelum menghitung ulang posisi Matahari.
+		at := func(localHour float64) (float64, float64) {
+			position := CalcSunPosition(jd + (localHour-timezone)/24)
+			transit := 12 + timezone - lng/15 - position.EquationOfTime/60
+			return transit, position.Declination
+		}
+		crossing := func(estimate, angle, sign float64) float64 {
+			transit, declination := at(estimate)
+			return transit + sign*hourAngle(lat, declination, angle)
+		}
+		subuh = crossing(subuh, p.FajrAngle, -1)
+		terbit = crossing(terbit, sunriseAngle, -1)
+		dhuha = crossing(dhuha, p.DhuhaAngle, -1)
+		dzuhur, _ = at(dzuhur)
+		transit, declination := at(ashar)
+		ashar = transit + asharHourAngle(lat, declination)
+		maghrib = crossing(maghrib, sunriseAngle, 1)
+		isya = crossing(isya, p.IshaAngle, 1)
+
+		// Koreksi dalam menit bulat menjaga selisih Imsak dan Subuh tepat 10 menit.
+		up := func(h float64) float64 { return math.Ceil(h*60) + p.Ihtiyati }
+		return model.Jadwal{
+			Tanggal: tanggal,
+			Imsak:   minuteLabel(up(subuh) - p.ImsakBeforeFajr),
+			Subuh:   minuteLabel(up(subuh)),
+			Terbit:  minuteLabel(math.Floor(terbit*60) - p.Ihtiyati),
+			Dhuha:   minuteLabel(up(dhuha)),
+			Dzuhur:  minuteLabel(up(dzuhur) + 1),
+			Ashar:   minuteLabel(up(ashar)),
+			Maghrib: minuteLabel(up(maghrib)),
+			Isya:    minuteLabel(up(isya)),
+		}
+	}
 
 	return model.Jadwal{
 		Tanggal: tanggal,
@@ -103,6 +150,17 @@ func formatTime(decimalHour float64) string {
 		minute--
 	}
 	return minuteLabels[minute%len(minuteLabels)]
+}
+
+func minuteLabel(minutes float64) string {
+	m := math.Mod(minutes, 1440)
+	if math.IsNaN(m) {
+		return "--:--"
+	}
+	if m < 0 {
+		m += 1440
+	}
+	return minuteLabels[int(m)]
 }
 
 var minuteLabels [1440]string

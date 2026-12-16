@@ -24,7 +24,7 @@ pre{background:#103331;color:#ecfffa;padding:16px;border-radius:8px;overflow:aut
 <b>REFERENSI API · v{{.Info.Version}}</b>
 <h1>{{.Info.Title}}</h1>
 Jadwal sholat dengan metode Kemenag RI. Semua respons API menggunakan JSON.
-<nav aria-label="Berkas dan status"><a href="/api/v1/openapi.json">OpenAPI JSON</a><a href="/api/v1/health">Status server</a></nav>
+<nav aria-label="Berkas dan status"><a href="/api/v1/openapi.json">OpenAPI JSON</a><a href="/api/v1/health">Status server</a><a href="/api/v1/sholat/jadwal/3273/today?method=mixed">Coba mixed di Bandung</a></nav>
 <nav aria-label="Daftar endpoint">
 {{range $path,$item := .Paths}}<a href="#{{$path}}">{{$item.Get.Summary}}</a>{{end}}
 </nav>

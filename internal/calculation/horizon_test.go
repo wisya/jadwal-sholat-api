@@ -127,6 +127,9 @@ func TestHorizon(t *testing.T) {
 				switch v.name {
 				case "local-event":
 					got = eventMinutes(c.Lat, c.Lng, c.Elevation, zone, d, v.dip, v.passes)
+					if got != minutes(Mixed.Calculate(c.Lat, c.Lng, c.Elevation, zone, d)) {
+						t.Fatalf("mixed implementation mismatch %s %s", r.ID, day)
+					}
 				case "production":
 					got = minutes(CalculatePrayerTimes(c.Lat, c.Lng, c.Elevation, zone, d))
 				case "local-mixed":

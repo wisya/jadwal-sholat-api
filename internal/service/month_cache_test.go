@@ -6,14 +6,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wisya/jadwal-sholat-api/internal/calculation"
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 )
 
 func TestMonthCacheConcurrentLRU(t *testing.T) {
 	cache := newMonthCache(2)
-	a := monthKey{"3171", 2026, time.January}
-	b := monthKey{"3273", 2026, time.January}
-	c := monthKey{"3171", 2026, time.February}
+	a := monthKey{"3171", 2026, time.January, calculation.Default}
+	b := monthKey{"3273", 2026, time.January, calculation.Default}
+	c := monthKey{"3171", 2026, time.February, calculation.Default}
 	var calls atomic.Int32
 	compute := func() map[string]model.Jadwal {
 		calls.Add(1)
@@ -44,7 +45,7 @@ func TestMonthlyResultIsolation(t *testing.T) {
 		t.Fatal(err)
 	}
 	get := func() map[string]model.Jadwal {
-		result, err := GetJadwalBulanan("3171", "2028-02")
+		result, err := GetJadwalBulanan("3171", "2028-02", calculation.Default)
 		if err != nil {
 			t.Fatal(err)
 		}
