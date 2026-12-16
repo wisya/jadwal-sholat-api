@@ -6,6 +6,7 @@ Sangat ringan, cepat, dan tanpa external dependency.
 ## Fitur
 - Zero external dependency (hanya menggunakan standard library Go)
 - Data kabupaten/kota seluruh Indonesia (embedded JSON)
+- Arsip SIHAT Kemenag offline (`method=static`)
 - Tiga metode perhitungan lokal (`default`, `mixed`, `tiered`)
 - Output format JSON
 
@@ -80,6 +81,30 @@ go test ./...
 ```
 
 ## Pilihan metode jadwal
+
+### Jadwal asli Kemenag
+
+Gunakan `method=static` pada endpoint berbasis ID kota. Nilai `data.jadwal` berisi teks tanggal dan delapan waktu persis dari arsip [SIHAT Bimas Islam](https://bimasislam.kemenag.go.id/api/sihat/jadwal). Format respons dan metadata kota tetap mengikuti API lokal. Tidak ada pembulatan, koreksi elevasi, penghitungan ulang atau permintaan jaringan. Perubahan di SIHAT setelah pengarsipan tidak otomatis masuk.
+
+```http
+GET /api/v1/sholat/jadwal/3273/2026-01-01?method=static
+GET /api/v1/sholat/jadwal/3273/2026-01?method=static
+GET /api/v1/sholat/jadwal/3273/today?method=static
+```
+
+- Tahun 2026 lengkap untuk seluruh 517 lokasi. ID 3171–3175 menggunakan jadwal Jakarta 3191.
+- Juni 2025 lengkap untuk seluruh lokasi. Bulan lain tahun 2025 tersedia untuk ID 1203, 1271, 1307, 1376, 2192, 3191, 3271, 3273, 3307, 3471, 5171, 5313, 7371, 9171 dan 9405.
+- `today` mengikuti tanggal lokal kota. Periode yang tidak diarsipkan menghasilkan HTTP 404 tanpa beralih ke metode hitung. Koordinat bebas dengan `method=static` menghasilkan HTTP 400.
+
+Untuk memperbarui arsip, siapkan respons asli per bulan dalam folder `sihat-YYYY` dengan nama `ID-MM.json`. Sertakan seluruh folder tahun lama dan baru. Perintah berikut memvalidasi lokasi, tanggal dan waktu lalu mengemas jadwal ke `data/sihat.zip` yang disertakan saat kompilasi.
+
+```bash
+python3 tools/pack_sihat.py ../sihat-2025 ../sihat-2026
+go test ./...
+go build .
+```
+
+### Metode perhitungan
 
 Parameter opsional `method` berlaku untuk jadwal hari ini, harian, bulanan, dan koordinat. Tanpa parameter atau dengan `method=default`, API mempertahankan perhitungan dan format respons lama. Nilai kosong, berulang, atau tidak dikenal menghasilkan HTTP 400.
 

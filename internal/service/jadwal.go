@@ -13,10 +13,22 @@ import (
 
 var ErrInvalidPeriod = errors.New("periode tidak valid")
 
-// calculateCityJadwalHarian helper internal untuk menghitung jadwal harian tanpa re-lookup city.
-func calculateCityJadwalHarian(city *model.City, date time.Time, method calculation.Method) *model.JadwalResult {
-	jadwal := method.CalculateCity(city, date)
+func cityDay(city *model.City, date time.Time, method calculation.Method) (*model.JadwalResult, error) {
+	if method == Static {
+		days, err := staticMonth(city.ID, date)
+		if err != nil {
+			return nil, err
+		}
+		day, ok := days[date.Format(time.DateOnly)]
+		if !ok {
+			return nil, ErrStaticArchive
+		}
+		return cityResult(city, day), nil
+	}
+	return cityResult(city, method.CalculateCity(city, date)), nil
+}
 
+func cityResult(city *model.City, jadwal any) *model.JadwalResult {
 	return &model.JadwalResult{
 		ID:        city.ID,
 		Lokasi:    city.Lokasi,
@@ -38,7 +50,7 @@ func GetJadwalHarian(cityID, dateStr string, method calculation.Method) (*model.
 		return nil, fmt.Errorf("%w, gunakan YYYY-MM-DD", ErrInvalidPeriod)
 	}
 
-	return calculateCityJadwalHarian(city, date, method), nil
+	return cityDay(city, date, method)
 }
 
 // GetJadwalBulanan menghitung jadwal sholat untuk 1 bulan penuh.
@@ -53,6 +65,13 @@ func GetJadwalBulanan(cityID, monthStr string, method calculation.Method) (*mode
 		return nil, fmt.Errorf("%w, gunakan YYYY-MM", ErrInvalidPeriod)
 	}
 
+	if method == Static {
+		days, err := staticMonth(city.ID, date)
+		if err != nil {
+			return nil, err
+		}
+		return cityResult(city, maps.Clone(days)), nil
+	}
 	year := date.Year()
 	month := date.Month()
 	days := monthlySchedules.get(monthKey{city.ID, year, month, method}, func() map[string]model.Jadwal {
@@ -67,13 +86,7 @@ func GetJadwalBulanan(cityID, monthStr string, method calculation.Method) (*mode
 
 		return jadwalMap
 	})
-	return &model.JadwalResult{
-		ID:        city.ID,
-		Lokasi:    city.Lokasi,
-		Provinsi:  city.Provinsi,
-		Koordinat: model.Koordinat{Lat: city.Lat, Lng: city.Lng},
-		Jadwal:    maps.Clone(days), // Pemanggil boleh mengubah hasil tanpa mengubah cache.
-	}, nil
+	return cityResult(city, maps.Clone(days)), nil
 }
 
 // GetJadwalHariIni mengembalikan waktu lokal yang dipakai untuk menentukan tanggal dan masa cache.
@@ -83,7 +96,8 @@ func GetJadwalHariIni(cityID string, method calculation.Method) (*model.JadwalRe
 		return nil, time.Time{}, fmt.Errorf("kota dengan ID %q tidak ditemukan", cityID)
 	}
 	now := LocalTime(time.Now(), config.TimezoneOffset[city.Timezone])
-	return calculateCityJadwalHarian(city, now, method), now, nil
+	result, err := cityDay(city, now, method)
+	return result, now, err
 }
 
 // LocalTime memakai offset tetap karena zona waktu Indonesia tidak menerapkan DST.
@@ -98,6 +112,9 @@ func GetJadwalByKoordinat(lat, lng, elev, tz float64, dateStr string, method cal
 		return nil, fmt.Errorf("%w, gunakan YYYY-MM-DD", ErrInvalidPeriod)
 	}
 
+	if method == Static {
+		return nil, errors.New("method=static hanya tersedia untuk jadwal berdasarkan ID kota")
+	}
 	jadwal := method.Calculate(lat, lng, elev, tz, date)
 
 	return &model.JadwalResult{

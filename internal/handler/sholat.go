@@ -124,12 +124,23 @@ func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bo
 	}
 	if len(values) == 1 {
 		method := calculation.Method(values[0])
-		if method == calculation.Default || method == calculation.Mixed || method == calculation.Tiered {
+		if method == calculation.Default || method == calculation.Mixed || method == calculation.Tiered || method == service.Static {
 			return method, true
 		}
 	}
-	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default, mixed, atau tiered."})
+	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default, mixed, tiered, atau static."})
 	return "", false
+}
+
+func scheduleError(w http.ResponseWriter, err error) {
+	status := http.StatusNotFound
+	switch {
+	case errors.Is(err, service.ErrInvalidPeriod):
+		status = http.StatusBadRequest
+	case errors.Is(err, service.ErrStaticArchive):
+		status = http.StatusInternalServerError
+	}
+	writeJSON(w, status, model.APIResponse{Message: err.Error()})
 }
 
 func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
@@ -141,10 +152,7 @@ func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 	result, now, err := service.GetJadwalHariIni(id, method)
 
 	if err != nil {
-		writeJSON(w, http.StatusNotFound, model.APIResponse{
-			Status:  false,
-			Message: err.Error(),
-		})
+		scheduleError(w, err)
 		return
 	}
 
@@ -181,14 +189,7 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err != nil {
-		status := http.StatusNotFound
-		if errors.Is(err, service.ErrInvalidPeriod) {
-			status = http.StatusBadRequest
-		}
-		writeJSON(w, status, model.APIResponse{
-			Status:  false,
-			Message: err.Error(),
-		})
+		scheduleError(w, err)
 		return
 	}
 

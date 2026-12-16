@@ -167,3 +167,53 @@ func TestScheduleMethods(t *testing.T) {
 		})
 	}
 }
+
+func TestStaticSchedules(t *testing.T) {
+	request := func(period, query string, code int) json.RawMessage {
+		t.Helper()
+		r := httptest.NewRequest("GET", "/?"+query, nil)
+		r.SetPathValue("id", "3171")
+		r.SetPathValue("period", period)
+		w := httptest.NewRecorder()
+		if period == "koordinat" {
+			GetJadwalByKoordinat(w, r)
+		} else {
+			GetJadwal(w, r)
+		}
+		if w.Code != code {
+			t.Fatalf("%s: %d %s", period, w.Code, w.Body)
+		}
+		var resp struct {
+			Status bool
+			Data   struct {
+				ID     string
+				Jadwal json.RawMessage
+			}
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+			t.Fatal(err)
+		}
+		if resp.Status != (code == 200) || (resp.Status && resp.Data.ID != "3171") {
+			t.Fatal(w.Body)
+		}
+		return resp.Data.Jadwal
+	}
+	const method = "method=static"
+	var month map[string]model.Jadwal
+	if err := json.Unmarshal(request("2026-01", method, 200), &month); err != nil {
+		t.Fatal(err)
+	}
+	var day model.Jadwal
+	if err := json.Unmarshal(request("2026-01-01", method, 200), &day); err != nil {
+		t.Fatal(err)
+	}
+	want := model.Jadwal{Tanggal: "Kamis, 01/01/2026", Imsak: "04:09", Subuh: "04:19", Terbit: "05:39", Dhuha: "06:08", Dzuhur: "12:00", Ashar: "15:26", Maghrib: "18:14", Isya: "19:29"}
+	if len(month) != 31 || day != want || month["2026-01-01"] != want {
+		t.Fatalf("jadwal arsip berbeda: %+v", day)
+	}
+	request("1900-01-01", method, 404)
+	request("1900-01", method, 404)
+	request("2026-02-29", method, 400)
+	request("2026-01", method+"&method=mixed", 400)
+	request("koordinat", method+"&lat=-6.17&lng=106.83", 400)
+}
