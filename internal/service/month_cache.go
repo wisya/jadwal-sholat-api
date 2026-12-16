@@ -1,0 +1,54 @@
+package service
+
+import (
+	"container/list"
+	"sync"
+	"time"
+
+	"github.com/wisya/jadwal-sholat-api/internal/model"
+)
+
+type monthKey struct {
+	cityID string
+	year   int
+	month  time.Month
+}
+
+type monthEntry struct {
+	key  monthKey
+	load func() map[string]model.Jadwal
+}
+
+type monthCache struct {
+	mu       sync.Mutex
+	capacity int
+	recent   list.List
+	entries  map[monthKey]*list.Element
+}
+
+func newMonthCache(capacity int) *monthCache {
+	return &monthCache{capacity: capacity, entries: make(map[monthKey]*list.Element)}
+}
+
+var monthlySchedules = newMonthCache(128)
+
+// Perhitungan berjalan di luar mutex agar kota lain tidak ikut menunggu.
+// Panggilan untuk entri yang sama berbagi hasil yang hanya boleh dibaca.
+func (c *monthCache) get(key monthKey, compute func() map[string]model.Jadwal) map[string]model.Jadwal {
+	c.mu.Lock()
+	elem := c.entries[key]
+	if elem == nil {
+		entry := monthEntry{key, sync.OnceValue(compute)}
+		elem = c.recent.PushFront(entry)
+		c.entries[key] = elem
+		if c.recent.Len() > c.capacity {
+			oldest := c.recent.Remove(c.recent.Back()).(monthEntry)
+			delete(c.entries, oldest.key)
+		}
+	} else {
+		c.recent.MoveToFront(elem)
+	}
+	load := elem.Value.(monthEntry).load
+	c.mu.Unlock()
+	return load()
+}
