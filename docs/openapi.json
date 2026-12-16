@@ -201,6 +201,236 @@
         }
       }
     },
+    "/sholat/jadwal/{id}": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Jadwal Rentang Tanggal",
+        "description": "Kedua tanggal disertakan. Maksimal 366 hari. Jika sumber berbeda, lihat meta.sumber_bulanan.",
+        "parameters": [
+          {
+            "name": "id",
+            "example": "3273",
+            "required": true,
+            "description": "ID kota",
+            "schema": {
+              "type": "string"
+            },
+            "in": "path"
+          },
+          {
+            "name": "start",
+            "example": "2026-01-01",
+            "required": true,
+            "description": "",
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "end",
+            "example": "2026-01-07",
+            "required": true,
+            "description": "",
+            "schema": {
+              "type": "string"
+            },
+            "in": "query"
+          },
+          {
+            "name": "method",
+            "required": false,
+            "description": "Bawaan tiered. auto memakai static jika tersedia.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tiered",
+                "default",
+                "static",
+                "auto"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "400": {
+            "description": "Parameter tidak valid"
+          },
+          "404": {
+            "description": "Lokasi atau arsip tidak tersedia"
+          }
+        }
+      }
+    },
+    "/sholat/kota/terdekat": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Kota Terdekat",
+        "description": "Jarak Haversine ke titik acuan kota dalam kilometer.",
+        "parameters": [
+          {
+            "name": "lat",
+            "example": -6.9215,
+            "required": true,
+            "description": "Lintang dalam derajat",
+            "schema": {
+              "type": "number"
+            },
+            "in": "query"
+          },
+          {
+            "name": "lng",
+            "example": 107.6059,
+            "required": true,
+            "description": "Bujur dalam derajat",
+            "schema": {
+              "type": "number"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "400": {
+            "description": "Parameter tidak valid"
+          },
+          "404": {
+            "description": "Lokasi atau arsip tidak tersedia"
+          }
+        }
+      }
+    },
+    "/sholat/kiblat": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Arah Kiblat",
+        "description": "Azimut dalam derajat searah jarum jam dari utara sejati.",
+        "parameters": [
+          {
+            "name": "lat",
+            "example": -6.9215,
+            "required": true,
+            "description": "Lintang dalam derajat",
+            "schema": {
+              "type": "number"
+            },
+            "in": "query"
+          },
+          {
+            "name": "lng",
+            "example": 107.6059,
+            "required": true,
+            "description": "Bujur dalam derajat",
+            "schema": {
+              "type": "number"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "400": {
+            "description": "Parameter tidak valid"
+          },
+          "404": {
+            "description": "Lokasi atau arsip tidak tersedia"
+          }
+        }
+      }
+    },
+    "/sholat/next/{id}": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Sholat Berikutnya",
+        "description": "Satu dari lima waktu wajib berikut beserta hitung mundur detik, dalam waktu lokal kota.",
+        "parameters": [
+          {
+            "name": "id",
+            "example": "3273",
+            "required": true,
+            "description": "ID kota",
+            "schema": {
+              "type": "string"
+            },
+            "in": "path"
+          },
+          {
+            "name": "method",
+            "required": false,
+            "description": "Bawaan tiered. auto memakai static jika tersedia.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tiered",
+                "default",
+                "static",
+                "auto"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "400": {
+            "description": "Parameter tidak valid"
+          },
+          "404": {
+            "description": "Lokasi atau arsip tidak tersedia"
+          }
+        }
+      }
+    },
+    "/sholat/hijriah/{tanggal}": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Estimasi Hijriah",
+        "description": "Kalender tabular sipil berdasarkan tanggal Masehi. Dapat berbeda dari hasil rukyat.",
+        "parameters": [
+          {
+            "name": "tanggal",
+            "example": "2026-01-15",
+            "required": true,
+            "description": "YYYY-MM-DD",
+            "schema": {
+              "type": "string"
+            },
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "400": {
+            "description": "Parameter tidak valid"
+          },
+          "404": {
+            "description": "Lokasi atau arsip tidak tersedia"
+          }
+        }
+      }
+    },
     "/sholat/jadwal/{id}/today": {
       "get": {
         "tags": ["Jadwal"],
@@ -210,10 +440,10 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
+            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["tiered", "default", "static"],
+              "enum": ["tiered", "default", "static", "auto"],
               "default": "tiered"
             }
           },
@@ -255,6 +485,7 @@
                       "lat": -6.1700889,
                       "lng": 106.83105
                     },
+                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":9.77},
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:35",
@@ -283,10 +514,10 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
+            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["tiered", "default", "static"],
+              "enum": ["tiered", "default", "static", "auto"],
               "default": "tiered"
             }
           },
@@ -306,7 +537,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Format YYYY-MM-DD (Harian) atau YYYY-MM (Bulanan)",
+            "description": "YYYY-MM-DD (harian), YYYY-MM (bulanan) atau YYYY (tahunan)",
             "example": "2026-07-16"
           }
         ],
@@ -338,6 +569,7 @@
                       "lat": -6.1700889,
                       "lng": 106.83105
                     },
+                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":9.77},
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:35",
@@ -366,7 +598,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static tidak tersedia untuk koordinat bebas. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
+            "description": "static dan auto tidak tersedia untuk koordinat bebas. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
               "enum": ["tiered", "default"],
@@ -452,6 +684,7 @@
                       "lat": -7.7956,
                       "lng": 110.3695
                     },
+                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":0},
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:23",
