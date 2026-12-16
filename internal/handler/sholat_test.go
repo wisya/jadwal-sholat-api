@@ -52,6 +52,7 @@ func TestGetJadwalByKoordinatValidation(t *testing.T) {
 		expectedCode int
 	}{
 		{"/api/v1/sholat/jadwal/koordinat", http.StatusBadRequest},
+		{"/?lat=1&lat=2&lng=0", 400}, {"/?lat=1&lng=0&tz=", 400}, {"/?lat=1&lng=0&method=%XX", 400},
 		{"/?lat=NaN&lng=106", 400}, {"/?lat=0&lng=NaN", 400}, {"/?lat=0&lng=106&elev=NaN", 400}, {"/?lat=0&lng=106&tz=unknown", 400},
 		{"/api/v1/sholat/jadwal/koordinat?lat=invalid&lng=106", http.StatusBadRequest},
 		{"/api/v1/sholat/jadwal/koordinat?lat=100&lng=106", http.StatusBadRequest},

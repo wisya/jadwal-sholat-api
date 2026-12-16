@@ -117,6 +117,21 @@ func todayCacheControl(now time.Time) string {
 	return "public, max-age=" + strconv.Itoa(seconds)
 }
 
+func queryParams(w http.ResponseWriter, r *http.Request) (url.Values, bool) {
+	q, err := url.ParseQuery(r.URL.RawQuery)
+	if err != nil {
+		writeJSON(w, 400, model.APIResponse{Message: "Format query tidak valid."})
+		return nil, false
+	}
+	for key, values := range q {
+		if len(values) != 1 || values[0] == "" || key == "" {
+			writeJSON(w, 400, model.APIResponse{Message: "Parameter tidak boleh kosong atau berulang."})
+			return nil, false
+		}
+	}
+	return q, true
+}
+
 func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bool) {
 	values, exists := q["method"]
 	if !exists {
@@ -146,7 +161,11 @@ func scheduleError(w http.ResponseWriter, err error) {
 }
 
 func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
-	method, valid := scheduleMethod(w, r.URL.Query())
+	q, ok := queryParams(w, r)
+	if !ok {
+		return
+	}
+	method, valid := scheduleMethod(w, q)
 	if !valid {
 		return
 	}
@@ -162,7 +181,11 @@ func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetJadwal(w http.ResponseWriter, r *http.Request) {
-	method, valid := scheduleMethod(w, r.URL.Query())
+	q, ok := queryParams(w, r)
+	if !ok {
+		return
+	}
+	method, valid := scheduleMethod(w, q)
 	if !valid {
 		return
 	}
@@ -203,7 +226,10 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query()
+	q, ok := queryParams(w, r)
+	if !ok {
+		return
+	}
 	method, valid := scheduleMethod(w, q)
 	if !valid {
 		return
