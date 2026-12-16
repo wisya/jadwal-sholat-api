@@ -1,4 +1,4 @@
-"""Bandingkan tiga metode API lokal dengan respons bulanan SIHAT."""
+"""Bandingkan metode tiered API lokal dengan respons bulanan SIHAT."""
 import argparse
 import calendar
 import csv
@@ -11,7 +11,7 @@ from pathlib import Path
 from audit_jadwal import FIELDS, minutes
 
 ROOT = Path(__file__).resolve().parents[1]
-METHODS = ("default", "mixed", "tiered")
+METHODS = ("tiered",)
 ALIASES = {"3171", "3172", "3173", "3174", "3175"}
 
 

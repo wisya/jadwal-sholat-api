@@ -98,7 +98,6 @@ func TestHorizon(t *testing.T) {
 		dip    float64
 		passes int
 	}{
-		{"production", 0, 0},
 		{"local-mixed", .0347, 0},
 		{"sihat-mixed", .0347, 0},
 		{"sea", 0, 0},
@@ -130,13 +129,8 @@ func TestHorizon(t *testing.T) {
 				switch v.name {
 				case "local-event":
 					got = eventMinutes(c.Lat, c.Lng, c.Elevation, zone, d, v.dip, v.passes)
-					if got != minutes(Mixed.Calculate(c.Lat, c.Lng, c.Elevation, zone, d)) {
-						t.Fatalf("mixed implementation mismatch %s %s", r.ID, day)
-					}
 				case "tiered":
 					got = minutes(Tiered.CalculateCity(&c, d))
-				case "production":
-					got = minutes(CalculatePrayerTimes(c.Lat, c.Lng, c.Elevation, zone, d))
 				case "local-mixed":
 					got = minutes(simulate(c.Lat, c.Lng, c.Elevation, zone, d, "mixed"))
 				case "sihat-mixed":

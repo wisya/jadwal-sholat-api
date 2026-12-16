@@ -131,37 +131,33 @@ func TestScheduleMethods(t *testing.T) {
 				return w.Body.String()
 			}
 			base := request("", 200)
-			mixed := request("method=mixed", 200)
-			tiered := request("method=tiered", 200)
-			if tiered == base || request("method=tiered", 200) != tiered || (tc.name == "month" && tiered == mixed) || base == mixed || request("method=default", 200) != base || request("method=mixed", 200) != mixed {
-				t.Fatal("unexpected method selection or cache collision")
+			if request("method=tiered", 200) != base || request("method=default", 200) != base {
+				t.Fatal("default and tiered must return identical schedules")
 			}
 			if tc.name != "today" {
-				for body, want := range map[string]string{base: "12:03", mixed: "12:05"} {
-					var resp struct {
-						Data struct{ Jadwal json.RawMessage }
-					}
-					if err := json.Unmarshal([]byte(body), &resp); err != nil {
+				var resp struct {
+					Data struct{ Jadwal json.RawMessage }
+				}
+				if err := json.Unmarshal([]byte(base), &resp); err != nil {
+					t.Fatal(err)
+				}
+				raw := resp.Data.Jadwal
+				if tc.name == "month" {
+					var days map[string]json.RawMessage
+					if err := json.Unmarshal(raw, &days); err != nil {
 						t.Fatal(err)
 					}
-					raw := resp.Data.Jadwal
-					if tc.name == "month" {
-						var days map[string]json.RawMessage
-						if err := json.Unmarshal(raw, &days); err != nil {
-							t.Fatal(err)
-						}
-						raw = days["2026-01-15"]
-					}
-					var day model.Jadwal
-					if err := json.Unmarshal(raw, &day); err != nil {
-						t.Fatal(err)
-					}
-					if day.Dzuhur != want || day.Terbit != "05:46" {
-						t.Errorf("unexpected schedule %+v", day)
-					}
+					raw = days["2026-01-15"]
+				}
+				var day model.Jadwal
+				if err := json.Unmarshal(raw, &day); err != nil {
+					t.Fatal(err)
+				}
+				if day.Dzuhur != "12:05" || day.Terbit != "05:45" {
+					t.Errorf("unexpected schedule %+v", day)
 				}
 			}
-			for _, param := range []string{"method=", "method=unknown", "method=default&method=mixed"} {
+			for _, param := range []string{"method=", "method=unknown", "method=mixed", "method=default&method=tiered"} {
 				request(param, 400)
 			}
 		})
@@ -214,6 +210,6 @@ func TestStaticSchedules(t *testing.T) {
 	request("1900-01-01", method, 404)
 	request("1900-01", method, 404)
 	request("2026-02-29", method, 400)
-	request("2026-01", method+"&method=mixed", 400)
+	request("2026-01", method+"&method=tiered", 400)
 	request("koordinat", method+"&lat=-6.17&lng=106.83", 400)
 }

@@ -20,20 +20,19 @@ func TestTieredCityHorizons(t *testing.T) {
 	date := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	for _, city := range cities {
 		zone := config.TimezoneOffset[city.Timezone]
-		for _, method := range []Method{Default, Mixed, Tiered} {
-			got := method.CalculateCity(&city, date)
-			want := method.Calculate(city.Lat, city.Lng, city.Elevation, zone, date)
-			if e, ok := profiles[city.ID]; ok && method == Tiered {
-				ref := Tiered.Calculate(city.Lat, city.Lng, e, zone, date)
-				if ref.Terbit == want.Terbit || ref.Maghrib == want.Maghrib {
-					t.Fatalf("profil tidak berbeda: %s", city.ID)
-				}
-				want.Terbit, want.Maghrib = ref.Terbit, ref.Maghrib
-				delete(profiles, city.ID)
+		method := Default
+		got := method.CalculateCity(&city, date)
+		want := method.Calculate(city.Lat, city.Lng, city.Elevation, zone, date)
+		if e, ok := profiles[city.ID]; ok {
+			ref := Tiered.Calculate(city.Lat, city.Lng, e, zone, date)
+			if ref.Terbit == want.Terbit || ref.Maghrib == want.Maghrib {
+				t.Fatalf("profil tidak berbeda: %s", city.ID)
 			}
-			if got != want {
-				t.Errorf("%s %s: got %+v, want %+v", city.ID, method, got, want)
-			}
+			want.Terbit, want.Maghrib = ref.Terbit, ref.Maghrib
+			delete(profiles, city.ID)
+		}
+		if got != want {
+			t.Errorf("%s %s: got %+v, want %+v", city.ID, method, got, want)
 		}
 	}
 	if len(profiles) != 0 {
