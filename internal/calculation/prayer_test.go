@@ -66,3 +66,16 @@ func TestPrayerTimes_Jakarta_ReasonableValues(t *testing.T) {
 		t.Errorf("Maghrib Jakarta = %s, harusnya sekitar 17:30-18:30", jadwal.Maghrib)
 	}
 }
+
+func TestExactMinuteBoundaries(t *testing.T) {
+	for i := 0; i < 1440; i++ {
+		h := float64(i) / 60
+		want := fmt.Sprintf("%02d:%02d", i/60, i%60)
+		if got := formatTime(h); got != want {
+			t.Fatalf("minute %d: got %s, want %s", i, got, want)
+		}
+		if got := formatTime(h - 1.0/3600); toMinutes(got) != (i+1439)%1440 {
+			t.Fatalf("one second before %s: got %s", want, got)
+		}
+	}
+}

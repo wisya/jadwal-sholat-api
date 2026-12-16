@@ -48,7 +48,8 @@ func CalcSunPosition(jd float64) SunPosition {
 	declination := arcsinDeg(sinDeg(e) * sinDeg(L))
 
 	// EQUATION OF TIME (menit)
-	equationOfTime := (q/15.0 - fixHour(RA)) * 60.0
+	// Selisih terpendek saat bujur dan asensio rekta melintasi 0°.
+	equationOfTime := math.Remainder(q/15.0-RA, 24) * 60.0
 
 	return SunPosition{
 		Declination:    declination,
@@ -58,13 +59,13 @@ func CalcSunPosition(jd float64) SunPosition {
 
 // === HELPER TRIGONOMETRI ===
 
-func degToRad(deg float64) float64 { return deg * math.Pi / 180.0 }
-func radToDeg(rad float64) float64 { return rad * 180.0 / math.Pi }
-func sinDeg(deg float64) float64   { return math.Sin(degToRad(deg)) }
-func cosDeg(deg float64) float64   { return math.Cos(degToRad(deg)) }
-func tanDeg(deg float64) float64   { return math.Tan(degToRad(deg)) }
-func arcsinDeg(x float64) float64  { return radToDeg(math.Asin(x)) }
-func arccosDeg(x float64) float64  { return radToDeg(math.Acos(x)) }
+func degToRad(deg float64) float64    { return deg * math.Pi / 180.0 }
+func radToDeg(rad float64) float64    { return rad * 180.0 / math.Pi }
+func sinDeg(deg float64) float64      { return math.Sin(degToRad(deg)) }
+func cosDeg(deg float64) float64      { return math.Cos(degToRad(deg)) }
+func tanDeg(deg float64) float64      { return math.Tan(degToRad(deg)) }
+func arcsinDeg(x float64) float64     { return radToDeg(math.Asin(x)) }
+func arccosDeg(x float64) float64     { return radToDeg(math.Acos(x)) }
 func arctan2Deg(y, x float64) float64 { return radToDeg(math.Atan2(y, x)) }
 
 // fixAngle menormalisasi sudut ke rentang 0-360 derajat.
@@ -74,13 +75,4 @@ func fixAngle(a float64) float64 {
 		a += 360.0
 	}
 	return a
-}
-
-// fixHour menormalisasi jam ke rentang 0-24.
-func fixHour(h float64) float64 {
-	h = h - 24.0*math.Floor(h/24.0)
-	if h < 0 {
-		h += 24.0
-	}
-	return h
 }
