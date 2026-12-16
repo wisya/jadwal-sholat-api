@@ -96,13 +96,22 @@ GET /api/v1/sholat/jadwal/3273/today?method=static
 - Juni 2025 lengkap untuk seluruh lokasi. Bulan lain tahun 2025 tersedia untuk ID 1203, 1271, 1307, 1376, 2192, 3191, 3271, 3273, 3307, 3471, 5171, 5313, 7371, 9171 dan 9405.
 - `today` mengikuti tanggal lokal kota. Periode yang tidak diarsipkan menghasilkan HTTP 404 tanpa beralih ke metode hitung. Koordinat bebas dengan `method=static` menghasilkan HTTP 400.
 
-Untuk memperbarui arsip, siapkan respons asli per bulan dalam folder `sihat-YYYY` dengan nama `ID-MM.json`. Sertakan seluruh folder tahun lama dan baru. Perintah berikut memvalidasi lokasi, tanggal dan waktu lalu mengemas jadwal ke `data/sihat.zip` yang disertakan saat kompilasi.
+### Pemeliharaan arsip
+
+Gunakan Python 3.10+ di komputer pemeliharaan. Hanya skrip pengunduh yang menghubungi SIHAT. Dari direktori proyek, ambil dan validasi seluruh data tahun tujuan, lalu gabungkan cache yang sudah lengkap.
 
 ```bash
-python3 tools/pack_sihat.py ../sihat-2025 ../sihat-2026
+python3 -B tools/update_sihat.py 2027
+python3 -B tools/update_sihat.py 2027 --offline --apply
 go test ./...
+go test -tags regression -run TestAnnualRegression .
 go build .
 ```
+
+- Cache mentah berada di `../sihat-YYYY/ID-MM.json`. Gunakan `--cache DIR` untuk memilih direktori induk. Jalankan kembali untuk melanjutkan unduhan. Gunakan `--refresh` untuk mengambil ulang data dari SIHAT.
+- Untuk satu bulan dan wilayah gunakan misalnya `2026 --month 1 --ids 3273`. Jakarta memakai 3191. Tanpa `--apply`, ZIP tetap utuh. Kombinasi `--offline --apply` menolak cache yang tidak lengkap untuk cakupan yang diminta.
+- `python3 -B tools/pack_sihat.py ../sihat-2026` menggabungkan hanya berkas JSON yang disediakan. Bulan lain tidak dihapus. ZIP diganti secara atomik setelah validasi. Periksa perubahan dan jalankan ulang binary hasil build untuk memakai arsip baru.
+- Workflow **Annual SIHAT archive** dijalankan setiap 2 Januari pukul 03.17 UTC setelah masuk cabang utama, atau secara manual melalui GitHub Actions. Hasilnya berupa artefak ZIP kandidat untuk ditinjau. Workflow tidak menulis ke cabang atau melakukan deploy. Unduh artefak dan gunakan berkas `sihat.zip` di dalamnya sebagai `data/sihat.zip` setelah ditinjau.
 
 ### Metode perhitungan
 

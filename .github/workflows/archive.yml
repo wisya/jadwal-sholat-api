@@ -1,0 +1,33 @@
+name: Annual SIHAT archive
+on:
+  schedule:
+    - cron: '17 3 2 1 *'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Tahun arsip (kosong untuk tahun berjalan)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency: annual-sihat
+jobs:
+  verify-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Download and validate all months
+        env:
+          YEAR: ${{ inputs.year }}
+        run: python3 -B tools/update_sihat.py "${YEAR:-$(date -u +%Y)}" --cache "$RUNNER_TEMP" --apply
+      - run: go test ./... && go test -tags regression -run TestAnnualRegression .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sihat-reviewed-candidate
+          path: data/sihat.zip
+          retention-days: 30
