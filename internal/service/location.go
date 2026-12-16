@@ -12,6 +12,7 @@ var (
 	cities         []model.City
 	cityMap        map[string]*model.City // index by ID untuk O(1) lookup
 	allCitiesShort []model.CityShort      // cached slice untuk response cepat
+	searchNames    []string
 	citiesOnce     sync.Once
 )
 
@@ -27,7 +28,9 @@ func InitCities(jsonData []byte) error {
 		// Buat index map untuk lookup O(1) dan pre-cache CityShort slice
 		cityMap = make(map[string]*model.City, len(cities))
 		allCitiesShort = make([]model.CityShort, len(cities))
+		searchNames = make([]string, len(cities))
 		for i := range cities {
+			searchNames[i] = strings.ToUpper(cities[i].Lokasi)
 			cityMap[cities[i].ID] = &cities[i]
 			allCitiesShort[i] = model.CityShort{ID: cities[i].ID, Lokasi: cities[i].Lokasi}
 		}
@@ -49,9 +52,9 @@ func GetCityByID(id string) *model.City {
 func SearchCities(keyword string) []model.CityShort {
 	q := strings.ToUpper(strings.TrimSpace(keyword))
 	var result []model.CityShort
-	for _, c := range cities {
-		if strings.Contains(strings.ToUpper(c.Lokasi), q) {
-			result = append(result, model.CityShort{ID: c.ID, Lokasi: c.Lokasi})
+	for i, name := range searchNames {
+		if strings.Contains(name, q) {
+			result = append(result, allCitiesShort[i])
 		}
 	}
 	return result

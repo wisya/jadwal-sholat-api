@@ -3,6 +3,7 @@ package service
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"time"
 
 	"github.com/wisya/jadwal-sholat-api/internal/calculation"
@@ -55,23 +56,26 @@ func GetJadwalBulanan(cityID, monthStr string) (*model.JadwalResult, error) {
 
 	year := date.Year()
 	month := date.Month()
-	tz := config.TimezoneOffset[city.Timezone]
+	days := monthlySchedules.get(monthKey{city.ID, year, month}, func() map[string]model.Jadwal {
+		tz := config.TimezoneOffset[city.Timezone]
 
-	daysInMonth := time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
+		daysInMonth := time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
 
-	jadwalMap := make(map[string]model.Jadwal, daysInMonth)
-	for day := 1; day <= daysInMonth; day++ {
-		d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
-		dateKey := d.Format("2006-01-02")
-		jadwalMap[dateKey] = calculation.CalculatePrayerTimes(city.Lat, city.Lng, city.Elevation, tz, d)
-	}
+		jadwalMap := make(map[string]model.Jadwal, daysInMonth)
+		for day := 1; day <= daysInMonth; day++ {
+			d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+			dateKey := d.Format("2006-01-02")
+			jadwalMap[dateKey] = calculation.CalculatePrayerTimes(city.Lat, city.Lng, city.Elevation, tz, d)
+		}
 
+		return jadwalMap
+	})
 	return &model.JadwalResult{
 		ID:        city.ID,
 		Lokasi:    city.Lokasi,
 		Provinsi:  city.Provinsi,
 		Koordinat: model.Koordinat{Lat: city.Lat, Lng: city.Lng},
-		Jadwal:    jadwalMap,
+		Jadwal:    maps.Clone(days), // Pemanggil boleh mengubah hasil tanpa mengubah cache.
 	}, nil
 }
 
