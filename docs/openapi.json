@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Jadwal Sholat API",
-    "description": "API jadwal sholat dengan metode perhitungan Kementerian Agama RI (SIHAT). Dibuat menggunakan Go, sangat ringan, dan tanpa *external dependency*.",
+    "description": "Jadwal dihitung lokal dengan acuan SIHAT Kemenag. Hasil dapat berbeda dari jadwal resmi.",
     "version": "1.0.0"
   },
   "servers": [
@@ -210,7 +210,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
               "enum": ["default", "mixed", "tiered"],
@@ -277,7 +277,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
               "enum": ["default", "mixed", "tiered"],
@@ -354,7 +354,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
               "enum": ["default", "mixed", "tiered"],

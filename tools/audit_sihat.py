@@ -1,4 +1,4 @@
-"""Bandingkan tiga metode API lokal dengan 517 × 12 respons bulanan SIHAT 2026."""
+"""Bandingkan tiga metode API lokal dengan respons bulanan SIHAT."""
 import argparse
 import calendar
 import csv
@@ -24,11 +24,11 @@ def degrees(value):
     return (d + m / 60 + s / 3600) * (-1 if value[-1] == "S" else 1)
 
 
-def reference(path, city, month):
+def reference(path, city, month, year):
     raw = json.loads(path.read_text())
     name = raw["kabko"].replace("KAB. ADMINISTRASI ", "KAB. ")
     days = raw["data"]
-    dates = {f"2026-{month:02}-{d:02}" for d in range(1, calendar.monthrange(2026, month)[1] + 1)}
+    dates = {f"{year:04}-{month:02}-{d:02}" for d in range(1, calendar.monthrange(year, month)[1] + 1)}
     if (raw["status"] != 1 or name != city["lokasi"] or days.keys() != dates
             or abs(degrees(raw["lintang"]) - city["lat"]) > 1e-7
             or abs(degrees(raw["bujur"]) - city["lng"]) > 1e-7):
@@ -36,8 +36,8 @@ def reference(path, city, month):
     return days
 
 
-def schedule(client, city, month, method, dates):
-    client.request("GET", f"/api/v1/sholat/jadwal/{city['id']}/2026-{month:02}?method={method}")
+def schedule(client, city, month, year, method, dates):
+    client.request("GET", f"/api/v1/sholat/jadwal/{city['id']}/{year:04}-{month:02}?method={method}")
     response = client.getresponse()
     if response.status != 200:
         raise ValueError((city["id"], month, method, response.status))
@@ -56,19 +56,26 @@ def summary(hist):
             min(hist), max(hist), large]
 
 
-def audit(folder, client):
+def audit(folder, client, year, month_filter, ids):
     cities = [c for c in json.loads((ROOT / "data/cities.json").read_text())
               if c["id"] not in ALIASES]
     if (len({(c["lat"], c["lng"]) for c in cities}) != 517
             or len({c["id"] for c in cities}) != 517 or len(cities) != 517):
         raise ValueError("Diperlukan 517 titik unik")
+    if ids:
+        cities = [c for c in cities if c["id"] in ids]
+        if len(cities) != len(ids):
+            raise ValueError("ID ganda, alias atau tidak dikenal")
+    months = [month_filter] if month_filter else range(1, 13)
+    period = f"{year:04}-{month_filter:02}" if month_filter else str(year)
+    scope = "sampel" if ids else "nasional"
     groups = defaultdict(Counter)
     for city in cities:
-        for month in range(1, 13):
+        for month in months:
             path = folder / f"{city['id']}-{month:02}.json"
-            ref = reference(path, city, month)
+            ref = reference(path, city, month, year)
             for method in METHODS:
-                days = schedule(client, city, month, method, ref.keys())
+                days = schedule(client, city, month, year, method, ref.keys())
                 worst = dict.fromkeys(ref, 0)
                 for field in FIELDS:
                     hist = Counter()
@@ -76,12 +83,12 @@ def audit(folder, client):
                         delta = minutes(days[d][field]) - minutes(ref[d][field])
                         hist[delta] += 1
                         worst[d] = max(worst[d], abs(delta))
-                    for group, label in (("nasional", "2026"), ("bulan", f"2026-{month:02}"),
+                    for group, label in ((scope, period), ("bulan", f"{year:04}-{month:02}"),
                                          ("waktu", field), ("kota", city["id"]),
                                          ("kota_waktu", (city["id"], field))):
                         groups[group, label, method].update(hist)
-                    if month != 1:
-                        groups["nasional", "Feb-Des", method].update(hist)
+                    if not month_filter and month != 1:
+                        groups[scope, "Feb-Des", method].update(hist)
                 groups["harian", "maks_abs", method].update(worst.values())
     return cities, groups
 
@@ -91,15 +98,18 @@ def main():
     parser.add_argument("folder", type=Path, help="Direktori berkas ID-MM.json")
     parser.add_argument("output", type=Path)
     parser.add_argument("--port", type=int, default=3000)
+    parser.add_argument("--year", type=int, default=2026)
+    parser.add_argument("--month", type=int, choices=range(1, 13))
+    parser.add_argument("--ids", nargs="+", help="Batasi audit pada ID lokasi ini")
     args = parser.parse_args()
     client = HTTPConnection("localhost", args.port, timeout=30)
     try:
-        cities, groups = audit(args.folder, client)
+        cities, groups = audit(args.folder, client, args.year, args.month, args.ids)
     finally:
         client.close()
     names = {c["id"]: c["lokasi"] for c in cities}
     args.output.mkdir(parents=True, exist_ok=True)
-    for group in ("nasional", "bulan", "waktu", "kota", "kota_waktu", "harian"):
+    for group in ("sampel" if args.ids else "nasional", "bulan", "waktu", "kota", "kota_waktu", "harian"):
         with (args.output / f"{group}.csv").open("w", newline="") as out:
             writer = csv.writer(out, lineterminator="\n")
             keys = ["id", "lokasi"] if group.startswith("kota") else [group]

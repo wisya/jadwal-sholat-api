@@ -134,7 +134,7 @@ func TestHorizon(t *testing.T) {
 						t.Fatalf("mixed implementation mismatch %s %s", r.ID, day)
 					}
 				case "tiered":
-					got = minutes(Tiered.Calculate(c.Lat, c.Lng, c.Elevation, zone, d))
+					got = minutes(Tiered.CalculateCity(&c, d))
 				case "production":
 					got = minutes(CalculatePrayerTimes(c.Lat, c.Lng, c.Elevation, zone, d))
 				case "local-mixed":
