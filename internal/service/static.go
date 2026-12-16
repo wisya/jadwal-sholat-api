@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"strings"
 	"sync"
@@ -42,11 +43,20 @@ func staticMonth(id string, date time.Time) (map[string]model.Jadwal, error) {
 	}
 	days := monthlySchedules.get(monthKey{id, date.Year(), date.Month(), Static}, func() map[string]model.Jadwal {
 		raw, err := fs.ReadFile(archive, name)
-		var rows map[string]model.Jadwal
+		var rows [][]string
 		if err != nil || json.Unmarshal(raw, &rows) != nil || len(rows) != time.Date(date.Year(), date.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day() {
 			return nil
 		}
-		return rows
+		days := make(map[string]model.Jadwal, len(rows))
+		for i, row := range rows {
+			if len(row) != 9 {
+				return nil
+			}
+			days[fmt.Sprintf("%s-%02d", date.Format("2006-01"), i+1)] = model.Jadwal{
+				Tanggal: row[0], Imsak: row[1], Subuh: row[2], Terbit: row[3], Dhuha: row[4], Dzuhur: row[5], Ashar: row[6], Maghrib: row[7], Isya: row[8],
+			}
+		}
+		return days
 	})
 	if days == nil {
 		return nil, ErrStaticArchive
