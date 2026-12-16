@@ -31,6 +31,9 @@ type parameter struct {
 func exampleURL(path string, params []parameter) string {
 	query := url.Values{}
 	for _, p := range params {
+		if p.Example == nil {
+			continue
+		}
 		value := fmt.Sprint(p.Example)
 		switch p.In {
 		case "path":

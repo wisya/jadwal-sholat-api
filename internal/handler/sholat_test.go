@@ -106,3 +106,63 @@ func TestJadwalPeriod(t *testing.T) {
 		}
 	}
 }
+
+func TestScheduleMethods(t *testing.T) {
+	for _, tc := range []struct {
+		name, period, query string
+		handler             http.HandlerFunc
+	}{
+		{"day", "2026-01-15", "", GetJadwal},
+		{"month", "2026-01", "", GetJadwal},
+		{"today", "", "", GetJadwalToday},
+		{"coords", "", "lat=-6.1862&lng=106.834&elev=8&tanggal=2026-01-15&", GetJadwalByKoordinat},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			request := func(param string, code int) string {
+				t.Helper()
+				r := httptest.NewRequest("GET", "/?"+tc.query+param, nil)
+				r.SetPathValue("id", "3171")
+				r.SetPathValue("period", tc.period)
+				w := httptest.NewRecorder()
+				tc.handler(w, r)
+				if w.Code != code {
+					t.Fatalf("%s: got %d, want %d", param, w.Code, code)
+				}
+				return w.Body.String()
+			}
+			base := request("", 200)
+			mixed := request("method=mixed", 200)
+			if base == mixed || request("method=default", 200) != base || request("method=mixed", 200) != mixed {
+				t.Fatal("unexpected method selection or cache collision")
+			}
+			if tc.name != "today" {
+				for body, want := range map[string]string{base: "12:03", mixed: "12:05"} {
+					var resp struct {
+						Data struct{ Jadwal json.RawMessage }
+					}
+					if err := json.Unmarshal([]byte(body), &resp); err != nil {
+						t.Fatal(err)
+					}
+					raw := resp.Data.Jadwal
+					if tc.name == "month" {
+						var days map[string]json.RawMessage
+						if err := json.Unmarshal(raw, &days); err != nil {
+							t.Fatal(err)
+						}
+						raw = days["2026-01-15"]
+					}
+					var day model.Jadwal
+					if err := json.Unmarshal(raw, &day); err != nil {
+						t.Fatal(err)
+					}
+					if day.Dzuhur != want || day.Terbit != "05:46" {
+						t.Errorf("unexpected schedule %+v", day)
+					}
+				}
+			}
+			for _, param := range []string{"method=", "method=unknown", "method=default&method=mixed"} {
+				request(param, 400)
+			}
+		})
+	}
+}

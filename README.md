@@ -57,3 +57,20 @@ python3 tools/import_wilayah.py /tmp/wilayah.sql > data/cities.json.tmp &&
 mv data/cities.json.tmp data/cities.json &&
 go test ./...
 ```
+
+## Pilihan metode jadwal
+
+Parameter opsional `method` berlaku untuk jadwal hari ini, harian, bulanan, dan koordinat. Tanpa parameter atau dengan `method=default`, API mempertahankan perhitungan dan format respons lama. Nilai kosong, berulang, atau tidak dikenal menghasilkan HTTP 400.
+
+`method=mixed` memakai koordinat dan elevasi lokal. API menghitung ulang posisi Matahari satu kali pada perkiraan setiap waktu sebelum ihtiyati. Waktu dibulatkan ke atas, kecuali Terbit yang tetap dibulatkan ke bawah. Dzuhur memakai ihtiyati +3 menit, Terbit −2 menit dan waktu lainnya +2 menit. Imsak tetap 10 menit sebelum Subuh. Cache bulanan dipisahkan berdasarkan metode.
+
+Contoh permintaan:
+
+```http
+GET /api/v1/sholat/jadwal/3273/today?method=mixed
+GET /api/v1/sholat/jadwal/3171/2026-01-15?method=default
+GET /api/v1/sholat/jadwal/3171/2026-01?method=mixed
+GET /api/v1/sholat/jadwal/koordinat?lat=-6.9218&lng=107.6062&elev=710&tz=Asia/Jakarta&method=mixed
+```
+
+Metode ini eksperimental dan dapat berbeda dari jadwal resmi Kemenag. Dalam [audit SIHAT](docs/audit-2026.md) metode ini disebut **local-event**. Seluruh perhitungan berjalan offline.
