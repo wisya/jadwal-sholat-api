@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokumentasi {{.Info.Title}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183634;background:#f4f8f7;font:16px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:36px 5%}
+h1,h2{line-height:1.25;margin:.5em 0}
+a,summary{color:#06695b;font-weight:600;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0}
+article{background:white;border:1px solid #d4e4df;border-radius:14px;margin:20px 0;padding:clamp(16px,4vw,32px);scroll-margin:16px}
+article:target{border-color:#07806b}
+code{overflow-wrap:anywhere;color:#076758}
+b{background:#def5e9;color:#07594a;font-size:13px;padding:4px 8px;border-radius:5px}
+li{margin:6px 0}ul{padding-left:20px}
+summary{cursor:pointer}details{margin-top:16px}
+pre{background:#103331;color:#ecfffa;padding:16px;border-radius:8px;overflow:auto;max-height:420px}
+</style>
+</head>
+<body><main>
+<b>REFERENSI API · v{{.Info.Version}}</b>
+<h1>{{.Info.Title}}</h1>
+Jadwal sholat dengan metode Kemenag RI. Semua respons API menggunakan JSON.
+<nav aria-label="Berkas dan status"><a href="/api/v1/openapi.json">OpenAPI JSON</a><a href="/api/v1/health">Status server</a></nav>
+<nav aria-label="Daftar endpoint">
+{{range $path,$item := .Paths}}<a href="#{{$path}}">{{$item.Get.Summary}}</a>{{end}}
+</nav>
+{{range $path,$item := .Paths}}{{with $item.Get}}
+<article id="{{$path}}">
+<b>GET</b> <code>/api/v1{{$path}}</code>
+<h2>{{.Summary}}</h2>
+<p>{{.Description}}</p>
+{{with .Parameters}}<ul>{{range .}}
+<li><code>{{.Name}}</code> ({{if .Required}}wajib{{else}}opsional{{end}}) — {{.Description}}</li>
+{{end}}</ul>{{end}}
+<a href="{{exampleURL $path .Parameters}}">Coba permintaan →</a>
+{{range $status,$response := .Responses}}
+<details><summary>{{$status}} · {{$response.Description}}</summary>
+{{with index $response.Content "application/json"}}{{with .Example}}<pre>{{pretty .}}</pre>{{end}}{{end}}
+</details>
+{{end}}
+</article>
+{{end}}{{end}}
+</main></body></html>
