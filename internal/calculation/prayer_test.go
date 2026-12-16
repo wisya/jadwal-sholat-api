@@ -79,3 +79,21 @@ func TestExactMinuteBoundaries(t *testing.T) {
 		}
 	}
 }
+
+func TestTieredThresholds(t *testing.T) {
+	date := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	at := func(e float64) (string, string, string, string, string) {
+		j := Tiered.Calculate(-6.9215833, 107.6059972, e, 7, date)
+		return j.Terbit, j.Maghrib, j.Subuh, j.Isya, j.Imsak
+	}
+	rise, set, fajr, isha, imsak := at(499.99)
+	for _, e := range []float64{500, 712.02, 1749.99, 1750, 2400} {
+		r, s, f, i, m := at(e)
+		if r != "05:30" || s != "18:16" || r >= rise || s <= set {
+			t.Errorf("horizon at %g m: %s %s", e, r, s)
+		}
+		if e < 1750 && (f != fajr || i != isha || m != imsak) || e >= 1750 && (f >= fajr || i <= isha || m >= imsak) || toMinutes(f)-toMinutes(m) != 10 {
+			t.Errorf("twilight at %g m: %s %s %s", e, m, f, i)
+		}
+	}
+}

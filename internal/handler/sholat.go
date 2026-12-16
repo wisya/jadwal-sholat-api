@@ -124,11 +124,11 @@ func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bo
 	}
 	if len(values) == 1 {
 		method := calculation.Method(values[0])
-		if method == calculation.Default || method == calculation.Mixed {
+		if method == calculation.Default || method == calculation.Mixed || method == calculation.Tiered {
 			return method, true
 		}
 	}
-	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default atau mixed."})
+	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default, mixed, atau tiered."})
 	return "", false
 }
 

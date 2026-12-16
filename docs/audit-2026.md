@@ -165,3 +165,21 @@ Tabel berikut membandingkan selisih absolut rata-rata dalam menit terhadap jadwa
 Pada Januari, 86,98% waktu mixed dan 11,09% waktu default sama persis dengan SIHAT. Selisih maksimum masing-masing 5 dan 6 menit. Hasil setahun tidak mewakili seluruh wilayah.
 
 Pada metode mixed dengan GLO-30, koefisien kerendahan ufuk 1,76 dan 1,93 menit busur per akar meter menghasilkan rata-rata Januari 0,1719 dan 0,1720 menit. Pada sampel setahun hasilnya 0,3529 dan 0,3459 menit, lebih buruk daripada 0,3417 dengan koefisien saat ini (2,082). Tanpa koreksi elevasi hasilnya 0,3393 dan 0,7316 menit untuk Januari dan setahun. Karena hasil antarperiode tidak konsisten, koefisien produksi dipertahankan.
+
+## Uji sudut bertingkat tahun 2026
+
+Pada Januari, rata-rata Terbit mixed di kelompok 250 hingga kurang dari 500 m lebih awal 2,17 menit dan Maghrib lebih lambat 2,18 menit dari SIHAT. Di kelompok 500 hingga kurang dari 1.000 m, Terbit lebih lambat 0,57 menit dan Maghrib lebih awal 0,54 menit. Pola ini memotivasi percobaan sudut −1° dan −2° dengan batas 500 m. Pembulatan dan iterasi tetap sama dengan mixed.
+
+Perubahan ufuk saja menghasilkan 96,73% waktu cocok pada Januari. Di enam lokasi Papua mulai 1.778 m, Subuh masih terlambat sekitar empat menit dan Isya terlalu awal sekitar empat menit. Pola ini tidak terlihat pada titik 1.711 m. Untuk tiered dipilih ambang sementara 1.750 m untuk menurunkan kedua sudut satu derajat. Elevasi dan koordinat tetap. Dua ambang ini dapat menyebabkan loncatan sekitar empat menit dan perlu diuji lagi di wilayah lain.
+
+| Sampel SIHAT | Jumlah waktu | MAE mixed → tiered (menit) | Cocok mixed → tiered | Maksimum tiered (menit) |
+|---|---:|---:|---:|---:|
+| Januari, 517 lokasi | 128.216 | 0,1758 → 0,0395 | 86,98% → 97,16% | 5 |
+| Februari–Desember, 10 lokasi | 26.720 | 0,3322 → 0,0374 | 81,88% → 96,26% | 1 |
+| Juli, 14 lokasi pilihan | 3.472 | 1,1155 → 0,4104 | 60,94% → 89,57% | 5 |
+
+Kecocokan dihitung per waktu hingga menit, termasuk Imsak yang mengikuti Subuh. Januari digunakan untuk memilih model. Sampel Februari–Desember mencakup sembilan lokasi audit tahunan ditambah Kota Yogyakarta. Sebagian data tahunan sudah diperiksa saat analisis. Sampel tambahan Juli sengaja mencakup wilayah pegunungan dan lokasi dengan selisih besar. Hasil ini belum mewakili 517 lokasi sepanjang tahun.
+
+Di Januari, selisih tiered di atas dua menit terjadi di Tapanuli Selatan, Lima Puluh Kota, Payakumbuh, Pekajang (Lingga), Kota Bogor dan Lembata. Pada sampel Juli, rata-rata selisih absolut Terbit dan Maghrib masih 1,574 dan 1,604 menit. Hindari menganggap tiered selalu lebih dekat untuk setiap kota. Gunakan jadwal resmi untuk kepastian waktu ibadah.
+
+Untuk mengulang audit dengan sampel SIHAT lokal yang sama formatnya dengan TestHorizon, jalankan `SIHAT_SAMPLE=/path/sample.json go test -count=1 -tags audit -run '^TestHorizon$' -v ./internal/calculation`. Bandingkan baris local-event (mixed) dan tiered.

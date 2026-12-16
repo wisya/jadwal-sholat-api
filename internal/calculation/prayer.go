@@ -14,6 +14,7 @@ type Method string
 const (
 	Default Method = "default"
 	Mixed   Method = "mixed"
+	Tiered  Method = "tiered"
 )
 
 // CalculatePrayerTimes menghitung jadwal sholat untuk satu hari.
@@ -43,6 +44,17 @@ func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.
 	// 4) Koreksi ketinggian lokasi untuk Terbit/Maghrib
 	elevCorr := 0.0347 * math.Sqrt(math.Max(0, elevation))
 	sunriseAngle := -(0.8333 + elevCorr)
+	// Model empiris untuk perbandingan dengan SIHAT, bukan rumus resmi.
+	if method == Tiered {
+		sunriseAngle = -1
+		if elevation >= 500 {
+			sunriseAngle = -2
+		}
+		if elevation >= 1750 {
+			p.FajrAngle--
+			p.IshaAngle--
+		}
+	}
 	sunHourAngle := hourAngle(lat, dec, sunriseAngle)
 
 	// 5) Hitung masing-masing waktu
@@ -59,7 +71,7 @@ func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.
 	dayName := config.NamaHari[date.Weekday()]
 	tanggal := fmt.Sprintf("%s, %02d/%02d/%04d", dayName, day, month, year)
 
-	if method == Mixed {
+	if method == Mixed || method == Tiered {
 		// Konversi perkiraan jam lokal ke UTC sebelum menghitung ulang posisi Matahari.
 		at := func(localHour float64) (float64, float64) {
 			position := CalcSunPosition(jd + (localHour-timezone)/24)
