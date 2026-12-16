@@ -9,12 +9,1461 @@
     "timezone": "Asia/Jakarta"
   },
   {
+    "id": "1102",
+    "lokasi": "KAB. ACEH TENGGARA",
+    "provinsi": "ACEH",
+    "lat": 3.47336,
+    "lng": 97.819243,
+    "elevation": 168.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1103",
+    "lokasi": "KAB. ACEH TIMUR",
+    "provinsi": "ACEH",
+    "lat": 4.932737,
+    "lng": 97.783844,
+    "elevation": 10.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1104",
+    "lokasi": "KAB. ACEH TENGAH",
+    "provinsi": "ACEH",
+    "lat": 4.622057,
+    "lng": 96.845668,
+    "elevation": 1262.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1105",
+    "lokasi": "KAB. ACEH BARAT",
+    "provinsi": "ACEH",
+    "lat": 4.15301,
+    "lng": 96.131441,
+    "elevation": 5.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1106",
+    "lokasi": "KAB. ACEH BESAR",
+    "provinsi": "ACEH",
+    "lat": 5.29734,
+    "lng": 95.610871,
+    "elevation": 136.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1107",
+    "lokasi": "KAB. PIDIE",
+    "provinsi": "ACEH",
+    "lat": 5.3676,
+    "lng": 95.95788,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1108",
+    "lokasi": "KAB. ACEH UTARA",
+    "provinsi": "ACEH",
+    "lat": 5.075716,
+    "lng": 97.302624,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1109",
+    "lokasi": "KAB. SIMEULUE",
+    "provinsi": "ACEH",
+    "lat": 2.461413,
+    "lng": 96.380377,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1110",
+    "lokasi": "KAB. ACEH SINGKIL",
+    "provinsi": "ACEH",
+    "lat": 2.271094,
+    "lng": 97.815325,
+    "elevation": 4.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1111",
+    "lokasi": "KAB. BIREUEN",
+    "provinsi": "ACEH",
+    "lat": 5.207565,
+    "lng": 96.726403,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1112",
+    "lokasi": "KAB. ACEH BARAT DAYA",
+    "provinsi": "ACEH",
+    "lat": 3.739103,
+    "lng": 96.851505,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1113",
+    "lokasi": "KAB. GAYO LUES",
+    "provinsi": "ACEH",
+    "lat": 3.993465,
+    "lng": 97.324502,
+    "elevation": 1001.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1114",
+    "lokasi": "KAB. ACEH JAYA",
+    "provinsi": "ACEH",
+    "lat": 4.624132,
+    "lng": 95.616812,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1115",
+    "lokasi": "KAB. NAGAN RAYA",
+    "provinsi": "ACEH",
+    "lat": 4.169427,
+    "lng": 96.324374,
+    "elevation": 37.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1116",
+    "lokasi": "KAB. ACEH TAMIANG",
+    "provinsi": "ACEH",
+    "lat": 4.301276,
+    "lng": 98.045715,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1117",
+    "lokasi": "KAB. BENER MERIAH",
+    "provinsi": "ACEH",
+    "lat": 4.702762,
+    "lng": 96.861953,
+    "elevation": 1337.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1118",
+    "lokasi": "KAB. PIDIE JAYA",
+    "provinsi": "ACEH",
+    "lat": 5.228899,
+    "lng": 96.244757,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1171",
+    "lokasi": "KOTA BANDA ACEH",
+    "provinsi": "ACEH",
+    "lat": 5.55005,
+    "lng": 95.317827,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1172",
+    "lokasi": "KOTA SABANG",
+    "provinsi": "ACEH",
+    "lat": 5.892656,
+    "lng": 95.321117,
+    "elevation": 38.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1173",
+    "lokasi": "KOTA LHOKSEUMAWE",
+    "provinsi": "ACEH",
+    "lat": 5.179364,
+    "lng": 97.14894,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1174",
+    "lokasi": "KOTA LANGSA",
+    "provinsi": "ACEH",
+    "lat": 4.469482,
+    "lng": 97.966446,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1175",
+    "lokasi": "KOTA SUBULUSSALAM",
+    "provinsi": "ACEH",
+    "lat": 2.670792,
+    "lng": 97.993012,
+    "elevation": 73.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1201",
+    "lokasi": "KAB. TAPANULI TENGAH",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.68469,
+    "lng": 98.827717,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1202",
+    "lokasi": "KAB. TAPANULI UTARA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.02185,
+    "lng": 98.961791,
+    "elevation": 978.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1203",
+    "lokasi": "KAB. TAPANULI SELATAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.519662,
+    "lng": 99.302843,
+    "elevation": 892.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1204",
+    "lokasi": "KAB. NIAS",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.241755,
+    "lng": 97.649918,
+    "elevation": 52.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1205",
+    "lokasi": "KAB. LANGKAT",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.742686,
+    "lng": 98.447535,
+    "elevation": 14.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1206",
+    "lokasi": "KAB. KARO",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.11068,
+    "lng": 98.501335,
+    "elevation": 1221.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1207",
+    "lokasi": "KAB. DELI SERDANG",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.550719,
+    "lng": 98.866442,
+    "elevation": 18.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1208",
+    "lokasi": "KAB. SIMALUNGUN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.965349,
+    "lng": 98.8621,
+    "elevation": 993.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1209",
+    "lokasi": "KAB. ASAHAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.988106,
+    "lng": 99.612836,
+    "elevation": 20.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1210",
+    "lokasi": "KAB. LABUHANBATU",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.07009,
+    "lng": 99.857086,
+    "elevation": 34.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1211",
+    "lokasi": "KAB. DAIRI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.747967,
+    "lng": 98.313969,
+    "elevation": 1066.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1212",
+    "lokasi": "KAB. TOBA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.331801,
+    "lng": 99.051021,
+    "elevation": 960.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1213",
+    "lokasi": "KAB. MANDAILING NATAL",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 0.796726,
+    "lng": 99.578809,
+    "elevation": 291.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1214",
+    "lokasi": "KAB. NIAS SELATAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 0.583377,
+    "lng": 97.777885,
+    "elevation": 35.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1215",
+    "lokasi": "KAB. PAKPAK BHARAT",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.541054,
+    "lng": 98.322589,
+    "elevation": 1026.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1216",
+    "lokasi": "KAB. HUMBANG HASUNDUTAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.250279,
+    "lng": 98.790454,
+    "elevation": 1530.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1217",
+    "lokasi": "KAB. SAMOSIR",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.559871,
+    "lng": 98.722389,
+    "elevation": 917.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1218",
+    "lokasi": "KAB. SERDANG BEDAGAI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.491265,
+    "lng": 99.12592,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1219",
+    "lokasi": "KAB. BATU BARA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.171775,
+    "lng": 99.420981,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1220",
+    "lokasi": "KAB. PADANG LAWAS UTARA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.494549,
+    "lng": 99.619709,
+    "elevation": 102.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1221",
+    "lokasi": "KAB. PADANG LAWAS",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.05559,
+    "lng": 99.77552,
+    "elevation": 161.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1222",
+    "lokasi": "KAB. LABUHANBATU SELATAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.868221,
+    "lng": 100.041146,
+    "elevation": 30.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1223",
+    "lokasi": "KAB. LABUHANBATU UTARA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.562849,
+    "lng": 99.658069,
+    "elevation": 23.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1224",
+    "lokasi": "KAB. NIAS UTARA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.389322,
+    "lng": 97.381362,
+    "elevation": 173.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1225",
+    "lokasi": "KAB. NIAS BARAT",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 0.998963,
+    "lng": 97.495252,
+    "elevation": 122.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1271",
+    "lokasi": "KOTA MEDAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.590246,
+    "lng": 98.674972,
+    "elevation": 24.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1272",
+    "lokasi": "KOTA PEMATANGSIANTAR",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.956496,
+    "lng": 99.061821,
+    "elevation": 402.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1273",
+    "lokasi": "KOTA SIBOLGA",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.746021,
+    "lng": 98.775588,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1274",
+    "lokasi": "KOTA TANJUNGBALAI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 2.947754,
+    "lng": 99.766719,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1275",
+    "lokasi": "KOTA BINJAI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.602977,
+    "lng": 98.483181,
+    "elevation": 36.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1276",
+    "lokasi": "KOTA TEBING TINGGI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 3.327565,
+    "lng": 99.166318,
+    "elevation": 25.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1277",
+    "lokasi": "KOTA PADANGSIDIMPUAN",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.377645,
+    "lng": 99.271446,
+    "elevation": 309.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1278",
+    "lokasi": "KOTA GUNUNGSITOLI",
+    "provinsi": "SUMATERA UTARA",
+    "lat": 1.282641,
+    "lng": 97.613463,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1301",
+    "lokasi": "KAB. PESISIR SELATAN",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -1.348016,
+    "lng": 100.577717,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1302",
+    "lokasi": "KAB. SOLOK",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.951571,
+    "lng": 100.621364,
+    "elevation": 1026.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1303",
+    "lokasi": "KAB. SIJUNJUNG",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.665781,
+    "lng": 100.94461,
+    "elevation": 157.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1304",
+    "lokasi": "KAB. TANAH DATAR",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.474365,
+    "lng": 100.623418,
+    "elevation": 415.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1305",
+    "lokasi": "KAB. PADANG PARIAMAN",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.620998,
+    "lng": 100.306542,
+    "elevation": 81.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1306",
+    "lokasi": "KAB. AGAM",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.315193,
+    "lng": 100.029656,
+    "elevation": 89.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1307",
+    "lokasi": "KAB. LIMA PULUH KOTA",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.152394,
+    "lng": 100.660738,
+    "elevation": 526.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1308",
+    "lokasi": "KAB. PASAMAN",
+    "provinsi": "SUMATERA BARAT",
+    "lat": 0.140391,
+    "lng": 100.166987,
+    "elevation": 449.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1309",
+    "lokasi": "KAB. KEPULAUAN MENTAWAI",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -2.054156,
+    "lng": 99.58047,
+    "elevation": 67.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1310",
+    "lokasi": "KAB. DHARMASRAYA",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.952986,
+    "lng": 101.494113,
+    "elevation": 120.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1311",
+    "lokasi": "KAB. SOLOK SELATAN",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -1.556221,
+    "lng": 101.239503,
+    "elevation": 559.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1312",
+    "lokasi": "KAB. PASAMAN BARAT",
+    "provinsi": "SUMATERA BARAT",
+    "lat": 0.110378,
+    "lng": 99.827787,
+    "elevation": 72.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1371",
+    "lokasi": "KOTA PADANG",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.875877,
+    "lng": 100.387288,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1372",
+    "lokasi": "KOTA SOLOK",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.799481,
+    "lng": 100.652782,
+    "elevation": 389.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1373",
+    "lokasi": "KOTA SAWAHLUNTO",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.675037,
+    "lng": 100.767501,
+    "elevation": 358.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1374",
+    "lokasi": "KOTA PADANG PANJANG",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.462119,
+    "lng": 100.390399,
+    "elevation": 757.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1375",
+    "lokasi": "KOTA BUKITTINGGI",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.285465,
+    "lng": 100.367807,
+    "elevation": 936.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1376",
+    "lokasi": "KOTA PAYAKUMBUH",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.222518,
+    "lng": 100.631978,
+    "elevation": 509.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1377",
+    "lokasi": "KOTA PARIAMAN",
+    "provinsi": "SUMATERA BARAT",
+    "lat": -0.62899,
+    "lng": 100.137713,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1401",
+    "lokasi": "KAB. KAMPAR",
+    "provinsi": "RIAU",
+    "lat": 0.313892,
+    "lng": 101.017989,
+    "elevation": 104.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1402",
+    "lokasi": "KAB. INDRAGIRI HULU",
+    "provinsi": "RIAU",
+    "lat": -0.393003,
+    "lng": 102.437572,
+    "elevation": 32.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1403",
+    "lokasi": "KAB. BENGKALIS",
+    "provinsi": "RIAU",
+    "lat": 1.473192,
+    "lng": 102.113335,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1404",
+    "lokasi": "KAB. INDRAGIRI HILIR",
+    "provinsi": "RIAU",
+    "lat": -0.315191,
+    "lng": 103.15785,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1405",
+    "lokasi": "KAB. PELALAWAN",
+    "provinsi": "RIAU",
+    "lat": 0.383787,
+    "lng": 101.841958,
+    "elevation": 19.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1406",
+    "lokasi": "KAB. ROKAN HULU",
+    "provinsi": "RIAU",
+    "lat": 0.899709,
+    "lng": 100.30741,
+    "elevation": 68.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1407",
+    "lokasi": "KAB. ROKAN HILIR",
+    "provinsi": "RIAU",
+    "lat": 2.099494,
+    "lng": 100.817651,
+    "elevation": 13.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1408",
+    "lokasi": "KAB. SIAK",
+    "provinsi": "RIAU",
+    "lat": 0.804539,
+    "lng": 102.020319,
+    "elevation": 18.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1409",
+    "lokasi": "KAB. KUANTAN SINGINGI",
+    "provinsi": "RIAU",
+    "lat": -0.505301,
+    "lng": 101.538077,
+    "elevation": 114.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1410",
+    "lokasi": "KAB. KEPULAUAN MERANTI",
+    "provinsi": "RIAU",
+    "lat": 1.000703,
+    "lng": 102.725682,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1471",
+    "lokasi": "KOTA PEKANBARU",
+    "provinsi": "RIAU",
+    "lat": 0.513419,
+    "lng": 101.447022,
+    "elevation": 17.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1472",
+    "lokasi": "KOTA DUMAI",
+    "provinsi": "RIAU",
+    "lat": 1.605411,
+    "lng": 101.39166,
+    "elevation": 21.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1501",
+    "lokasi": "KAB. KERINCI",
+    "provinsi": "JAMBI",
+    "lat": -2.057363,
+    "lng": 101.388466,
+    "elevation": 841.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1502",
+    "lokasi": "KAB. MERANGIN",
+    "provinsi": "JAMBI",
+    "lat": -2.060061,
+    "lng": 102.274329,
+    "elevation": 98.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1503",
+    "lokasi": "KAB. SAROLANGUN",
+    "provinsi": "JAMBI",
+    "lat": -2.313216,
+    "lng": 102.750412,
+    "elevation": 55.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1504",
+    "lokasi": "KAB. BATANGHARI",
+    "provinsi": "JAMBI",
+    "lat": -1.693609,
+    "lng": 103.272996,
+    "elevation": 17.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1505",
+    "lokasi": "KAB. MUARO JAMBI",
+    "provinsi": "JAMBI",
+    "lat": -1.448251,
+    "lng": 103.515496,
+    "elevation": 32.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1506",
+    "lokasi": "KAB. TANJUNG JABUNG BARAT",
+    "provinsi": "JAMBI",
+    "lat": -0.826701,
+    "lng": 103.461214,
+    "elevation": 4.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1507",
+    "lokasi": "KAB. TANJUNG JABUNG TIMUR",
+    "provinsi": "JAMBI",
+    "lat": -1.206229,
+    "lng": 103.790428,
+    "elevation": 27.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1508",
+    "lokasi": "KAB. BUNGO",
+    "provinsi": "JAMBI",
+    "lat": -1.516316,
+    "lng": 102.118689,
+    "elevation": 105.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1509",
+    "lokasi": "KAB. TEBO",
+    "provinsi": "JAMBI",
+    "lat": -1.466216,
+    "lng": 102.358276,
+    "elevation": 71.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1571",
+    "lokasi": "KOTA JAMBI",
+    "provinsi": "JAMBI",
+    "lat": -1.630501,
+    "lng": 103.60727,
+    "elevation": 22.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1572",
+    "lokasi": "KOTA SUNGAI PENUH",
+    "provinsi": "JAMBI",
+    "lat": -2.07091,
+    "lng": 101.396078,
+    "elevation": 856.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1601",
+    "lokasi": "KAB. OGAN KOMERING ULU",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -4.16571,
+    "lng": 104.197771,
+    "elevation": 61.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1602",
+    "lokasi": "KAB. OGAN KOMERING",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.411646,
+    "lng": 104.82302,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1603",
+    "lokasi": "KAB. MUARA ENIM",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.65563,
+    "lng": 103.777004,
+    "elevation": 41.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1604",
+    "lokasi": "KAB. LAHAT",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.778186,
+    "lng": 103.550481,
+    "elevation": 119.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1605",
+    "lokasi": "KAB. MUSI RAWAS",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.243508,
+    "lng": 103.011586,
+    "elevation": 67.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1606",
+    "lokasi": "KAB. MUSI BANYUASIN",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -2.888843,
+    "lng": 103.840229,
+    "elevation": 14.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1607",
+    "lokasi": "KAB. BANYUASIN",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -2.916811,
+    "lng": 104.406642,
+    "elevation": 27.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1608",
+    "lokasi": "KAB. OGAN KOMERING ULU TIMUR",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -4.368781,
+    "lng": 104.358447,
+    "elevation": 110.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1609",
+    "lokasi": "KAB. OGAN KOMERING ULU SELATAN",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -4.532324,
+    "lng": 104.095362,
+    "elevation": 236.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1610",
+    "lokasi": "KAB. OGAN ILIR",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.260584,
+    "lng": 104.652535,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1611",
+    "lokasi": "KAB. EMPAT LAWANG",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.609844,
+    "lng": 103.102764,
+    "elevation": 177.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1612",
+    "lokasi": "KAB. PENUKAL ABAB LEMATANG ILIR",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.309874,
+    "lng": 103.884051,
+    "elevation": 65.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1613",
+    "lokasi": "KAB. MUSI RAWAS UTARA",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -2.73469,
+    "lng": 102.901127,
+    "elevation": 39.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1671",
+    "lokasi": "KOTA PALEMBANG",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -2.991046,
+    "lng": 104.756751,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1672",
+    "lokasi": "KOTA PAGAR ALAM",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -4.039322,
+    "lng": 103.19702,
+    "elevation": 996.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1673",
+    "lokasi": "KOTA LUBUK LINGGAU",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.325842,
+    "lng": 102.825387,
+    "elevation": 192.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1674",
+    "lokasi": "KOTA PRABUMULIH",
+    "provinsi": "SUMATERA SELATAN",
+    "lat": -3.368938,
+    "lng": 104.308426,
+    "elevation": 33.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1701",
+    "lokasi": "KAB. BENGKULU SELATAN",
+    "provinsi": "BENGKULU",
+    "lat": -4.439935,
+    "lng": 102.895202,
+    "elevation": 30.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1702",
+    "lokasi": "KAB. REJANG LEBONG",
+    "provinsi": "BENGKULU",
+    "lat": -3.477964,
+    "lng": 102.531886,
+    "elevation": 665.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1703",
+    "lokasi": "KAB. BENGKULU UTARA",
+    "provinsi": "BENGKULU",
+    "lat": -3.436858,
+    "lng": 102.201786,
+    "elevation": 179.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1704",
+    "lokasi": "KAB. KAUR",
+    "provinsi": "BENGKULU",
+    "lat": -4.75911,
+    "lng": 103.3491,
+    "elevation": 54.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1705",
+    "lokasi": "KAB. SELUMA",
+    "provinsi": "BENGKULU",
+    "lat": -4.07763,
+    "lng": 102.556254,
+    "elevation": 88.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1706",
+    "lokasi": "KAB. MUKOMUKO",
+    "provinsi": "BENGKULU",
+    "lat": -2.552763,
+    "lng": 101.104214,
+    "elevation": 5.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1707",
+    "lokasi": "KAB. LEBONG",
+    "provinsi": "BENGKULU",
+    "lat": -3.157449,
+    "lng": 102.182847,
+    "elevation": 580.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1708",
+    "lokasi": "KAB. KEPAHIANG",
+    "provinsi": "BENGKULU",
+    "lat": -3.625109,
+    "lng": 102.556345,
+    "elevation": 560.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1709",
+    "lokasi": "KAB. BENGKULU TENGAH",
+    "provinsi": "BENGKULU",
+    "lat": -3.772855,
+    "lng": 102.38999,
+    "elevation": 53.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1771",
+    "lokasi": "KOTA BENGKULU",
+    "provinsi": "BENGKULU",
+    "lat": -3.792845,
+    "lng": 102.260764,
+    "elevation": 22.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1801",
+    "lokasi": "KAB. LAMPUNG SELATAN",
+    "provinsi": "LAMPUNG",
+    "lat": -5.717676,
+    "lng": 105.585348,
+    "elevation": 17.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1802",
+    "lokasi": "KAB. LAMPUNG TENGAH",
+    "provinsi": "LAMPUNG",
+    "lat": -4.977247,
+    "lng": 105.21014,
+    "elevation": 34.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1803",
+    "lokasi": "KAB. LAMPUNG UTARA",
+    "provinsi": "LAMPUNG",
+    "lat": -4.82919,
+    "lng": 104.887445,
+    "elevation": 37.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1804",
+    "lokasi": "KAB. LAMPUNG BARAT",
+    "provinsi": "LAMPUNG",
+    "lat": -5.018975,
+    "lng": 104.060763,
+    "elevation": 907.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1805",
+    "lokasi": "KAB. TULANG BAWANG",
+    "provinsi": "LAMPUNG",
+    "lat": -4.494997,
+    "lng": 105.220212,
+    "elevation": 21.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1806",
+    "lokasi": "KAB. TANGGAMUS",
+    "provinsi": "LAMPUNG",
+    "lat": -5.480675,
+    "lng": 104.6823,
+    "elevation": 267.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1807",
+    "lokasi": "KAB. LAMPUNG TIMUR",
+    "provinsi": "LAMPUNG",
+    "lat": -5.048183,
+    "lng": 105.528255,
+    "elevation": 29.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1808",
+    "lokasi": "KAB. WAY KANAN",
+    "provinsi": "LAMPUNG",
+    "lat": -4.506182,
+    "lng": 104.511314,
+    "elevation": 70.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1809",
+    "lokasi": "KAB. PESAWARAN",
+    "provinsi": "LAMPUNG",
+    "lat": -5.397533,
+    "lng": 105.070108,
+    "elevation": 163.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1810",
+    "lokasi": "KAB. PRINGSEWU",
+    "provinsi": "LAMPUNG",
+    "lat": -5.344242,
+    "lng": 105.006402,
+    "elevation": 96.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1811",
+    "lokasi": "KAB. MESUJI",
+    "provinsi": "LAMPUNG",
+    "lat": -3.873163,
+    "lng": 105.427879,
+    "elevation": 17.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1812",
+    "lokasi": "KAB. TULANG BAWANG BARAT",
+    "provinsi": "LAMPUNG",
+    "lat": -4.499407,
+    "lng": 105.1199,
+    "elevation": 41.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1813",
+    "lokasi": "KAB. PESISIR BARAT",
+    "provinsi": "LAMPUNG",
+    "lat": -5.188425,
+    "lng": 103.934584,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1871",
+    "lokasi": "KOTA BANDAR LAMPUNG",
+    "provinsi": "LAMPUNG",
+    "lat": -5.429579,
+    "lng": 105.262568,
+    "elevation": 90.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1872",
+    "lokasi": "KOTA METRO",
+    "provinsi": "LAMPUNG",
+    "lat": -5.113689,
+    "lng": 105.306904,
+    "elevation": 62.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1901",
+    "lokasi": "KAB. BANGKA",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -1.887311,
+    "lng": 106.104827,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1902",
+    "lokasi": "KAB. BELITUNG",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -2.742308,
+    "lng": 107.654315,
+    "elevation": 37.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1903",
+    "lokasi": "KAB. BANGKA SELATAN",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -3.019747,
+    "lng": 106.511747,
+    "elevation": 31.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1904",
+    "lokasi": "KAB. BANGKA TENGAH",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -2.515349,
+    "lng": 106.415894,
+    "elevation": 20.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1905",
+    "lokasi": "KAB. BANGKA BARAT",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -2.05861,
+    "lng": 105.201381,
+    "elevation": 37.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1906",
+    "lokasi": "KAB. BELITUNG TIMUR",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -2.883346,
+    "lng": 108.239304,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "1971",
+    "lokasi": "KOTA PANGKAL PINANG",
+    "provinsi": "KEPULAUAN BANGKA BELITUNG",
+    "lat": -2.140979,
+    "lng": 106.115914,
+    "elevation": 15.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2101",
+    "lokasi": "KAB. BINTAN",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 1.086704,
+    "lng": 104.502145,
+    "elevation": 21.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2102",
+    "lokasi": "KAB. KARIMUN",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 1.032978,
+    "lng": 103.375781,
+    "elevation": 13.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2103",
+    "lokasi": "KAB. NATUNA",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 3.923444,
+    "lng": 108.336932,
+    "elevation": 73.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2104",
+    "lokasi": "KAB. LINGGA",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": -0.209993,
+    "lng": 104.604659,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2105",
+    "lokasi": "KAB. KEPULAUAN ANAMBAS",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 3.214546,
+    "lng": 106.248702,
+    "elevation": 148.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2171",
+    "lokasi": "KOTA BATAM",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 1.128745,
+    "lng": 104.055333,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "2172",
+    "lokasi": "KOTA TANJUNG PINANG",
+    "provinsi": "KEPULAUAN RIAU",
+    "lat": 0.965343,
+    "lng": 104.440987,
+    "elevation": 65.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3101",
+    "lokasi": "KAB. KEPULAUAN SERIBU",
+    "provinsi": "DKI JAKARTA",
+    "lat": -5.746481,
+    "lng": 106.61316,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
     "id": "3171",
     "lokasi": "KOTA JAKARTA PUSAT",
     "provinsi": "DKI JAKARTA",
     "lat": -6.1862,
-    "lng": 106.8340,
+    "lng": 106.834,
     "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3172",
+    "lokasi": "KOTA JAKARTA UTARA",
+    "provinsi": "DKI JAKARTA",
+    "lat": -6.120028,
+    "lng": 106.892495,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3173",
+    "lokasi": "KOTA JAKARTA BARAT",
+    "provinsi": "DKI JAKARTA",
+    "lat": -6.184335,
+    "lng": 106.736621,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3174",
+    "lokasi": "KOTA JAKARTA SELATAN",
+    "provinsi": "DKI JAKARTA",
+    "lat": -6.247775,
+    "lng": 106.807637,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3175",
+    "lokasi": "KOTA JAKARTA TIMUR",
+    "provinsi": "DKI JAKARTA",
+    "lat": -6.213686,
+    "lng": 106.944008,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3201",
+    "lokasi": "KAB. BOGOR",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.479479,
+    "lng": 106.824717,
+    "elevation": 134.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3202",
+    "lokasi": "KAB. SUKABUMI",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.989165,
+    "lng": 106.550223,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3203",
+    "lokasi": "KAB. CIANJUR",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.822746,
+    "lng": 107.139484,
+    "elevation": 456.0,
     "timezone": "Asia/Jakarta"
   },
   {
@@ -27,12 +1476,147 @@
     "timezone": "Asia/Jakarta"
   },
   {
+    "id": "3205",
+    "lokasi": "KAB. GARUT",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.202672,
+    "lng": 107.886068,
+    "elevation": 761.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3206",
+    "lokasi": "KAB. TASIKMALAYA",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.361039,
+    "lng": 108.113076,
+    "elevation": 400.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3207",
+    "lokasi": "KAB. CIAMIS",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.325899,
+    "lng": 108.351401,
+    "elevation": 207.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3208",
+    "lokasi": "KAB. KUNINGAN",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.975865,
+    "lng": 108.483105,
+    "elevation": 537.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3209",
+    "lokasi": "KAB. CIREBON",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.764528,
+    "lng": 108.47862,
+    "elevation": 69.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3210",
+    "lokasi": "KAB. MAJALENGKA",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.836271,
+    "lng": 108.227555,
+    "elevation": 130.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3211",
+    "lokasi": "KAB. SUMEDANG",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.861204,
+    "lng": 107.920617,
+    "elevation": 463.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3212",
+    "lokasi": "KAB. INDRAMAYU",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.32708,
+    "lng": 108.323209,
+    "elevation": 4.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3213",
+    "lokasi": "KAB. SUBANG",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.571295,
+    "lng": 107.762353,
+    "elevation": 96.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3214",
+    "lokasi": "KAB. PURWAKARTA",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.556212,
+    "lng": 107.441257,
+    "elevation": 83.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3215",
+    "lokasi": "KAB. KARAWANG",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.301616,
+    "lng": 107.304882,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3216",
+    "lokasi": "KAB. BEKASI",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.247447,
+    "lng": 107.148452,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
     "id": "3217",
     "lokasi": "KAB. BANDUNG BARAT",
     "provinsi": "JAWA BARAT",
     "lat": -6.8407,
     "lng": 107.4586,
     "elevation": 700.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3218",
+    "lokasi": "KAB. PANGANDARAN",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.615061,
+    "lng": 108.498827,
+    "elevation": 150.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3271",
+    "lokasi": "KOTA BOGOR",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.595057,
+    "lng": 106.794112,
+    "elevation": 260.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3272",
+    "lokasi": "KOTA SUKABUMI",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.917619,
+    "lng": 106.931857,
+    "elevation": 626.0,
     "timezone": "Asia/Jakarta"
   },
   {
@@ -45,6 +1629,411 @@
     "timezone": "Asia/Jakarta"
   },
   {
+    "id": "3274",
+    "lokasi": "KOTA CIREBON",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.706735,
+    "lng": 108.558247,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3275",
+    "lokasi": "KOTA BEKASI",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.236014,
+    "lng": 106.994248,
+    "elevation": 22.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3276",
+    "lokasi": "KOTA DEPOK",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.394166,
+    "lng": 106.822689,
+    "elevation": 89.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3277",
+    "lokasi": "KOTA CIMAHI",
+    "provinsi": "JAWA BARAT",
+    "lat": -6.870807,
+    "lng": 107.555159,
+    "elevation": 785.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3278",
+    "lokasi": "KOTA TASIKMALAYA",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.316053,
+    "lng": 108.197014,
+    "elevation": 381.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3279",
+    "lokasi": "KOTA BANJAR",
+    "provinsi": "JAWA BARAT",
+    "lat": -7.362161,
+    "lng": 108.55959,
+    "elevation": 39.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3301",
+    "lokasi": "KAB. CILACAP",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.725599,
+    "lng": 109.00954,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3302",
+    "lokasi": "KAB. BANYUMAS",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.422799,
+    "lng": 109.230083,
+    "elevation": 83.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3303",
+    "lokasi": "KAB. PURBALINGGA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.388814,
+    "lng": 109.364076,
+    "elevation": 61.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3304",
+    "lokasi": "KAB. BANJARNEGARA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.395695,
+    "lng": 109.69607,
+    "elevation": 300.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3305",
+    "lokasi": "KAB. KEBUMEN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.668444,
+    "lng": 109.653716,
+    "elevation": 29.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3306",
+    "lokasi": "KAB. PURWOREJO",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.713975,
+    "lng": 110.008299,
+    "elevation": 69.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3307",
+    "lokasi": "KAB. WONOSOBO",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.358331,
+    "lng": 109.905163,
+    "elevation": 795.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3308",
+    "lokasi": "KAB. MAGELANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.596984,
+    "lng": 110.223531,
+    "elevation": 244.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3309",
+    "lokasi": "KAB. BOYOLALI",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.545656,
+    "lng": 110.610596,
+    "elevation": 371.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3310",
+    "lokasi": "KAB. KLATEN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.712385,
+    "lng": 110.592136,
+    "elevation": 164.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3311",
+    "lokasi": "KAB. SUKOHARJO",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.664599,
+    "lng": 110.835868,
+    "elevation": 100.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3312",
+    "lokasi": "KAB. WONOGIRI",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.815058,
+    "lng": 110.925684,
+    "elevation": 142.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3313",
+    "lokasi": "KAB. KARANGANYAR",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.595517,
+    "lng": 110.93964,
+    "elevation": 154.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3314",
+    "lokasi": "KAB. SRAGEN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.426355,
+    "lng": 111.023179,
+    "elevation": 93.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3315",
+    "lokasi": "KAB. GROBOGAN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.082059,
+    "lng": 110.917372,
+    "elevation": 35.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3316",
+    "lokasi": "KAB. BLORA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.969719,
+    "lng": 111.414923,
+    "elevation": 95.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3317",
+    "lokasi": "KAB. REMBANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.703466,
+    "lng": 111.342621,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3318",
+    "lokasi": "KAB. PATI",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.752227,
+    "lng": 111.039948,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3319",
+    "lokasi": "KAB. KUDUS",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.805652,
+    "lng": 110.842195,
+    "elevation": 28.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3320",
+    "lokasi": "KAB. JEPARA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.590094,
+    "lng": 110.66813,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3321",
+    "lokasi": "KAB. DEMAK",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.891355,
+    "lng": 110.638389,
+    "elevation": 10.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3322",
+    "lokasi": "KAB. SEMARANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.128957,
+    "lng": 110.404091,
+    "elevation": 322.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3323",
+    "lokasi": "KAB. TEMANGGUNG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.315316,
+    "lng": 110.181892,
+    "elevation": 579.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3324",
+    "lokasi": "KAB. KENDAL",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.922837,
+    "lng": 110.203567,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3325",
+    "lokasi": "KAB. BATANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.910711,
+    "lng": 109.729682,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3326",
+    "lokasi": "KAB. PEKALONGAN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.025036,
+    "lng": 109.591145,
+    "elevation": 46.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3327",
+    "lokasi": "KAB. PEMALANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.893151,
+    "lng": 109.380719,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3328",
+    "lokasi": "KAB. TEGAL",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.995408,
+    "lng": 109.127895,
+    "elevation": 47.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3329",
+    "lokasi": "KAB. BREBES",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.870111,
+    "lng": 109.039211,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3371",
+    "lokasi": "KOTA MAGELANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.503711,
+    "lng": 110.221471,
+    "elevation": 348.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3372",
+    "lokasi": "KOTA SURAKARTA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.569261,
+    "lng": 110.82946,
+    "elevation": 95.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3373",
+    "lokasi": "KOTA SALATIGA",
+    "provinsi": "JAWA TENGAH",
+    "lat": -7.330437,
+    "lng": 110.50083,
+    "elevation": 584.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3374",
+    "lokasi": "KOTA SEMARANG",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.98168,
+    "lng": 110.412234,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3375",
+    "lokasi": "KOTA PEKALONGAN",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.89695,
+    "lng": 109.662081,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3376",
+    "lokasi": "KOTA TEGAL",
+    "provinsi": "JAWA TENGAH",
+    "lat": -6.870409,
+    "lng": 109.137416,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3401",
+    "lokasi": "KAB. KULON PROGO",
+    "provinsi": "DI YOGYAKARTA",
+    "lat": -7.857809,
+    "lng": 110.159161,
+    "elevation": 24.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3402",
+    "lokasi": "KAB. BANTUL",
+    "provinsi": "DI YOGYAKARTA",
+    "lat": -7.88619,
+    "lng": 110.327838,
+    "elevation": 48.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3403",
+    "lokasi": "KAB. GUNUNGKIDUL",
+    "provinsi": "DI YOGYAKARTA",
+    "lat": -7.96408,
+    "lng": 110.601538,
+    "elevation": 174.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3404",
+    "lokasi": "KAB. SLEMAN",
+    "provinsi": "DI YOGYAKARTA",
+    "lat": -7.716547,
+    "lng": 110.355773,
+    "elevation": 207.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
     "id": "3471",
     "lokasi": "KOTA YOGYAKARTA",
     "provinsi": "DI YOGYAKARTA",
@@ -52,6 +2041,1734 @@
     "lng": 110.3621,
     "elevation": 113.0,
     "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3501",
+    "lokasi": "KAB. PACITAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.194485,
+    "lng": 111.103165,
+    "elevation": 10.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3502",
+    "lokasi": "KAB. PONOROGO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.870874,
+    "lng": 111.462549,
+    "elevation": 101.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3503",
+    "lokasi": "KAB. TRENGGALEK",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.04791,
+    "lng": 111.709151,
+    "elevation": 116.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3504",
+    "lokasi": "KAB. TULUNGAGUNG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.064365,
+    "lng": 111.90068,
+    "elevation": 90.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3505",
+    "lokasi": "KAB. BLITAR",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.123931,
+    "lng": 112.213074,
+    "elevation": 180.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3506",
+    "lokasi": "KAB. KEDIRI",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.802165,
+    "lng": 112.041114,
+    "elevation": 72.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3507",
+    "lokasi": "KAB. MALANG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.105459,
+    "lng": 112.573291,
+    "elevation": 359.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3508",
+    "lokasi": "KAB. LUMAJANG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.135206,
+    "lng": 113.224395,
+    "elevation": 57.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3509",
+    "lokasi": "KAB. JEMBER",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.169671,
+    "lng": 113.702151,
+    "elevation": 92.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3510",
+    "lokasi": "KAB. BANYUWANGI",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.223037,
+    "lng": 114.366435,
+    "elevation": 20.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3511",
+    "lokasi": "KAB. BONDOWOSO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.914445,
+    "lng": 113.821851,
+    "elevation": 260.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3512",
+    "lokasi": "KAB. SITUBONDO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.707341,
+    "lng": 114.001775,
+    "elevation": 31.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3513",
+    "lokasi": "KAB. PROBOLINGGO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.761819,
+    "lng": 113.415973,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3514",
+    "lokasi": "KAB. PASURUAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.649012,
+    "lng": 112.905159,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3515",
+    "lokasi": "KAB. SIDOARJO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.447173,
+    "lng": 112.718078,
+    "elevation": 5.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3516",
+    "lokasi": "KAB. MOJOKERTO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.462844,
+    "lng": 112.43342,
+    "elevation": 25.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3517",
+    "lokasi": "KAB. JOMBANG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.556402,
+    "lng": 112.23461,
+    "elevation": 47.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3518",
+    "lokasi": "KAB. NGANJUK",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.601983,
+    "lng": 111.901895,
+    "elevation": 60.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3519",
+    "lokasi": "KAB. MADIUN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.538541,
+    "lng": 111.653483,
+    "elevation": 75.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3520",
+    "lokasi": "KAB. MAGETAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.656157,
+    "lng": 111.329269,
+    "elevation": 362.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3521",
+    "lokasi": "KAB. NGAWI",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.401286,
+    "lng": 111.445443,
+    "elevation": 57.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3522",
+    "lokasi": "KAB. BOJONEGORO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.149935,
+    "lng": 111.881543,
+    "elevation": 24.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3523",
+    "lokasi": "KAB. TUBAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -6.896104,
+    "lng": 112.065063,
+    "elevation": 6.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3524",
+    "lokasi": "KAB. LAMONGAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.121035,
+    "lng": 112.415434,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3525",
+    "lokasi": "KAB. GRESIK",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.170588,
+    "lng": 112.599676,
+    "elevation": 13.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3526",
+    "lokasi": "KAB. BANGKALAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.046392,
+    "lng": 112.737067,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3527",
+    "lokasi": "KAB. SAMPANG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.187535,
+    "lng": 113.23734,
+    "elevation": 4.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3528",
+    "lokasi": "KAB. PAMEKASAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.156884,
+    "lng": 113.471883,
+    "elevation": 17.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3529",
+    "lokasi": "KAB. SUMENEP",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.014033,
+    "lng": 113.863526,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3571",
+    "lokasi": "KOTA KEDIRI",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.812194,
+    "lng": 112.014284,
+    "elevation": 71.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3572",
+    "lokasi": "KOTA BLITAR",
+    "provinsi": "JAWA TIMUR",
+    "lat": -8.099174,
+    "lng": 112.164554,
+    "elevation": 176.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3573",
+    "lokasi": "KOTA MALANG",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.977788,
+    "lng": 112.633836,
+    "elevation": 451.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3574",
+    "lokasi": "KOTA PROBOLINGGO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.753678,
+    "lng": 113.21424,
+    "elevation": 15.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3575",
+    "lokasi": "KOTA PASURUAN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.647371,
+    "lng": 112.90855,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3576",
+    "lokasi": "KOTA MOJOKERTO",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.462815,
+    "lng": 112.433446,
+    "elevation": 25.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3577",
+    "lokasi": "KOTA MADIUN",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.624397,
+    "lng": 111.520649,
+    "elevation": 70.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3578",
+    "lokasi": "KOTA SURABAYA",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.258891,
+    "lng": 112.747039,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3579",
+    "lokasi": "KOTA BATU",
+    "provinsi": "JAWA TIMUR",
+    "lat": -7.862516,
+    "lng": 112.513353,
+    "elevation": 911.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3601",
+    "lokasi": "KAB. PANDEGLANG",
+    "provinsi": "BANTEN",
+    "lat": -6.316855,
+    "lng": 106.114794,
+    "elevation": 187.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3602",
+    "lokasi": "KAB. LEBAK",
+    "provinsi": "BANTEN",
+    "lat": -6.360767,
+    "lng": 106.246187,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3603",
+    "lokasi": "KAB. TANGERANG",
+    "provinsi": "BANTEN",
+    "lat": -6.26963,
+    "lng": 106.484405,
+    "elevation": 32.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3604",
+    "lokasi": "KAB. SERANG",
+    "provinsi": "BANTEN",
+    "lat": -6.115303,
+    "lng": 106.152015,
+    "elevation": 31.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3671",
+    "lokasi": "KOTA TANGERANG",
+    "provinsi": "BANTEN",
+    "lat": -6.164362,
+    "lng": 106.641071,
+    "elevation": 11.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3672",
+    "lokasi": "KOTA CILEGON",
+    "provinsi": "BANTEN",
+    "lat": -6.009809,
+    "lng": 106.042129,
+    "elevation": 16.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3673",
+    "lokasi": "KOTA SERANG",
+    "provinsi": "BANTEN",
+    "lat": -6.119698,
+    "lng": 106.173461,
+    "elevation": 29.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "3674",
+    "lokasi": "KOTA TANGERANG SELATAN",
+    "provinsi": "BANTEN",
+    "lat": -6.321568,
+    "lng": 106.707742,
+    "elevation": 50.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "5101",
+    "lokasi": "KAB. JEMBRANA",
+    "provinsi": "BALI",
+    "lat": -8.357301,
+    "lng": 114.636901,
+    "elevation": 21.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5102",
+    "lokasi": "KAB. TABANAN",
+    "provinsi": "BALI",
+    "lat": -8.539498,
+    "lng": 115.131032,
+    "elevation": 134.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5103",
+    "lokasi": "KAB. BADUNG",
+    "provinsi": "BALI",
+    "lat": -8.601921,
+    "lng": 115.179145,
+    "elevation": 88.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5104",
+    "lokasi": "KAB. GIANYAR",
+    "provinsi": "BALI",
+    "lat": -8.540851,
+    "lng": 115.32411,
+    "elevation": 133.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5105",
+    "lokasi": "KAB. KLUNGKUNG",
+    "provinsi": "BALI",
+    "lat": -8.534402,
+    "lng": 115.40298,
+    "elevation": 99.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5106",
+    "lokasi": "KAB. BANGLI",
+    "provinsi": "BALI",
+    "lat": -8.461763,
+    "lng": 115.352477,
+    "elevation": 412.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5107",
+    "lokasi": "KAB. KARANGASEM",
+    "provinsi": "BALI",
+    "lat": -8.438847,
+    "lng": 115.612233,
+    "elevation": 114.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5108",
+    "lokasi": "KAB. BULELENG",
+    "provinsi": "BALI",
+    "lat": -8.12516,
+    "lng": 115.092849,
+    "elevation": 56.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5171",
+    "lokasi": "KOTA DENPASAR",
+    "provinsi": "BALI",
+    "lat": -8.654459,
+    "lng": 115.216533,
+    "elevation": 32.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5201",
+    "lokasi": "KAB. LOMBOK BARAT",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.681396,
+    "lng": 116.136705,
+    "elevation": 23.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5202",
+    "lokasi": "KAB. LOMBOK TENGAH",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.706132,
+    "lng": 116.270034,
+    "elevation": 107.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5203",
+    "lokasi": "KAB. LOMBOK TIMUR",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.650939,
+    "lng": 116.529654,
+    "elevation": 161.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5204",
+    "lokasi": "KAB. SUMBAWA",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.489512,
+    "lng": 117.419689,
+    "elevation": 14.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5205",
+    "lokasi": "KAB. DOMPU",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.534112,
+    "lng": 118.464749,
+    "elevation": 32.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5206",
+    "lokasi": "KAB. BIMA",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.556533,
+    "lng": 118.670158,
+    "elevation": 3.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5207",
+    "lokasi": "KAB. SUMBAWA BARAT",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.75391,
+    "lng": 116.854265,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5208",
+    "lokasi": "KAB. LOMBOK UTARA",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.356335,
+    "lng": 116.15927,
+    "elevation": 12.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5271",
+    "lokasi": "KOTA MATARAM",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.582729,
+    "lng": 116.108138,
+    "elevation": 27.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5272",
+    "lokasi": "KOTA BIMA",
+    "provinsi": "NUSA TENGGARA BARAT",
+    "lat": -8.461655,
+    "lng": 118.74872,
+    "elevation": 21.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5301",
+    "lokasi": "KAB. KUPANG",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -10.072767,
+    "lng": 123.864463,
+    "elevation": 27.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5302",
+    "lokasi": "KAB. TIMOR TENGAH SELATAN",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.851781,
+    "lng": 124.266481,
+    "elevation": 905.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5303",
+    "lokasi": "KAB. TIMOR TENGAH UTARA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.456935,
+    "lng": 124.475088,
+    "elevation": 394.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5304",
+    "lokasi": "KAB. BELU",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.105891,
+    "lng": 124.873577,
+    "elevation": 405.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5305",
+    "lokasi": "KAB. ALOR",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.209309,
+    "lng": 124.573464,
+    "elevation": 48.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5306",
+    "lokasi": "KAB. FLORES TIMUR",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.326455,
+    "lng": 123.003111,
+    "elevation": 25.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5307",
+    "lokasi": "KAB. SIKKA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.616591,
+    "lng": 122.208082,
+    "elevation": 17.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5308",
+    "lokasi": "KAB. ENDE",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.843445,
+    "lng": 121.66223,
+    "elevation": 31.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5309",
+    "lokasi": "KAB. NGADA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.785173,
+    "lng": 120.97473,
+    "elevation": 1201.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5310",
+    "lokasi": "KAB. MANGGARAI",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.611447,
+    "lng": 120.464299,
+    "elevation": 1173.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5311",
+    "lokasi": "KAB. SUMBA TIMUR",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.660788,
+    "lng": 120.261319,
+    "elevation": 62.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5312",
+    "lokasi": "KAB. SUMBA BARAT",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.647322,
+    "lng": 119.394007,
+    "elevation": 430.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5313",
+    "lokasi": "KAB. LEMBATA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.359888,
+    "lng": 123.459243,
+    "elevation": 39.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5314",
+    "lokasi": "KAB. ROTE NDAO",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -10.757803,
+    "lng": 123.062591,
+    "elevation": 152.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5315",
+    "lokasi": "KAB. MANGGARAI BARAT",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.495965,
+    "lng": 119.894299,
+    "elevation": 72.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5316",
+    "lokasi": "KAB. NAGEKEO",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.575463,
+    "lng": 121.281129,
+    "elevation": 36.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5317",
+    "lokasi": "KAB. SUMBA TENGAH",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.622679,
+    "lng": 119.600435,
+    "elevation": 432.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5318",
+    "lokasi": "KAB. SUMBA BARAT DAYA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.391735,
+    "lng": 119.180992,
+    "elevation": 43.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5319",
+    "lokasi": "KAB. MANGGARAI TIMUR",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -8.749471,
+    "lng": 120.608619,
+    "elevation": 269.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5320",
+    "lokasi": "KAB. SABU RAIJUA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -10.452783,
+    "lng": 121.878033,
+    "elevation": 55.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5321",
+    "lokasi": "KAB. MALAKA",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -9.444597,
+    "lng": 124.91758,
+    "elevation": 217.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "5371",
+    "lokasi": "KOTA KUPANG",
+    "provinsi": "NUSA TENGGARA TIMUR",
+    "lat": -10.153896,
+    "lng": 123.61939,
+    "elevation": 59.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6101",
+    "lokasi": "KAB. SAMBAS",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 1.361092,
+    "lng": 109.3285,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6102",
+    "lokasi": "KAB. MEMPAWAH",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.350738,
+    "lng": 108.962476,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6103",
+    "lokasi": "KAB. SANGGAU",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.123484,
+    "lng": 110.596046,
+    "elevation": 13.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6104",
+    "lokasi": "KAB. KETAPANG",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": -1.844228,
+    "lng": 109.978939,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6105",
+    "lokasi": "KAB. SINTANG",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.078653,
+    "lng": 111.495484,
+    "elevation": 30.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6106",
+    "lokasi": "KAB. KAPUAS HULU",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.879257,
+    "lng": 112.925391,
+    "elevation": 35.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6107",
+    "lokasi": "KAB. BENGKAYANG",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.869104,
+    "lng": 109.497491,
+    "elevation": 80.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6108",
+    "lokasi": "KAB. LANDAK",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.374789,
+    "lng": 109.93827,
+    "elevation": 42.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6109",
+    "lokasi": "KAB. SEKADAU",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.00719,
+    "lng": 110.954719,
+    "elevation": 30.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6110",
+    "lokasi": "KAB. MELAWI",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": -0.376928,
+    "lng": 111.764366,
+    "elevation": 47.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6111",
+    "lokasi": "KAB. KAYONG UTARA",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": -1.253325,
+    "lng": 109.95438,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6112",
+    "lokasi": "KAB. KUBU RAYA",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": -0.126859,
+    "lng": 109.403956,
+    "elevation": 2.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6171",
+    "lokasi": "KOTA PONTIANAK",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": -0.022086,
+    "lng": 109.338104,
+    "elevation": 5.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6172",
+    "lokasi": "KOTA SINGKAWANG",
+    "provinsi": "KALIMANTAN BARAT",
+    "lat": 0.904786,
+    "lng": 108.977405,
+    "elevation": 3.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6201",
+    "lokasi": "KAB. KOTAWARINGIN BARAT",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.692217,
+    "lng": 111.634341,
+    "elevation": 21.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6202",
+    "lokasi": "KAB. KOTAWARINGIN TIMUR",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.537536,
+    "lng": 112.941011,
+    "elevation": 8.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6203",
+    "lokasi": "KAB. KAPUAS",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.964466,
+    "lng": 114.416134,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6204",
+    "lokasi": "KAB. BARITO SELATAN",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -1.718999,
+    "lng": 114.845131,
+    "elevation": 10.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6205",
+    "lokasi": "KAB. BARITO UTARA",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -0.952075,
+    "lng": 114.898454,
+    "elevation": 32.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6206",
+    "lokasi": "KAB. KATINGAN",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -1.880719,
+    "lng": 113.399176,
+    "elevation": 24.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6207",
+    "lokasi": "KAB. SERUYAN",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -3.413843,
+    "lng": 112.541704,
+    "elevation": 9.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6208",
+    "lokasi": "KAB. SUKAMARA",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.760534,
+    "lng": 111.17663,
+    "elevation": 22.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6209",
+    "lokasi": "KAB. LAMANDAU",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.184822,
+    "lng": 111.42762,
+    "elevation": 31.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6210",
+    "lokasi": "KAB. GUNUNG MAS",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -1.127259,
+    "lng": 113.843872,
+    "elevation": 90.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6211",
+    "lokasi": "KAB. PULANG PISAU",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.716435,
+    "lng": 114.30473,
+    "elevation": 7.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6212",
+    "lokasi": "KAB. MURUNG RAYA",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -0.640207,
+    "lng": 114.568746,
+    "elevation": 56.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6213",
+    "lokasi": "KAB. BARITO TIMUR",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.115345,
+    "lng": 115.169201,
+    "elevation": 26.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6271",
+    "lokasi": "KOTA PALANGKARAYA",
+    "provinsi": "KALIMANTAN TENGAH",
+    "lat": -2.173996,
+    "lng": 113.88027,
+    "elevation": 12.0,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "6301",
+    "lokasi": "KAB. TANAH LAUT",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.799467,
+    "lng": 114.782551,
+    "elevation": 25.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6302",
+    "lokasi": "KAB. KOTABARU",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.236239,
+    "lng": 116.227975,
+    "elevation": 8.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6303",
+    "lokasi": "KAB. BANJAR",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.408735,
+    "lng": 114.848156,
+    "elevation": 13.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6304",
+    "lokasi": "KAB. BARITO KUALA",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.978339,
+    "lng": 114.765795,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6305",
+    "lokasi": "KAB. TAPIN",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.932106,
+    "lng": 115.163298,
+    "elevation": 9.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6306",
+    "lokasi": "KAB. HULU SUNGAI SELATAN",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.78651,
+    "lng": 115.265945,
+    "elevation": 18.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6307",
+    "lokasi": "KAB. HULU SUNGAI TENGAH",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.584768,
+    "lng": 115.384532,
+    "elevation": 17.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6308",
+    "lokasi": "KAB. HULU SUNGAI UTARA",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.418873,
+    "lng": 115.254335,
+    "elevation": 14.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6309",
+    "lokasi": "KAB. TABALONG",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.164354,
+    "lng": 115.382357,
+    "elevation": 24.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6310",
+    "lokasi": "KAB. TANAH BUMBU",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.48324,
+    "lng": 115.946814,
+    "elevation": 30.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6311",
+    "lokasi": "KAB. BALANGAN",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -2.363568,
+    "lng": 115.471082,
+    "elevation": 55.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6371",
+    "lokasi": "KOTA BANJARMASIN",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.327491,
+    "lng": 114.588999,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6372",
+    "lokasi": "KOTA BANJARBARU",
+    "provinsi": "KALIMANTAN SELATAN",
+    "lat": -3.438617,
+    "lng": 114.831061,
+    "elevation": 31.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6401",
+    "lokasi": "KAB. PASER",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -1.910435,
+    "lng": 116.191329,
+    "elevation": 5.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6402",
+    "lokasi": "KAB. KUTAI KARTANEGARA",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -0.44278,
+    "lng": 116.998671,
+    "elevation": 5.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6403",
+    "lokasi": "KAB. BERAU",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": 2.150032,
+    "lng": 117.507601,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6407",
+    "lokasi": "KAB. KUTAI BARAT",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -0.236548,
+    "lng": 115.696433,
+    "elevation": 170.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6408",
+    "lokasi": "KAB. KUTAI TIMUR",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": 0.525682,
+    "lng": 117.608218,
+    "elevation": 33.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6409",
+    "lokasi": "KAB. PENAJAM PASER UTARA",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -1.308203,
+    "lng": 116.726904,
+    "elevation": 27.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6411",
+    "lokasi": "KAB. MAHAKAM ULU",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": 0.505681,
+    "lng": 115.270807,
+    "elevation": 41.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6471",
+    "lokasi": "KOTA BALIKPAPAN",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -1.276337,
+    "lng": 116.82776,
+    "elevation": 8.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6472",
+    "lokasi": "KOTA SAMARINDA",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": -0.491365,
+    "lng": 117.14598,
+    "elevation": 24.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6474",
+    "lokasi": "KOTA BONTANG",
+    "provinsi": "KALIMANTAN TIMUR",
+    "lat": 0.069549,
+    "lng": 117.444199,
+    "elevation": 44.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6501",
+    "lokasi": "KAB. BULUNGAN",
+    "provinsi": "KALIMANTAN UTARA",
+    "lat": 2.840859,
+    "lng": 117.398078,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6502",
+    "lokasi": "KAB. MALINAU",
+    "provinsi": "KALIMANTAN UTARA",
+    "lat": 3.551933,
+    "lng": 116.622085,
+    "elevation": 16.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6503",
+    "lokasi": "KAB. NUNUKAN",
+    "provinsi": "KALIMANTAN UTARA",
+    "lat": 4.077076,
+    "lng": 117.718911,
+    "elevation": 19.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6504",
+    "lokasi": "KAB. TANA TIDUNG",
+    "provinsi": "KALIMANTAN UTARA",
+    "lat": 3.602267,
+    "lng": 116.902751,
+    "elevation": 66.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "6571",
+    "lokasi": "KOTA TARAKAN",
+    "provinsi": "KALIMANTAN UTARA",
+    "lat": 3.313743,
+    "lng": 117.604855,
+    "elevation": 14.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7101",
+    "lokasi": "KAB. BOLAANG MONGONDOW",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 0.870606,
+    "lng": 124.024404,
+    "elevation": 15.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7102",
+    "lokasi": "KAB. MINAHASA",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.300764,
+    "lng": 124.91087,
+    "elevation": 693.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7103",
+    "lokasi": "KAB. KEPULAUAN SANGIHE",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 3.612452,
+    "lng": 125.499643,
+    "elevation": 34.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7104",
+    "lokasi": "KAB. KEPULAUAN TALAUD",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 4.005792,
+    "lng": 126.681884,
+    "elevation": 41.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7105",
+    "lokasi": "KAB. MINAHASA SELATAN",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.213251,
+    "lng": 124.59717,
+    "elevation": 14.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7106",
+    "lokasi": "KAB. MINAHASA UTARA",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.459061,
+    "lng": 124.97473,
+    "elevation": 321.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7107",
+    "lokasi": "KAB. MINAHASA TENGGARA",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.041813,
+    "lng": 124.797621,
+    "elevation": 299.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7108",
+    "lokasi": "KAB. BOLAANG MONGONDOW UTARA",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 0.906457,
+    "lng": 123.259051,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7109",
+    "lokasi": "KAB. KEP. SIAU TAGULANDANG BIARO",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 2.744597,
+    "lng": 125.362288,
+    "elevation": 34.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7110",
+    "lokasi": "KAB. BOLAANG MONGONDOW TIMUR",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 0.768523,
+    "lng": 124.613173,
+    "elevation": 25.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7111",
+    "lokasi": "KAB. BOLAANG MONGONDOW SELATAN",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 0.38354,
+    "lng": 124.047884,
+    "elevation": 40.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7171",
+    "lokasi": "KOTA MANADO",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.484554,
+    "lng": 124.849125,
+    "elevation": 10.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7172",
+    "lokasi": "KOTA BITUNG",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.445396,
+    "lng": 125.181983,
+    "elevation": 10.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7173",
+    "lokasi": "KOTA TOMOHON",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 1.314525,
+    "lng": 124.827447,
+    "elevation": 778.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7174",
+    "lokasi": "KOTA KOTAMOBAGU",
+    "provinsi": "SULAWESI UTARA",
+    "lat": 0.743497,
+    "lng": 124.312668,
+    "elevation": 254.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7201",
+    "lokasi": "KAB. BANGGAI",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -0.994323,
+    "lng": 122.788538,
+    "elevation": 124.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7202",
+    "lokasi": "KAB. POSO",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -1.395202,
+    "lng": 120.754824,
+    "elevation": 14.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7203",
+    "lokasi": "KAB. DONGGALA",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -0.678464,
+    "lng": 119.752574,
+    "elevation": 56.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7204",
+    "lokasi": "KAB. TOLI-TOLI",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": 1.018493,
+    "lng": 120.798023,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7205",
+    "lokasi": "KAB. BUOL",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": 1.169078,
+    "lng": 121.409756,
+    "elevation": 65.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7206",
+    "lokasi": "KAB. MOROWALI",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -2.480863,
+    "lng": 121.934285,
+    "elevation": 6.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7207",
+    "lokasi": "KAB. BANGGAI KEPULAUAN",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -1.311904,
+    "lng": 123.298444,
+    "elevation": 102.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7208",
+    "lokasi": "KAB. PARIGI MOUTONG",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -0.805427,
+    "lng": 120.160323,
+    "elevation": 27.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7209",
+    "lokasi": "KAB. TOJO UNA UNA",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -0.914651,
+    "lng": 121.588521,
+    "elevation": 85.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7210",
+    "lokasi": "KAB. SIGI",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -1.047398,
+    "lng": 119.950341,
+    "elevation": 152.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7211",
+    "lokasi": "KAB. BANGGAI LAUT",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -1.606292,
+    "lng": 123.496387,
+    "elevation": 21.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7212",
+    "lokasi": "KAB. MOROWALI UTARA",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -1.977283,
+    "lng": 121.335508,
+    "elevation": 57.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7271",
+    "lokasi": "KOTA PALU",
+    "provinsi": "SULAWESI TENGAH",
+    "lat": -0.89996,
+    "lng": 119.891022,
+    "elevation": 66.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7301",
+    "lokasi": "KAB. KEPULAUAN SELAYAR",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -6.120175,
+    "lng": 120.466346,
+    "elevation": 16.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7302",
+    "lokasi": "KAB. BULUKUMBA",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.558244,
+    "lng": 120.193081,
+    "elevation": 9.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7303",
+    "lokasi": "KAB. BANTAENG",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.553154,
+    "lng": 119.967186,
+    "elevation": 13.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7304",
+    "lokasi": "KAB. JENEPONTO",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.676945,
+    "lng": 119.74939,
+    "elevation": 30.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7305",
+    "lokasi": "KAB. TAKALAR",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.425459,
+    "lng": 119.440631,
+    "elevation": 5.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7306",
+    "lokasi": "KAB. GOWA",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.199807,
+    "lng": 119.45319,
+    "elevation": 13.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7307",
+    "lokasi": "KAB. SINJAI",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.119899,
+    "lng": 120.235444,
+    "elevation": 88.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7308",
+    "lokasi": "KAB. BONE",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.539252,
+    "lng": 120.309255,
+    "elevation": 38.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7309",
+    "lokasi": "KAB. MAROS",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -5.016149,
+    "lng": 119.574459,
+    "elevation": 5.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7310",
+    "lokasi": "KAB. PANGKAJENE DAN KEPULAUAN",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.845732,
+    "lng": 119.559829,
+    "elevation": 2.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7311",
+    "lokasi": "KAB. BARRU",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.414041,
+    "lng": 119.617294,
+    "elevation": 5.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7312",
+    "lokasi": "KAB. SOPPENG",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.36445,
+    "lng": 119.897772,
+    "elevation": 106.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7313",
+    "lokasi": "KAB. WAJO",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.112072,
+    "lng": 120.027156,
+    "elevation": 40.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7314",
+    "lokasi": "KAB. SIDENRENG RAPPANG",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.933053,
+    "lng": 119.769305,
+    "elevation": 29.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7315",
+    "lokasi": "KAB. PINRANG",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.809259,
+    "lng": 119.650003,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7316",
+    "lokasi": "KAB. ENREKANG",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.58833,
+    "lng": 119.770301,
+    "elevation": 56.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7317",
+    "lokasi": "KAB. LUWU",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.394692,
+    "lng": 120.36551,
+    "elevation": 16.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7318",
+    "lokasi": "KAB. TANA TORAJA",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.086543,
+    "lng": 119.857083,
+    "elevation": 767.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7322",
+    "lokasi": "KAB. LUWU UTARA",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -2.549854,
+    "lng": 120.346158,
+    "elevation": 61.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7324",
+    "lokasi": "KAB. LUWU TIMUR",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -2.616248,
+    "lng": 121.124106,
+    "elevation": 74.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7326",
+    "lokasi": "KAB. TORAJA UTARA",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -2.973621,
+    "lng": 119.894821,
+    "elevation": 779.0,
+    "timezone": "Asia/Makassar"
   },
   {
     "id": "7371",
@@ -63,12 +3780,849 @@
     "timezone": "Asia/Makassar"
   },
   {
+    "id": "7372",
+    "lokasi": "KOTA PAREPARE",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -4.027782,
+    "lng": 119.633328,
+    "elevation": 79.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7373",
+    "lokasi": "KOTA PALOPO",
+    "provinsi": "SULAWESI SELATAN",
+    "lat": -3.008386,
+    "lng": 120.201564,
+    "elevation": 12.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7401",
+    "lokasi": "KAB. KOLAKA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.060809,
+    "lng": 121.616119,
+    "elevation": 16.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7402",
+    "lokasi": "KAB. KONAWE",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -3.854234,
+    "lng": 122.042727,
+    "elevation": 41.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7403",
+    "lokasi": "KAB. MUNA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.797871,
+    "lng": 122.718959,
+    "elevation": 37.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7404",
+    "lokasi": "KAB. BUTON",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -5.495774,
+    "lng": 122.840139,
+    "elevation": 42.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7405",
+    "lokasi": "KAB. KONAWE SELATAN",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.332036,
+    "lng": 122.281315,
+    "elevation": 120.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7406",
+    "lokasi": "KAB. BOMBANA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.747235,
+    "lng": 122.011093,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7407",
+    "lokasi": "KAB. WAKATOBI",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -5.328479,
+    "lng": 123.538891,
+    "elevation": 556.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7408",
+    "lokasi": "KAB. KOLAKA UTARA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -3.490135,
+    "lng": 120.887528,
+    "elevation": 45.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7409",
+    "lokasi": "KAB. KONAWE UTARA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -3.512353,
+    "lng": 122.110732,
+    "elevation": 22.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7410",
+    "lokasi": "KAB. BUTON UTARA",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.801007,
+    "lng": 122.983095,
+    "elevation": 61.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7411",
+    "lokasi": "KAB. KOLAKA TIMUR",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.00051,
+    "lng": 121.86195,
+    "elevation": 213.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7412",
+    "lokasi": "KAB. KONAWE KEPULAUAN",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.052608,
+    "lng": 122.988585,
+    "elevation": 8.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7413",
+    "lokasi": "KAB. MUNA BARAT",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -4.791714,
+    "lng": 122.494184,
+    "elevation": 19.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7414",
+    "lokasi": "KAB. BUTON TENGAH",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -5.316414,
+    "lng": 122.531979,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7415",
+    "lokasi": "KAB. BUTON SELATAN",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -5.608165,
+    "lng": 122.600622,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7471",
+    "lokasi": "KOTA KENDARI",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -3.972902,
+    "lng": 122.511741,
+    "elevation": 15.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7472",
+    "lokasi": "KOTA BAU BAU",
+    "provinsi": "SULAWESI TENGGARA",
+    "lat": -5.485072,
+    "lng": 122.584799,
+    "elevation": 132.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7501",
+    "lokasi": "KAB. GORONTALO",
+    "provinsi": "GORONTALO",
+    "lat": 0.629003,
+    "lng": 122.980938,
+    "elevation": 18.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7502",
+    "lokasi": "KAB. BOALEMO",
+    "provinsi": "GORONTALO",
+    "lat": 0.529272,
+    "lng": 122.347542,
+    "elevation": 13.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7503",
+    "lokasi": "KAB. BONE BOLANGO",
+    "provinsi": "GORONTALO",
+    "lat": 0.557411,
+    "lng": 123.143917,
+    "elevation": 58.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7504",
+    "lokasi": "KAB. POHUWATO",
+    "provinsi": "GORONTALO",
+    "lat": 0.705528,
+    "lng": 121.719546,
+    "elevation": 317.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7505",
+    "lokasi": "KAB. GORONTALO UTARA",
+    "provinsi": "GORONTALO",
+    "lat": 0.79095,
+    "lng": 122.868715,
+    "elevation": 11.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7571",
+    "lokasi": "KOTA GORONTALO",
+    "provinsi": "GORONTALO",
+    "lat": 0.531906,
+    "lng": 123.059503,
+    "elevation": 4.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7601",
+    "lokasi": "KAB. PASANGKAYU",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -1.173745,
+    "lng": 119.377237,
+    "elevation": 7.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7602",
+    "lokasi": "KAB. MAMUJU",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -2.689749,
+    "lng": 118.884534,
+    "elevation": 31.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7603",
+    "lokasi": "KAB. MAMASA",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -2.955625,
+    "lng": 119.362864,
+    "elevation": 1108.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7604",
+    "lokasi": "KAB. POLEWALI MANDAR",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -3.407717,
+    "lng": 119.311154,
+    "elevation": 10.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7605",
+    "lokasi": "KAB. MAJENE",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -3.548096,
+    "lng": 118.959294,
+    "elevation": 26.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "7606",
+    "lokasi": "KAB. MAMUJU TENGAH",
+    "provinsi": "SULAWESI BARAT",
+    "lat": -2.081919,
+    "lng": 119.301015,
+    "elevation": 12.0,
+    "timezone": "Asia/Makassar"
+  },
+  {
+    "id": "8101",
+    "lokasi": "KAB. MALUKU TENGAH",
+    "provinsi": "MALUKU",
+    "lat": -3.304265,
+    "lng": 128.954086,
+    "elevation": 13.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8102",
+    "lokasi": "KAB. MALUKU TENGGARA",
+    "provinsi": "MALUKU",
+    "lat": -5.682917,
+    "lng": 132.717277,
+    "elevation": 41.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8103",
+    "lokasi": "KAB. KEPULAUAN TANIMBAR",
+    "provinsi": "MALUKU",
+    "lat": -7.970116,
+    "lng": 131.312265,
+    "elevation": 57.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8104",
+    "lokasi": "KAB. BURU",
+    "provinsi": "MALUKU",
+    "lat": -3.259175,
+    "lng": 127.102782,
+    "elevation": 30.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8105",
+    "lokasi": "KAB. SERAM BAGIAN TIMUR",
+    "provinsi": "MALUKU",
+    "lat": -3.10375,
+    "lng": 130.488608,
+    "elevation": 11.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8106",
+    "lokasi": "KAB. SERAM BAGIAN BARAT",
+    "provinsi": "MALUKU",
+    "lat": -3.066663,
+    "lng": 128.230039,
+    "elevation": 86.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8107",
+    "lokasi": "KAB. KEPULAUAN ARU",
+    "provinsi": "MALUKU",
+    "lat": -5.775178,
+    "lng": 134.214588,
+    "elevation": 17.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8108",
+    "lokasi": "KAB. MALUKU BARAT DAYA",
+    "provinsi": "MALUKU",
+    "lat": -8.148038,
+    "lng": 127.80155,
+    "elevation": 26.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8109",
+    "lokasi": "KAB. BURU SELATAN",
+    "provinsi": "MALUKU",
+    "lat": -3.83779,
+    "lng": 126.734259,
+    "elevation": 25.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8171",
+    "lokasi": "KOTA AMBON",
+    "provinsi": "MALUKU",
+    "lat": -3.694324,
+    "lng": 128.181303,
+    "elevation": 11.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8172",
+    "lokasi": "KOTA TUAL",
+    "provinsi": "MALUKU",
+    "lat": -5.634681,
+    "lng": 132.751721,
+    "elevation": 38.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8201",
+    "lokasi": "KAB. HALMAHERA BARAT",
+    "provinsi": "MALUKU UTARA",
+    "lat": 1.080468,
+    "lng": 127.480155,
+    "elevation": 27.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8202",
+    "lokasi": "KAB. HALMAHERA TENGAH",
+    "provinsi": "MALUKU UTARA",
+    "lat": 0.330424,
+    "lng": 127.870251,
+    "elevation": 41.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8203",
+    "lokasi": "KAB. HALMAHERA UTARA",
+    "provinsi": "MALUKU UTARA",
+    "lat": 1.728187,
+    "lng": 127.992197,
+    "elevation": 37.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8204",
+    "lokasi": "KAB. HALMAHERA SELATAN",
+    "provinsi": "MALUKU UTARA",
+    "lat": -0.645475,
+    "lng": 127.504984,
+    "elevation": 91.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8205",
+    "lokasi": "KAB. KEPULAUAN SULA",
+    "provinsi": "MALUKU UTARA",
+    "lat": -2.006978,
+    "lng": 125.964145,
+    "elevation": 25.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8206",
+    "lokasi": "KAB. HALMAHERA TIMUR",
+    "provinsi": "MALUKU UTARA",
+    "lat": 0.677443,
+    "lng": 128.284084,
+    "elevation": 16.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8207",
+    "lokasi": "KAB. PULAU MOROTAI",
+    "provinsi": "MALUKU UTARA",
+    "lat": 2.013297,
+    "lng": 128.283718,
+    "elevation": 16.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8208",
+    "lokasi": "KAB. PULAU TALIABU",
+    "provinsi": "MALUKU UTARA",
+    "lat": -1.947444,
+    "lng": 124.387216,
+    "elevation": 7.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8271",
+    "lokasi": "KOTA TERNATE",
+    "provinsi": "MALUKU UTARA",
+    "lat": 0.785751,
+    "lng": 127.387846,
+    "elevation": 8.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "8272",
+    "lokasi": "KOTA TIDORE KEPULAUAN",
+    "provinsi": "MALUKU UTARA",
+    "lat": 0.671565,
+    "lng": 127.446723,
+    "elevation": 30.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9103",
+    "lokasi": "KAB. JAYAPURA",
+    "provinsi": "PAPUA",
+    "lat": -2.549872,
+    "lng": 140.477103,
+    "elevation": 140.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9105",
+    "lokasi": "KAB. KEPULAUAN YAPEN",
+    "provinsi": "PAPUA",
+    "lat": -1.874067,
+    "lng": 136.237078,
+    "elevation": 16.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9106",
+    "lokasi": "KAB. BIAK NUMFOR",
+    "provinsi": "PAPUA",
+    "lat": -1.170709,
+    "lng": 136.090193,
+    "elevation": 18.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9110",
+    "lokasi": "KAB. SARMI",
+    "provinsi": "PAPUA",
+    "lat": -1.868573,
+    "lng": 138.744226,
+    "elevation": 9.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9111",
+    "lokasi": "KAB. KEEROM",
+    "provinsi": "PAPUA",
+    "lat": -2.908725,
+    "lng": 140.773341,
+    "elevation": 49.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9115",
+    "lokasi": "KAB. WAROPEN",
+    "provinsi": "PAPUA",
+    "lat": -2.240841,
+    "lng": 136.37945,
+    "elevation": 13.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9119",
+    "lokasi": "KAB. SUPIORI",
+    "provinsi": "PAPUA",
+    "lat": -0.730682,
+    "lng": 135.732642,
+    "elevation": 10.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9120",
+    "lokasi": "KAB. MAMBERAMO RAYA",
+    "provinsi": "PAPUA",
+    "lat": -2.370806,
+    "lng": 138.049868,
+    "elevation": 260.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
     "id": "9171",
     "lokasi": "KOTA JAYAPURA",
     "provinsi": "PAPUA",
     "lat": -2.5337,
     "lng": 140.7181,
     "elevation": 10.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9202",
+    "lokasi": "KAB. MANOKWARI",
+    "provinsi": "PAPUA BARAT",
+    "lat": -0.890814,
+    "lng": 134.04012,
+    "elevation": 125.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9203",
+    "lokasi": "KAB. FAK FAK",
+    "provinsi": "PAPUA BARAT",
+    "lat": -2.928858,
+    "lng": 132.293635,
+    "elevation": 42.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9206",
+    "lokasi": "KAB. TELUK BINTUNI",
+    "provinsi": "PAPUA BARAT",
+    "lat": -2.034972,
+    "lng": 133.731806,
+    "elevation": 55.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9207",
+    "lokasi": "KAB. TELUK WONDAMA",
+    "provinsi": "PAPUA BARAT",
+    "lat": -2.827693,
+    "lng": 134.535723,
+    "elevation": 70.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9208",
+    "lokasi": "KAB. KAIMANA",
+    "provinsi": "PAPUA BARAT",
+    "lat": -3.639691,
+    "lng": 133.740067,
+    "elevation": 20.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9211",
+    "lokasi": "KAB. MANOKWARI SELATAN",
+    "provinsi": "PAPUA BARAT",
+    "lat": -1.506395,
+    "lng": 134.168643,
+    "elevation": 30.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9212",
+    "lokasi": "KAB. PEGUNUNGAN ARFAK",
+    "provinsi": "PAPUA BARAT",
+    "lat": -1.325047,
+    "lng": 133.91657,
+    "elevation": 1962.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9301",
+    "lokasi": "KAB. MERAUKE",
+    "provinsi": "PAPUA SELATAN",
+    "lat": -8.508696,
+    "lng": 140.409676,
+    "elevation": 6.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9302",
+    "lokasi": "KAB. BOVEN DIGOEL",
+    "provinsi": "PAPUA SELATAN",
+    "lat": -6.100404,
+    "lng": 140.320611,
+    "elevation": 29.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9303",
+    "lokasi": "KAB. MAPPI",
+    "provinsi": "PAPUA SELATAN",
+    "lat": -6.528146,
+    "lng": 139.319252,
+    "elevation": 11.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9304",
+    "lokasi": "KAB. ASMAT",
+    "provinsi": "PAPUA SELATAN",
+    "lat": -5.540947,
+    "lng": 138.13683,
+    "elevation": 3.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9401",
+    "lokasi": "KAB. NABIRE",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -3.363366,
+    "lng": 135.503891,
+    "elevation": 13.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9402",
+    "lokasi": "KAB. PUNCAK JAYA",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -3.716208,
+    "lng": 137.987817,
+    "elevation": 2121.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9403",
+    "lokasi": "KAB. PANIAI",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -3.941435,
+    "lng": 136.421631,
+    "elevation": 1778.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9404",
+    "lokasi": "KAB. MIMIKA",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -4.455857,
+    "lng": 136.853729,
+    "elevation": 72.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9405",
+    "lokasi": "KAB. PUNCAK",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -3.971609,
+    "lng": 137.641798,
+    "elevation": 2314.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9406",
+    "lokasi": "KAB. DOGIYAI",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -4.004608,
+    "lng": 136.037762,
+    "elevation": 1561.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9407",
+    "lokasi": "KAB. INTAN JAYA",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -3.740529,
+    "lng": 137.043952,
+    "elevation": 2107.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9408",
+    "lokasi": "KAB. DEIYAI",
+    "provinsi": "PAPUA TENGAH",
+    "lat": -4.032249,
+    "lng": 136.298992,
+    "elevation": 1773.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9501",
+    "lokasi": "KAB. JAYAWIJAYA",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -4.099307,
+    "lng": 138.943149,
+    "elevation": 1663.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9502",
+    "lokasi": "KAB. PEGUNUNGAN BINTANG",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -4.890903,
+    "lng": 140.639925,
+    "elevation": 1458.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9503",
+    "lokasi": "KAB. YAHUKIMO",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -4.88695,
+    "lng": 139.520518,
+    "elevation": 75.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9504",
+    "lokasi": "KAB. TOLIKARA",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -3.682251,
+    "lng": 138.473485,
+    "elevation": 1578.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9505",
+    "lokasi": "KAB. MAMBERAMO TENGAH",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -3.671617,
+    "lng": 139.060763,
+    "elevation": 1044.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9506",
+    "lokasi": "KAB. YALIMO",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -3.778853,
+    "lng": 139.383157,
+    "elevation": 449.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9507",
+    "lokasi": "KAB. LANNY JAYA",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -3.923599,
+    "lng": 138.449584,
+    "elevation": 2139.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9508",
+    "lokasi": "KAB. NDUGA",
+    "provinsi": "PAPUA PEGUNUNGAN",
+    "lat": -4.406941,
+    "lng": 138.239355,
+    "elevation": 458.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9601",
+    "lokasi": "KAB. SORONG",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -0.988156,
+    "lng": 131.366213,
+    "elevation": 64.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9602",
+    "lokasi": "KAB. SORONG SELATAN",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -1.475248,
+    "lng": 132.085622,
+    "elevation": 49.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9603",
+    "lokasi": "KAB. RAJA AMPAT",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -0.418506,
+    "lng": 130.828791,
+    "elevation": 32.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9604",
+    "lokasi": "KAB. TAMBRAUW",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -0.497301,
+    "lng": 132.088098,
+    "elevation": 12.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9605",
+    "lokasi": "KAB. MAYBRAT",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -1.257254,
+    "lng": 132.498623,
+    "elevation": 450.0,
+    "timezone": "Asia/Jayapura"
+  },
+  {
+    "id": "9671",
+    "lokasi": "KOTA SORONG",
+    "provinsi": "PAPUA BARAT DAYA",
+    "lat": -0.881124,
+    "lng": 131.28764,
+    "elevation": 8.0,
     "timezone": "Asia/Jayapura"
   }
 ]
