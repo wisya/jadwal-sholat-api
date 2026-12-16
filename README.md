@@ -40,3 +40,20 @@ docker run -p 3000:3000 jadwal-sholat-api
 5. Ashar: Mazhab Syafi'i (faktor bayangan 1)
 6. Imsak: Subuh - 10 menit
 7. Ihtiyati: Penambahan +2 menit pada semua jadwal untuk kehati-hatian, khusus Terbit dikurangi 2 menit.
+
+## Data wilayah
+
+API memuat 416 kabupaten dan 98 kota di 38 provinsi. ID mengikuti kode wilayah Kemendagri tanpa titik, misalnya `35.78` menjadi `3578` (Kota Surabaya). Gunakan ID dari endpoint daftar kota.
+
+Nama, zona waktu dan titik rujukan daerah berasal dari [wilayah oleh Cahya DSN](https://github.com/cahyadsn/wilayah/blob/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql) dengan [lisensi MIT](data/LICENSE-wilayah.txt). Sumber ini mengacu pada Kepmendagri No. 300.2.2-2138 Tahun 2025. Delapan wilayah awal mempertahankan koordinat dan elevasi versi sebelumnya agar hasil jadwal tetap konsisten.
+
+Koordinat dan elevasi mewakili satu titik per wilayah. Untuk lokasi lain dalam wilayah yang sama, gunakan endpoint `/api/v1/sholat/jadwal/koordinat` dengan parameter `lat`, `lng`, `elev` (meter), dan `tz`.
+
+Untuk membuat ulang data dari direktori utama dengan Python 3, jalankan perintah berikut. Importir memeriksa SHA-256 sebelum membaca sumber. Python dan koneksi internet hanya diperlukan saat memperbarui data.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cahyadsn/wilayah/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql -o /tmp/wilayah.sql &&
+python3 tools/import_wilayah.py /tmp/wilayah.sql > data/cities.json.tmp &&
+mv data/cities.json.tmp data/cities.json &&
+go test ./...
+```
