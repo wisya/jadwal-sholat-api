@@ -183,3 +183,41 @@ Kecocokan dihitung per waktu hingga menit, termasuk Imsak yang mengikuti Subuh. 
 Di Januari, selisih tiered di atas dua menit terjadi di Tapanuli Selatan, Lima Puluh Kota, Payakumbuh, Pekajang (Lingga), Kota Bogor dan Lembata. Pada sampel Juli, rata-rata selisih absolut Terbit dan Maghrib masih 1,574 dan 1,604 menit. Hindari menganggap tiered selalu lebih dekat untuk setiap kota. Gunakan jadwal resmi untuk kepastian waktu ibadah.
 
 Untuk mengulang audit dengan sampel SIHAT lokal yang sama formatnya dengan TestHorizon, jalankan `SIHAT_SAMPLE=/path/sample.json go test -count=1 -tags audit -run '^TestHorizon$' -v ./internal/calculation`. Bandingkan baris local-event (mixed) dan tiered.
+
+## Validasi nasional Januari–Desember 2026
+
+Audit API lokal pada de48f26 memakai 6.204 respons bulanan langsung dari [SIHAT Bimas Islam](https://bimasislam.kemenag.go.id/api/sihat/jadwal), termasuk 641 respons yang sudah tersimpan. Setiap metode dibandingkan untuk 517 koordinat unik × 365 hari × 8 waktu. Lima alias Jakarta tidak dihitung ulang. Semua tanggal, nama lokasi dan koordinat diperiksa. Imsak mengikuti Subuh sehingga keduanya tidak independen. Pembanding adalah jadwal terbitan SIHAT hingga menit, bukan observasi lapangan.
+
+| Metode | Cocok per waktu | MAE (menit) | Selisih > 2 menit | Semua 8 waktu cocok per lokasi-hari |
+|---|---:|---:|---:|---:|
+| default | 11,84% | 1,0747 | 16.121 | 0,00% |
+| mixed | 86,14% | 0,1813 | 14.419 | 35,40% |
+| tiered | 96,03% | 0,0494 | 4.732 | 75,24% |
+
+Tiered cocok untuk 1.449.749 dari 1.509.640 waktu. Dibanding mixed, jumlah yang cocok naik di 508 lokasi, sama di enam dan turun di tiga. Tanpa Januari yang dipakai untuk memilih model, tiered cocok 95,93% selama Februari–Desember. Sebagian sampel bulan lain juga pernah ditinjau saat memilih model. Persentase bulanan terendah pada Maret (92,60%) dan tertinggi Desember (98,37%). Ashar paling sering berbeda, dengan 29.137 selisih dari 188.705 waktu Ashar. Sebanyak 58 di antaranya melampaui dua menit.
+
+### Enam lokasi dengan selisih lebih dari dua menit pada tiered
+
+Di lima lokasi berikut, seluruh 730 waktu Terbit dan Maghrib per lokasi berselisih 3–5 menit. Simulasi melalui endpoint koordinat memilih kelompok ufuk lain dengan elevasi uji 0 atau 500 m. Koordinat dan zona waktu tetap. Ini pengujian sensitivitas pada kasus terpilih, tidak masuk hasil utama dan tidak menyatakan elevasi sebenarnya.
+
+| Lokasi | Sudut produksi → uji | Terbit dan Maghrib cocok setelah simulasi |
+|---|---|---:|
+| Tapanuli Selatan | −2° → −1° | 722/730 |
+| Lima Puluh Kota | −2° → −1° | 720/730 |
+| Payakumbuh | −2° → −1° | 712/730 |
+| Kota Bogor | −1° → −2° | 714/730 |
+| Lembata | −1° → −2° | 715/730 |
+
+Semua selisih simulasi tersebut paling besar satu menit. Untuk Bogor dan Lembata, Maghrib tiered saat ini lebih awal 3–5 menit dari SIHAT setiap hari. Ambang elevasi tunggal tidak menjelaskan semua lokasi.
+
+Di Pekajang, SIHAT menampilkan lintang `-01° 12' S`. Interpretasi geografis −1,2° menghasilkan 665/2.920 waktu cocok dan 1.082 selisih di atas dua menit. Simulasi +0,8° (menerapkan tanda selatan pada jumlah −1 + 12/60) menghasilkan 2.816/2.920 waktu cocok. Ini hipotesis pengolahan tanda, bukan verifikasi letak geografis. Pertahankan metode sebagai opsi eksperimen sampai acuan lokasi dan sudut dikonfirmasi.
+
+### Reproduksi
+
+Jalankan API di port 3000 lalu gunakan Python 3 dengan berkas JSON respons bulanan asli bernama ID-MM.json, misalnya 3273-01.json. Parameter SIHAT yang digunakan adalah prov, kabko, thn=2026 dan bln=01 sampai 12.
+
+```bash
+python3 tools/audit_sihat.py /path/sihat-2026 /tmp/hasil-sihat-2026
+```
+
+CSV nasional, bulan, waktu, kota dan kota_waktu memakai selisih bertanda API dikurangi SIHAT untuk minimum dan maksimum. MAE adalah rerata nilai absolut. CSV harian memakai selisih absolut terbesar di antara delapan waktu setiap lokasi-hari. Persentase cocok harian menghitung hari ketika semuanya sama.
