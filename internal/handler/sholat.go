@@ -158,12 +158,7 @@ func GetJadwalToday(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Cache-Control", todayCacheControl(now))
-	writeJSON(w, http.StatusOK, model.APIResponse{
-		Status:  true,
-		Message: "success",
-		Data:    result,
-	})
+	scheduleJSON(result).serve(w, r, todayCacheControl(now))
 }
 
 func GetJadwal(w http.ResponseWriter, r *http.Request) {
@@ -173,6 +168,11 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 	}
 	id := r.PathValue("id")
 	period := r.PathValue("period")
+	key := scheduleKey{id, period, method}
+	if v, ok := cachedSchedule(key); ok {
+		v.serve(w, r, "public, max-age=86400")
+		return
+	}
 
 	var result *model.JadwalResult
 	var err error
@@ -195,12 +195,11 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Cache-Control", "public, max-age=86400")
-	writeJSON(w, http.StatusOK, model.APIResponse{
-		Status:  true,
-		Message: "success",
-		Data:    result,
-	})
+	v := scheduleJSON(result)
+	if v.body != nil {
+		saveSchedule(key, v)
+	}
+	v.serve(w, r, "public, max-age=86400")
 }
 
 func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
@@ -292,10 +291,5 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Cache-Control", cacheControl)
-	writeJSON(w, http.StatusOK, model.APIResponse{
-		Status:  true,
-		Message: "success",
-		Data:    result,
-	})
+	scheduleJSON(result).serve(w, r, cacheControl)
 }

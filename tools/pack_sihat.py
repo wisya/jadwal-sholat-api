@@ -34,7 +34,9 @@ def main():
                 if name in entries:
                     raise ValueError(name)
                 entries.add(name)
-                archive.writestr(ZipInfo(name), json.dumps(days, sort_keys=True, separators=(",", ":")),
+                # Urutan tanggal dan kolom tetap, tanpa pengulangan nama atribut.
+                rows = [[days[d][k] for k in ("tanggal", *FIELDS)] for d in sorted(days)]
+                archive.writestr(ZipInfo(name), json.dumps(rows, separators=(",", ":")),
                                  compress_type=ZIP_DEFLATED)
     if target.exists():
         with ZipFile(target) as old:
