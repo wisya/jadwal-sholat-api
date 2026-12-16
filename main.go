@@ -38,7 +38,7 @@ func main() {
 
 	// Documentation endpoints
 	mux.HandleFunc("GET /api/v1/openapi.json", handler.ServeOpenAPI)
-	mux.HandleFunc("GET /api/v1/docs", handler.ServeReDoc)
+	mux.HandleFunc("GET /api/v1/docs", handler.ServeDocs)
 
 	// Health endpoint
 	mux.HandleFunc("GET /api/v1/health", handler.HealthCheck)
