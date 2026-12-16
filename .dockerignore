@@ -26,3 +26,8 @@ Thumbs.db
 
 # Tools (tidak perlu di-deploy)
 tools/
+
+.git/
+.github/
+**/*_test.go
+*.csv

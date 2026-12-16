@@ -3,11 +3,12 @@ package main
 import (
 	"context"
 	"errors"
-	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 	"time"
 
@@ -18,6 +19,7 @@ import (
 )
 
 func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
 	// 1) Load data kota dari embedded JSON
 	if err := service.InitCities(data.CitiesJSON); err != nil {
 		log.Fatalf("❌ Gagal load data kota: %v", err)
@@ -26,10 +28,15 @@ func main() {
 
 	mux := routes()
 
-	// 3) Terapkan middleware: Logger → CORS → Router
-	var h http.Handler = mux
-	h = middleware.CORS(h)
-	h = middleware.Logger(h)
+	rate := 30
+	if raw, ok := os.LookupEnv("RATE_LIMIT_RPS"); ok {
+		n, err := strconv.Atoi(raw)
+		if err != nil || n < 0 {
+			log.Fatal("RATE_LIMIT_RPS harus bilangan bulat nonnegatif")
+		}
+		rate = n
+	}
+	h := middleware.Logger(middleware.CORS(middleware.RateLimit(mux, rate, os.Getenv("TRUST_FLY_PROXY") == "1")))
 
 	// 4) Configure HTTP Server dengan Graceful Shutdown
 	port := os.Getenv("PORT")
@@ -39,9 +46,9 @@ func main() {
 
 	addr := ":" + port
 	srv := &http.Server{
-		Addr:         addr,
-		Handler:      h,
-		ReadTimeout:  10 * time.Second,
+		Addr:           addr,
+		Handler:        h,
+		MaxHeaderBytes: 32 << 10, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,
 	}
@@ -49,10 +56,10 @@ func main() {
 	// Channel untuk menangkap sinyal shutdown OS
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	defer signal.Stop(stop)
 
 	go func() {
-		fmt.Printf("🕌 Jadwal Sholat API berjalan di http://localhost%s\n", addr)
-		fmt.Printf("📖 Health check: http://localhost%s/api/v1/health\n", addr)
+		slog.Info("server starting", "address", addr, "rate_limit_rps", rate)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatalf("❌ Server error: %v", err)
 		}
@@ -66,6 +73,7 @@ func main() {
 	defer cancel()
 
 	if err := srv.Shutdown(ctx); err != nil {
+		_ = srv.Close()
 		log.Fatalf("❌ Gagal mematikan server secara halus: %v", err)
 	}
 

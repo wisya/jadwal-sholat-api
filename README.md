@@ -30,17 +30,17 @@ go run main.go
 ### Menggunakan Docker
 ```bash
 docker build -t jadwal-sholat-api .
-docker run -p 3000:3000 jadwal-sholat-api
+docker run --read-only -p 3000:8080 jadwal-sholat-api
 ```
 
 ## Referensi Perhitungan
 1. Subuh: -20° di bawah ufuk
 2. Isya: -18° di bawah ufuk
-3. Terbit (Syuruq): -0°50' di bawah ufuk
+3. Terbit dan Maghrib memakai sudut −1° atau −2° sesuai profil tiered
 4. Dhuha: +4.5° di atas ufuk
 5. Ashar: Mazhab Syafi'i (faktor bayangan 1)
 6. Imsak: Subuh - 10 menit
-7. Ihtiyati: Penambahan +2 menit pada semua jadwal untuk kehati-hatian, khusus Terbit dikurangi 2 menit.
+7. Ihtiyati: Penambahan +2 menit pada semua jadwal untuk kehati-hatian, khusus Terbit dikurangi 2 menit dan Dzuhur ditambah total 3 menit.
 
 ## Data wilayah
 
@@ -140,3 +140,9 @@ Parameter `method=auto` untuk ID kota memilih arsip setiap bulan yang tersedia d
 | `/hijriah/2026-01-15` | Estimasi kalender Islam sipil tabular, berganti pada tanggal sipil dan dapat berbeda dari rukyat |
 
 Untuk informasi ETag dan pengukuran handler, lihat [laporan performa](docs/performa.md).
+
+## Operasi server
+
+Server lokal memakai `PORT=3000` secara bawaan. Image Docker berbasis scratch berjalan sebagai UID 65532 pada port 8080. Fly.io memakai pemeriksaan `/api/v1/health` dan waktu penghentian 15 detik. SIGTERM atau SIGINT menghentikan penerimaan koneksi baru dan memberi permintaan aktif hingga 10 detik untuk selesai. Batas baca header 5 detik, baca dan tulis 10 detik, idle 60 detik.
+
+`RATE_LIMIT_RPS` menentukan laju dan kapasitas awal per IP per proses, bawaan 30 dan 0 untuk menonaktifkan. Permintaan berlebih mendapat 429 dan Retry-After. Health check dan preflight CORS dikecualikan. Gunakan `TRUST_FLY_PROXY=1` hanya di belakang Fly Proxy yang mengatur Fly-Client-IP. Log akses JSON mencatat pola rute, status, ukuran dan durasi tanpa parameter GPS. Untuk audit massal lokal, jalankan instance terpisah dengan `RATE_LIMIT_RPS=0`.
