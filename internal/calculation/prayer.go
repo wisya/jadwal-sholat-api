@@ -61,7 +61,8 @@ func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.
 	subuh := dzuhur - hourAngle(lat, dec, p.FajrAngle)
 	terbit := dzuhur - sunHourAngle
 	dhuha := dzuhur - hourAngle(lat, dec, p.DhuhaAngle)
-	ashar := dzuhur + asharHourAngle(lat, dec)
+	asharAngle := asharAltitude(lat, dec)
+	ashar := dzuhur + hourAngle(lat, dec, asharAngle)
 	maghrib := dzuhur + sunHourAngle
 	isya := dzuhur + hourAngle(lat, dec, p.IshaAngle)
 
@@ -87,7 +88,12 @@ func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.
 		dhuha = crossing(dhuha, p.DhuhaAngle, -1)
 		dzuhur, _ = at(dzuhur)
 		transit, declination := at(ashar)
-		ashar = transit + asharHourAngle(lat, declination)
+		// Tiered memakai deklinasi awal (00 UTC) untuk panjang bayangan
+		// acuan, tetapi posisi saat Ashar untuk perpotongan sudut.
+		if method == Mixed {
+			asharAngle = asharAltitude(lat, declination)
+		}
+		ashar = transit + hourAngle(lat, declination, asharAngle)
 		maghrib = crossing(maghrib, sunriseAngle, 1)
 		isya = crossing(isya, p.IshaAngle, 1)
 
@@ -135,12 +141,12 @@ func hourAngle(lat, dec, angle float64) float64 {
 	return arccosDeg(cosH) / 15.0
 }
 
-// asharHourAngle menghitung hour angle untuk waktu Ashar (mazhab Syafi'i).
-func asharHourAngle(lat, dec float64) float64 {
+// asharAltitude menghitung tinggi Matahari saat panjang bayangan
+// bertambah satu kali tinggi benda dari bayangan acuan (mazhab Syafi'i).
+func asharAltitude(lat, dec float64) float64 {
 	zenithAngle := math.Abs(lat - dec)
 	shadowLength := 1.0 + tanDeg(zenithAngle)
-	asharAngle := radToDeg(math.Atan(1.0 / shadowLength))
-	return hourAngle(lat, dec, asharAngle)
+	return radToDeg(math.Atan(1.0 / shadowLength))
 }
 
 // formatTime mengkonversi jam desimal ke string "HH:mm".

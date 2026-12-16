@@ -97,3 +97,22 @@ func TestTieredThresholds(t *testing.T) {
 		}
 	}
 }
+
+// Sampel SIHAT Bandung pada dua arah perubahan waktu Ashar.
+func TestTieredAsharBandung(t *testing.T) {
+	for _, tc := range []struct {
+		month         time.Month
+		day           int
+		mixed, tiered string
+	}{
+		{time.March, 3, "15:06", "15:05"},
+		{time.September, 2, "15:10", "15:11"},
+	} {
+		date := time.Date(2026, tc.month, tc.day, 0, 0, 0, 0, time.UTC)
+		mixed := Mixed.Calculate(-6.9215833, 107.6059972, 712.02, 7, date)
+		tiered := Tiered.Calculate(-6.9215833, 107.6059972, 712.02, 7, date)
+		if mixed.Ashar != tc.mixed || tiered.Ashar != tc.tiered {
+			t.Errorf("%v: mixed %s, tiered %s, want %s and %s", date, mixed.Ashar, tiered.Ashar, tc.mixed, tc.tiered)
+		}
+	}
+}

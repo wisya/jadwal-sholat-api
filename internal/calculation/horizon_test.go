@@ -40,7 +40,7 @@ func eventMinutes(lat, lng, elevation, zone float64, date time.Time, dip float64
 			case 4:
 				hours[i] = noon
 			case 5:
-				hours[i] = noon + asharHourAngle(lat, dec)
+				hours[i] = noon + hourAngle(lat, dec, asharAltitude(lat, dec))
 			case 6:
 				hours[i] = noon + hourAngle(lat, dec, angle)
 			case 7:
