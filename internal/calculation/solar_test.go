@@ -33,3 +33,12 @@ func TestSunPosition_Solstice(t *testing.T) {
 		t.Errorf("Deklinasi saat solstice = %.2f°, harusnya 22°-24°", sun.Declination)
 	}
 }
+
+func TestEquationOfTimeMarchWrap(t *testing.T) {
+	for day := 19; day <= 23; day++ {
+		eot := CalcSunPosition(ToJulianDay(2026, 3, float64(day))).EquationOfTime
+		if !(eot > -9 && eot < -5) {
+			t.Errorf("March %d: got %f minutes", day, eot)
+		}
+	}
+}

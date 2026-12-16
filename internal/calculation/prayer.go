@@ -96,19 +96,13 @@ func formatTime(decimalHour float64) string {
 		decimalHour += 24
 	}
 
-	hours := int(decimalHour)
-	// Gunakan Math.Floor agar tidak melompat ke menit berikutnya lebih awal
-	minutes := int(math.Floor((decimalHour - float64(hours)) * 60))
-
-	if minutes >= 60 {
-		hours++
-		minutes = 0
+	// Bandingkan batas menit dalam satuan jam untuk menghindari galat
+	// saat mengurangi bagian jam, misalnya 01:01 menjadi 01:00.
+	minute := int(math.Round(decimalHour * 60))
+	if float64(minute)/60 > decimalHour {
+		minute--
 	}
-	if hours >= 24 {
-		hours -= 24
-	}
-
-	return minuteLabels[hours*60+minutes]
+	return minuteLabels[minute%len(minuteLabels)]
 }
 
 var minuteLabels [1440]string
