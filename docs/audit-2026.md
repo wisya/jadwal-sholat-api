@@ -47,3 +47,34 @@ Jalankan aplikasi pada port 3000. Dari direktori utama jalankan perintah berikut
 curl -fsSL https://raw.githubusercontent.com/iqbal-rahmatullah/scrapping-kemenag/af54d3f8eb11d88a85348ca890c319cc146d2656/data/jadwal-sholat/2026.json -o /tmp/jadwal-2026.json
 python3 tools/audit_jadwal.py /tmp/jadwal-2026.json 3000
 ```
+
+## Uji lanjutan pada 447 wilayah
+
+Nama wilayah dan provinsi cocok persis di 447 dari 514 entri API. Untuk tiap skenario ada 163.155 hari-wilayah atau 1.305.240 nilai. Nama yang cocok belum menjamin titik acuan identik. Jakarta Pusat tidak ikut agregat. Puncak diuji terpisah karena label provinsi berbeda. Data tetap memakai arsip sekunder yang sama. Angka di bawah mengukur kesesuaian terhadap arsip dan belum membuktikan metode resmi Kemenag.
+
+Rerata selisih absolut dalam menit, dengan bobot sama untuk setiap hari dan wilayah.
+
+| Simulasi | Imsak | Subuh | Terbit | Dhuha | Dzuhur | Ashar | Maghrib | Isya |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Saat ini (base) | 1.01 | 1.01 | 0.54 | 1.00 | 1.99 | 1.01 | 0.98 | 1.02 |
+| Menit terdekat (nearest) | 0.52 | 0.52 | 0.68 | 0.51 | 1.50 | 0.52 | 0.66 | 0.53 |
+| Ke atas (ceil) | 0.11 | 0.11 | 1.00 | 0.09 | 1.00 | 0.15 | 0.55 | 0.18 |
+| Tambah 1 menit hanya Dzuhur (extra) | 1.01 | 1.01 | 0.54 | 1.00 | 1.00 | 1.01 | 0.98 | 1.02 |
+| Ke atas dan tambahan Dzuhur (both) | 0.11 | 0.11 | 1.00 | 0.09 | 0.11 | 0.15 | 0.55 | 0.18 |
+| Seperti both, Terbit tetap ke bawah (mixed) | 0.11 | 0.11 | 0.54 | 0.09 | 0.11 | 0.15 | 0.55 | 0.18 |
+
+Pada skenario mixed, ihtiyati Dzuhur menjadi tiga menit. Persentase Dzuhur lebih awal dari arsip turun dari 99,33% menjadi 3,75%. Skenario ini kandidat untuk diverifikasi dengan sumber primer sebelum diterapkan. Pengujian menggunakan tahun yang sama dengan audit awal sehingga tidak mengukur generalisasi lintas tahun.
+
+### Elevasi
+
+Kelompok berdasarkan titik rujukan mencakup 408 wilayah di bawah 500 m, 28 pada 500 hingga kurang dari 1.000 m dan 11 pada 1.000 m ke atas.
+
+- Di 11 wilayah tertinggi, menghapus koreksi elevasi (sea) menaikkan galat Terbit dari 0,42 menjadi 4,88 menit dan Maghrib dari 0,83 menjadi 5,90 menit.
+- Memperluas koreksi sudut sebesar 0,0347° × √elevasi ke Subuh dan Isya (twilight) pada skenario mixed menaikkan galat kelompok tinggi dari 0,42 menjadi 4,81 menit untuk Subuh dan 0,52 menjadi 4,78 menit untuk Isya.
+- Di Kabupaten Puncak saja, mixed memperburuk Subuh dari 3,15 menjadi 4,15 menit dan Maghrib dari 1,08 menjadi 2,08 menit. Isya membaik dari 5,26 menjadi 4,26 menit. Verifikasi koordinat, ketinggian, dan kebijakan wilayah ini sebelum menarik kesimpulan.
+
+Tidak ada perubahan aturan produksi. Untuk mengulang delapan simulasi gunakan arsip dari langkah sebelumnya. Pengujian memverifikasi checksum, membandingkan mode base dengan fungsi produksi untuk setiap tanggal, dan menampilkan kolom sesuai urutan tabel diikuti persentase Dzuhur lebih awal.
+
+```sh
+AUDIT_ARCHIVE=/tmp/jadwal-2026.json go test -tags audit -count=1 -run '^TestVariants$' -v ./internal/calculation
+```
