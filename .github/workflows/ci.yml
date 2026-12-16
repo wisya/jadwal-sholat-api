@@ -17,3 +17,4 @@ jobs:
       - run: go test -tags regression -run TestAnnualRegression .
       - run: python3 -m json.tool docs/openapi.json >/dev/null
       - run: CGO_ENABLED=0 go build -trimpath -o /tmp/api .
+      - run: docker build -t jadwal-ci .

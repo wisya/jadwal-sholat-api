@@ -1,12 +1,14 @@
-# --- Stage 1: Build ---
-FROM golang:alpine AS builder
+FROM golang:1.26.5-alpine AS builder
 WORKDIR /app
-COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o jadwal-sholat-api .
+COPY go.mod main.go ./
+COPY internal/ internal/
+COPY docs/embed.go docs/openapi.json docs/
+COPY data/ data/
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api .
 
-# --- Stage 2: Run ---
 FROM scratch
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-COPY --from=builder /app/jadwal-sholat-api /jadwal-sholat-api
+COPY --from=builder /api /api
+ENV PORT=8080
+USER 65532:65532
 EXPOSE 8080
-ENTRYPOINT ["/jadwal-sholat-api"]
+ENTRYPOINT ["/api"]
