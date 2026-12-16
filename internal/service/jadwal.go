@@ -15,8 +15,7 @@ var ErrInvalidPeriod = errors.New("periode tidak valid")
 
 // calculateCityJadwalHarian helper internal untuk menghitung jadwal harian tanpa re-lookup city.
 func calculateCityJadwalHarian(city *model.City, date time.Time, method calculation.Method) *model.JadwalResult {
-	tz := config.TimezoneOffset[city.Timezone]
-	jadwal := method.Calculate(city.Lat, city.Lng, city.Elevation, tz, date)
+	jadwal := method.CalculateCity(city, date)
 
 	return &model.JadwalResult{
 		ID:        city.ID,
@@ -57,15 +56,13 @@ func GetJadwalBulanan(cityID, monthStr string, method calculation.Method) (*mode
 	year := date.Year()
 	month := date.Month()
 	days := monthlySchedules.get(monthKey{city.ID, year, month, method}, func() map[string]model.Jadwal {
-		tz := config.TimezoneOffset[city.Timezone]
-
 		daysInMonth := time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
 
 		jadwalMap := make(map[string]model.Jadwal, daysInMonth)
 		for day := 1; day <= daysInMonth; day++ {
 			d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
 			dateKey := d.Format("2006-01-02")
-			jadwalMap[dateKey] = method.Calculate(city.Lat, city.Lng, city.Elevation, tz, d)
+			jadwalMap[dateKey] = method.CalculateCity(city, d)
 		}
 
 		return jadwalMap

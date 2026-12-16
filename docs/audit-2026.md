@@ -237,3 +237,26 @@ Validasi ulang memakai 6.204 respons yang sama dengan audit nasional di atas. Un
 Kecocokan Ashar meningkat di setiap lokasi secara tahunan dan setiap bulan secara nasional. Rekap default, mixed dan tujuh waktu lain pada tiered tetap sama. Hasil tahunan seluruh waktu tiered di Jakarta 97,88%, Bandung 97,71%, dan Yogyakarta 98,01%.
 
 Lima lokasi yang berbeda kelompok ufuk masih menyumbang 3.650 selisih lebih dari dua menit untuk Terbit dan Maghrib. Pekajang menyumbang 1.081 sisanya. Pemeriksaan ulang GLO-30 pada bujur 105,2666667° menghasilkan 0 m di −1,2°. Berkas raster untuk +0,8° dan +1,2° mengembalikan HTTP 404. Ini tidak memverifikasi lintang alternatif. Koordinat, elevasi, ambang dan metode bawaan dipertahankan.
+
+## Profil sudut ufuk untuk jadwal kota
+
+Uji tambahan memakai dua tahun terpisah. Sudut alternatif dipilih dari pola 2026 sebelum pemeriksaan tahun 2025. Pada lima lokasi di tabel simulasi, arah selisih Terbit dan Maghrib konsisten sepanjang kedua tahun. Untuk jadwal kota dengan `method=tiered`, gunakan −1° untuk 1203, 1307 dan 1376 serta −2° untuk 3271 dan 5313. Ini profil jadwal empiris yang mengikuti pola SIHAT. Ketinggian permukaan, koordinat dan aturan Subuh serta Isya tidak berubah. Endpoint koordinat tetap menghitung sudut dari elevasi masukan karena lokasi bebas tidak mempunyai profil wilayah.
+
+| Sampel | Terbit dan Maghrib cocok di lima kota | Semua waktu tiered sebelum → sesudah | Selisih > 2 menit sebelum → sesudah |
+|---|---:|---:|---:|
+| 2026, 517 lokasi | 0 → 3.583 dari 3.650 | 97,70% → 97,94% | 4.731 → 1.081 |
+| 2025, 15 lokasi | 0 → 3.570 dari 3.650 | 85,03% → 93,18% | 4.731 → 1.081 |
+
+Sampel 15 lokasi sengaja mencakup keenam pencilan. Jangan membandingkan persentasenya langsung dengan hasil nasional. Pada 2026, 1.478.485 dari 1.509.640 waktu sama hingga menit dan 165.939 dari 188.705 pasangan lokasi-hari cocok pada kedelapan waktu. Di 516 lokasi selain Pekajang, setiap selisih maksimal satu menit. Kecocokan dengan SIHAT tidak membuktikan akurasi astronomis.
+
+Pekajang tetap masuk penyebut seluruh statistik utama. Selisih maksimal empat menit di sana tidak dijadikan alasan untuk membalik tanda lintang. Perubahan koordinat memerlukan bukti geografis independen. Untuk kompatibilitas, permintaan tanpa metode masih memakai default. Pilih tiered secara eksplisit jika ingin mengikuti profil jadwal kota ini.
+
+Reproduksi dari direktori utama dengan server lokal aktif dan arsip dari masing-masing tahun:
+
+```bash
+python3 tools/audit_sihat.py ../sihat-2026 /tmp/nasional-2026
+python3 tools/audit_sihat.py ../sihat-2025 /tmp/sampel-2025 --year 2025 --ids 1203 1307 1376 2192 3271 5313 3191 3273 3471 9405 7371 1271 5171 9171 3307
+python3 tools/audit_sihat.py ../sihat-2025 /tmp/juni-2025 --year 2025 --month 6
+```
+
+Pada pemeriksaan Juni 2025 untuk 517 lokasi, tiered cocok 121.624 dari 124.080 waktu (98,02%), mixed 87,30% dan default 10,35%. Seluruh 180 selisih tiered di atas dua menit berasal dari Pekajang. Juni untuk 15 lokasi sampel tahunan termasuk dalam kedua pengukuran sehingga hasilnya tidak dijumlahkan.

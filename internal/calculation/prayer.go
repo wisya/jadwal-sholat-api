@@ -24,6 +24,31 @@ func CalculatePrayerTimes(lat, lng, elevation, timezone float64, date time.Time)
 
 // Calculate menggunakan metode pilihan tanpa mengubah konfigurasi global.
 func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.Time) model.Jadwal {
+	return method.calculate("", lat, lng, elevation, timezone, date)
+}
+
+// CalculateCity menerapkan profil wilayah hanya pada jadwal berbasis ID.
+func (method Method) CalculateCity(city *model.City, date time.Time) model.Jadwal {
+	return method.calculate(city.ID, city.Lat, city.Lng, city.Elevation, config.TimezoneOffset[city.Timezone], date)
+}
+
+// tieredHorizon menentukan sudut Terbit dan Maghrib dalam derajat.
+// Lima profil jadwal empiris konsisten pada SIHAT 2025 dan 2026.
+// Lihat docs/audit-2026.md. Elevasi geografis tetap dipakai untuk sudut lainnya.
+func tieredHorizon(cityID string, elevation float64) float64 {
+	switch cityID {
+	case "1203", "1307", "1376": // Tapanuli Selatan, Lima Puluh Kota, Payakumbuh
+		return -1
+	case "3271", "5313": // Kota Bogor, Lembata
+		return -2
+	}
+	if elevation >= 500 {
+		return -2
+	}
+	return -1
+}
+
+func (method Method) calculate(cityID string, lat, lng, elevation, timezone float64, date time.Time) model.Jadwal {
 	year := date.Year()
 	month := int(date.Month())
 	day := date.Day()
@@ -42,18 +67,15 @@ func (method Method) Calculate(lat, lng, elevation, timezone float64, date time.
 	dzuhur := 12.0 + timezone - (lng / 15.0) - (eot / 60.0)
 
 	// 4) Koreksi ketinggian lokasi untuk Terbit/Maghrib
-	elevCorr := 0.0347 * math.Sqrt(math.Max(0, elevation))
-	sunriseAngle := -(0.8333 + elevCorr)
-	// Model empiris untuk perbandingan dengan SIHAT, bukan rumus resmi.
+	var sunriseAngle float64
 	if method == Tiered {
-		sunriseAngle = -1
-		if elevation >= 500 {
-			sunriseAngle = -2
-		}
+		sunriseAngle = tieredHorizon(cityID, elevation)
 		if elevation >= 1750 {
 			p.FajrAngle--
 			p.IshaAngle--
 		}
+	} else {
+		sunriseAngle = -(0.8333 + 0.0347*math.Sqrt(math.Max(0, elevation)))
 	}
 	sunHourAngle := hourAngle(lat, dec, sunriseAngle)
 
