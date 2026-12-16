@@ -78,3 +78,60 @@ Tidak ada perubahan aturan produksi. Untuk mengulang delapan simulasi gunakan ar
 ```sh
 AUDIT_ARCHIVE=/tmp/jadwal-2026.json go test -tags audit -count=1 -run '^TestVariants$' -v ./internal/calculation
 ```
+
+## Verifikasi langsung SIHAT Kemenag
+
+Setelah akses domain dibuka, 108 respons bulanan dari [Jadwal Sholat Bimas Islam](https://bimasislam.kemenag.go.id/jadwal-sholat) berhasil diverifikasi untuk sembilan wilayah pada tabel pertama. Portal memakai rute publik /api/sihat/provinsi, /api/sihat/kabko dan /api/sihat/jadwal dengan parameter prov, kabko, thn dan bln. Tahun 2026, bulan 01 sampai 12. Nama provinsi, wilayah, status sukses dan himpunan tanggal setiap bulan diperiksa. Jakarta Pusat dipasangkan dengan Kota Jakarta dan Kabupaten Puncak ditemukan di bawah Papua. Semua 26.280 jam dan menit SIHAT sama dengan arsip pada sampel ini. Hasil 447 wilayah tetap bersumber dari arsip.
+
+Perbandingan menggunakan koordinat dan elevasi bawaan API pada commit e7ce99d. Kolom berisi rata-rata selisih absolut dalam menit terhadap SIHAT.
+
+| Waktu | Produksi | Simulasi mixed |
+|---|---:|---:|
+| Imsak | 1,231 | 0,513 |
+| Subuh | 1,231 | 0,513 |
+| Terbit | 0,571 | 0,571 |
+| Dhuha | 1,000 | 0,030 |
+| Dzuhur | 2,012 | 0,053 |
+| Ashar | 1,007 | 0,121 |
+| Maghrib | 1,300 | 0,574 |
+| Isya | 1,479 | 0,594 |
+| Semua | 1,229 | 0,371 |
+
+Kecocokan hingga menit meningkat dari 9,79% menjadi 79,49%. Jumlah selisih maksimal dua menit naik dari 25.008 menjadi 25.078. Seluruh selisih mixed di atas dua menit berasal dari Kabupaten Puncak. Di sana galat rata-rata Subuh meningkat dari 3,15 menjadi 4,15 menit dan Maghrib dari 1,08 menjadi 2,08 menit. Hasil ini mengonfirmasi isi sampel arsip, tetapi tidak membuktikan bahwa mixed adalah metode resmi. Tidak ada perubahan rumus produksi.
+
+## Pemetaan nasional dan koreksi ufuk
+
+[Pemetaan SIHAT](pemetaan-sihat.csv) memuat ID API sebagai teks. Daftar kabupaten/kota SIHAT dari 34 provinsi berisi 517 lokasi. Papua Tengah, Papua Pegunungan dan Papua Selatan mengembalikan daftar kosong saat pengambilan. Sejumlah wilayah tercatat pada provinsi sebelum pemekaran. Nama dari daftar pilihan digunakan untuk pemetaan. Untuk Kepulauan Seribu respons jadwal menambahkan kata Administrasi.
+
+- Nama unik setelah mengabaikan tanda baca dan spasi menghasilkan 502 pasangan. Tujuh alias ditinjau terpisah, termasuk Toba Samosir, Mamuju Utara dan Maluku Tenggara Barat. Ini pemetaan analitis, bukan penetapan kode oleh SIHAT.
+- Lima kota administrasi Jakarta tidak memiliki pasangan satu per satu. Delapan entri SIHAT tersisa mencakup Kota Jakarta, Sofifi, Yapen Waropen dan lima titik Kepulauan Riau. Sel kosong berarti tidak dipasangkan.
+- Koordinat derajat, menit, detik dikonversi ke desimal. Detik yang tidak ditampilkan dianggap nol, termasuk bujur Singkawang. Jarak dihitung dengan haversine, radius 6.371 km. Median 1,58 km, dengan 436 dari 509 pasangan dalam radius 5 km. Tujuh pasangan melebihi 30 km. Konawe Kepulauan (111 km), Nias Utara (108,2 km) dan Empat Lawang (92,53 km) perlu pemeriksaan titik acuan. Jarak saja tidak menentukan sumber mana yang tepat.
+
+### Pengujian
+
+Pada Januari 2026 seluruh 509 pasangan memiliki 31 tanggal lengkap dari SIHAT, total 126.232 nilai. Uji lintas bulan memakai sembilan wilayah sebelumnya pada Februari–Desember (24.048 nilai), termasuk Jakarta Pusat sebagai pendekatan Kota Jakarta. Sampel kedua lebih kecil dan tidak mewakili semua daerah. Kolom berisi rerata selisih absolut dalam menit dan persentase sama persis.
+
+| Metode | Januari | Februari–Desember |
+|---|---:|---:|
+| Produksi | 1,1217 / 12,11% | 1,2240 / 9,89% |
+| mixed lokal | 0,2720 / 79,22% | 0,3681 / 79,65% |
+| mixed SIHAT | 0,2224 / 82,53% | 0,3618 / 80,37% |
+| mixed lokal per kejadian | 0,2467 / 81,91% | 0,3547 / 80,92% |
+| mixed SIHAT per kejadian | 0,1848 / 86,46% | 0,3462 / 81,86% |
+| Sama dengan baris sebelumnya, koefisien 1,76′ | 0,1728 / 86,93% | 0,3589 / 80,30% |
+
+SIHAT pada nama skenario hanya menunjukkan sumber koordinat. Semua simulasi memakai elevasi lokal kecuali sea yang mengabaikan elevasi. Memindahkan koordinat sambil mempertahankan elevasi lama mengisolasi efek posisi horizontal, tetapi tidak menjamin ketinggian yang sesuai di titik baru.
+
+Posisi awal dihitung pada 00.00 UTC. Untuk setiap kejadian, jam lokal sebelum ihtiyati dikonversi ke UTC untuk menghitung ulang deklinasi dan perata waktu. Imsak tetap mengikuti Subuh. Iterasi kedua menghasilkan rerata Januari yang sama hingga empat desimal. Pada Februari–Desember satu iterasi memperbaiki Dzuhur (0,043 menjadi 0,016 menit) tetapi memperburuk Ashar (0,108 menjadi 0,154 menit) untuk koordinat SIHAT.
+
+Koreksi ufuk memakai 0,8333° ditambah koefisien kali akar elevasi dalam meter. Tanpa iterasi pada Januari, galat total mixed SIHAT sebesar 0,3938 menit tanpa koreksi, 0,2144 dengan 1,76′, 0,2169 dengan 1,93′ dan 0,2224 dengan 2,082′ (0,0347° saat ini). Pada 23 wilayah setinggi minimal 1.000 m, dengan satu iterasi, perubahan dari 2,082′ ke 1,76′ menurunkan galat Terbit dari 0,795 menjadi 0,560 dan Maghrib dari 0,822 menjadi 0,586. Keuntungan tersebut tidak konsisten lintas bulan. Di Puncak koreksi ufuk tidak menjelaskan galat Subuh dan Isya sekitar 4,2 menit selama setahun karena keduanya tidak memakai sudut ufuk dalam model ini.
+
+[Bimas Islam tentang Subuh](https://bimasislam.kemenag.go.id/artikel/kemenag-jelaskan-fakta-ilmiah-dan-fikih-di-balik-penetapan-waktu-subuh-indonesia) mendukung sudut sekitar −20°. [Penjelasan standardisasi](https://bimasislam.kemenag.go.id/artikel/kemenag-pastikan-penentuan-jadwal-salat-sesuai-standardisasi-ilmu-falak) dan respons jadwal yang diperiksa belum mengungkap nilai elevasi, algoritma iterasi, koefisien ufuk atau aturan pembulatan SIHAT. Metode di atas tetap hipotesis. Pertahankan data produksi dan uji mixed lokal per kejadian sebagai kandidat tanpa mengubah perilaku bawaan.
+
+### Reproduksi offline
+
+Ekstrak audit-sihat-2026.zip di luar repositori. Berkas jan, year, holdout, high, near dan puncak masing-masing berisi sampel Januari, sembilan wilayah setahun, Februari–Desember, Januari dataran tinggi, Januari jarak maksimal 5 km dan Puncak setahun. Setiap objek JSON memuat id lokal, lat dan lng SIHAT serta data jadwal per tanggal. Berkas teks berisi hasil tiap skenario dalam urutan Imsak sampai Isya seperti tabel pertama. Jalankan dari direktori proyek dengan jalur absolut.
+
+```sh
+SIHAT_SAMPLE=/tmp/audit/jan.json go test -count=1 -tags audit -run '^TestHorizon$' -v ./internal/calculation
+```
