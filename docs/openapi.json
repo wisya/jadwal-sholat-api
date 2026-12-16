@@ -210,10 +210,10 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
-              "enum": ["default", "mixed", "tiered"],
+              "enum": ["default", "mixed", "tiered", "static"],
               "default": "default"
             }
           },
@@ -228,6 +228,12 @@
           }
         ],
         "responses": {
+          "404": {
+            "description": "Kota tidak ditemukan atau jadwal static tidak tersedia untuk periode tersebut."
+          },
+          "500": {
+            "description": "Arsip SIHAT lokal tidak dapat dibaca."
+          },
           "400": {
             "description": "Parameter tidak valid, termasuk method kosong, berulang atau tidak dikenal."
           },
@@ -277,10 +283,10 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
-              "enum": ["default", "mixed", "tiered"],
+              "enum": ["default", "mixed", "tiered", "static"],
               "default": "default"
             }
           },
@@ -305,6 +311,12 @@
           }
         ],
         "responses": {
+          "404": {
+            "description": "Kota tidak ditemukan atau jadwal static tidak tersedia untuk periode tersebut."
+          },
+          "500": {
+            "description": "Arsip SIHAT lokal tidak dapat dibaca."
+          },
           "400": {
             "description": "Parameter tidak valid, termasuk method kosong, berulang atau tidak dikenal."
           },
@@ -354,7 +366,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static tidak tersedia untuk koordinat bebas. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
             "schema": {
               "type": "string",
               "enum": ["default", "mixed", "tiered"],
