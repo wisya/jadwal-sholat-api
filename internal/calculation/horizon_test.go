@@ -108,6 +108,8 @@ func TestHorizon(t *testing.T) {
 		{"event", .0347, 1},
 		{"event2", .0347, 2},
 		{"event1.76", 1.76 / 60, 1},
+		{"event1.93", 1.93 / 60, 1},
+		{"event-sea", 0, 1},
 	} {
 		var errors [8]int
 		var count, total, exact int

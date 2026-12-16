@@ -145,4 +145,23 @@ Angka di bagian sebelumnya memakai data lokal sebelum migrasi (commit df7d35e). 
 | default | 128.216 | 1,1102 | 11,33% | 6 |
 | mixed | 128.216 | 0,1887 | 86,27% | 5 |
 
-Ini pengukuran Januari saja. Waktu dihitung lokal dengan elevasi yang dijelaskan di README. Data Kemenag tidak memuat elevasi. Karena itu, kecocokan koordinat tidak menjamin jadwal identik.
+Ini pengukuran Januari saja. Waktu dihitung lokal dengan elevasi lama sebelum migrasi GLO-30. Data Kemenag tidak memuat elevasi. Karena itu, kecocokan koordinat tidak menjamin jadwal identik.
+
+## Elevasi GLO-30 pada koordinat SIHAT
+
+Dari 517 titik unik, median perubahan absolut sebesar 6,79 m dan 28 titik berubah lebih dari 100 m. Perubahan terbesar terjadi di Yahukimo, dari 75 m menjadi 971,15 m. [CSV perbandingan](elevasi-glo30.csv) mencakup semua 522 ID, termasuk lima alias Jakarta. Kolom sebelum_m mengacu pada commit e154e4b.
+
+Nias Utara, Pekajang (Lingga), Konawe Kepulauan dan Yapen Waropen bernilai 0 m pada raster. Periksa apakah titik acuan berada di perairan sebelum menggunakan nilai ini untuk mewakili daratan. Koordinat SIHAT dipertahankan.
+
+Tabel berikut membandingkan selisih absolut rata-rata dalam menit terhadap jadwal SIHAT yang sama. Kolom terakhir mencakup delapan waktu. Sampel Januari 2026 mencakup 517 lokasi dan sampel setahun mencakup sembilan lokasi pada 2026.
+
+| Sampel | Metode | Terbit lama → baru | Maghrib lama → baru | Rata-rata lama → baru |
+|---|---|---:|---:|---:|
+| Januari | default | 0,580 → 0,539 | 1,065 → 1,137 | 1,1102 → 1,1141 |
+| Januari | mixed | 0,583 → 0,533 | 0,580 → 0,528 | 0,1887 → 0,1758 |
+| Setahun | default | 0,574 → 0,553 | 1,295 → 1,262 | 1,2195 → 1,2127 |
+| Setahun | mixed | 0,573 → 0,553 | 0,553 → 0,537 | 0,3461 → 0,3417 |
+
+Pada Januari, 86,98% waktu mixed dan 11,09% waktu default sama persis dengan SIHAT. Selisih maksimum masing-masing 5 dan 6 menit. Hasil setahun tidak mewakili seluruh wilayah.
+
+Pada metode mixed dengan GLO-30, koefisien kerendahan ufuk 1,76 dan 1,93 menit busur per akar meter menghasilkan rata-rata Januari 0,1719 dan 0,1720 menit. Pada sampel setahun hasilnya 0,3529 dan 0,3459 menit, lebih buruk daripada 0,3417 dengan koefisien saat ini (2,082). Tanpa koreksi elevasi hasilnya 0,3393 dan 0,7316 menit untuk Januari dan setahun. Karena hasil antarperiode tidak konsisten, koefisien produksi dipertahankan.

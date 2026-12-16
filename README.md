@@ -58,7 +58,15 @@ Semua 514 ID lama dipertahankan. ID 3171–3175 memakai titik dan elevasi yang s
 | 8291 | Kota Sofifi |
 | 9191 | Kab. Yapen Waropen |
 
-SIHAT tidak memberikan elevasi dalam respons jadwal. Zona waktu dan elevasi wilayah lama mengikuti data lokal dari [Cahya DSN](https://github.com/cahyadsn/wilayah/blob/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql) berlisensi [MIT](data/LICENSE-wilayah.txt) dan delapan data awal. Elevasi tersebut belum diukur ulang pada titik SIHAT. Jakarta memakai acuan lokal 8 m dari Jakarta Pusat. Tujuh lokasi tambahan selain Jakarta memakai 0 m sebagai nilai cadangan sehingga koreksi elevasi Terbit dan Maghrib tidak diterapkan di sana. Gunakan endpoint koordinat dengan parameter `elev` bila ketinggian diketahui.
+SIHAT tidak memberikan elevasi dalam respons jadwal. Zona waktu mengikuti data lokal dari [Cahya DSN](https://github.com/cahyadsn/wilayah/blob/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql) berlisensi [MIT](data/LICENSE-wilayah.txt) dan delapan data awal.
+
+[Elevasi tiap lokasi](docs/elevasi-glo30.csv) diambil dari piksel terdekat [Copernicus DEM GLO-30](https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/readme.html) pada koordinat SIHAT. Model permukaan ini mencakup bangunan dan vegetasi, dengan acuan tinggi EGM2008 dan jarak antartitik sekitar 30 m. Pembulatan ke 0,01 m hanya untuk penyimpanan. Nilai 0 m yang valid dipertahankan. Lihat [audit](docs/audit-2026.md) untuk titik yang perlu diperiksa. Gunakan endpoint koordinat dengan parameter `elev` bila ketinggian diketahui.
+
+> Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+Untuk memperbarui sampel dari koordinat dalam `data/cities.json`, jalankan `python3 tools/sample_glo30.py > /tmp/elevasi-glo30.csv` dengan modul Python GDAL. Periksa perubahan sebelum mengganti `docs/elevasi-glo30.csv` dan menjalankan importir di bawah. API hanya membaca data lokal yang sudah disiapkan.
+
+
 
 Pergantian titik dapat mengubah jadwal kedua metode. API menghitung sendiri jadwal secara offline. Hasil dapat berbeda dari jadwal resmi.
 
