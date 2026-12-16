@@ -149,7 +149,7 @@ func simulate(lat, lng, elevation, timezone float64, date time.Time, mode string
 	subuh := dzuhur - hourAngle(lat, dec, p.FajrAngle)
 	terbit := dzuhur - sunHourAngle
 	dhuha := dzuhur - hourAngle(lat, dec, p.DhuhaAngle)
-	ashar := dzuhur + asharHourAngle(lat, dec)
+	ashar := dzuhur + hourAngle(lat, dec, asharAltitude(lat, dec))
 	maghrib := dzuhur + sunHourAngle
 	isya := dzuhur + hourAngle(lat, dec, p.IshaAngle)
 

@@ -221,3 +221,19 @@ python3 tools/audit_sihat.py /path/sihat-2026 /tmp/hasil-sihat-2026
 ```
 
 CSV nasional, bulan, waktu, kota dan kota_waktu memakai selisih bertanda API dikurangi SIHAT untuk minimum dan maksimum. MAE adalah rerata nilai absolut. CSV harian memakai selisih absolut terbesar di antara delapan waktu setiap lokasi-hari. Persentase cocok harian menghitung hari ketika semuanya sama.
+
+## Optimasi Ashar pada tiered
+
+Validasi ulang memakai 6.204 respons yang sama dengan audit nasional di atas. Untuk menghitung panjang bayangan acuan, sudut jam dan perata waktu, masing-masing diuji tiga posisi Matahari (00.00 UTC, perkiraan transit, perkiraan Ashar). Dari 27 kombinasi, paling banyak jadwal cocok ketika deklinasi 00.00 UTC menentukan panjang bayangan acuan sementara deklinasi dan perata waktu saat perkiraan Ashar menentukan waktu perpotongan. Rumus ini empiris. Data 2026 dipakai untuk pemilihan dan pengukuran, sehingga hasilnya belum mengukur kecocokan di tahun lain.
+
+| Ukuran | Sebelum | Sesudah |
+|---|---:|---:|
+| Ashar cocok dari 188.705 | 159.568 (84,56%) | 184.721 (97,89%) |
+| MAE Ashar (menit) | 0,155364 | 0,022061 |
+| Semua waktu cocok per lokasi-hari | 75,24% | 87,08% |
+| Kecocokan per waktu | 96,03% | 97,70% |
+| Selisih di atas dua menit | 4.732 | 4.731 |
+
+Kecocokan Ashar meningkat di setiap lokasi secara tahunan dan setiap bulan secara nasional. Rekap default, mixed dan tujuh waktu lain pada tiered tetap sama. Hasil tahunan seluruh waktu tiered di Jakarta 97,88%, Bandung 97,71%, dan Yogyakarta 98,01%.
+
+Lima lokasi yang berbeda kelompok ufuk masih menyumbang 3.650 selisih lebih dari dua menit untuk Terbit dan Maghrib. Pekajang menyumbang 1.081 sisanya. Pemeriksaan ulang GLO-30 pada bujur 105,2666667° menghasilkan 0 m di −1,2°. Berkas raster untuk +0,8° dan +1,2° mengembalikan HTTP 404. Ini tidak memverifikasi lintang alternatif. Koordinat, elevasi, ambang dan metode bawaan dipertahankan.
