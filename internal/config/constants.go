@@ -12,11 +12,11 @@ type KemenagParams struct {
 
 // Kemenag adalah instance parameter resmi Kemenag RI.
 var Kemenag = KemenagParams{
-	FajrAngle:       -20,   // Subuh: matahari -20° di bawah ufuk
-	IshaAngle:       -18,   // Isya: matahari -18° di bawah ufuk
-	DhuhaAngle:      4.5,   // Dhuha: matahari +4.5° di atas ufuk
-	ImsakBeforeFajr: 10,    // Imsak = Subuh - 10 menit
-	Ihtiyati:        2,     // +2 menit untuk semua waktu (kecuali Terbit: -2 menit)
+	FajrAngle:       -20, // Subuh: matahari -20° di bawah ufuk
+	IshaAngle:       -18, // Isya: matahari -18° di bawah ufuk
+	DhuhaAngle:      4.5, // Dhuha: matahari +4.5° di atas ufuk
+	ImsakBeforeFajr: 10,  // Imsak = Subuh - 10 menit
+	Ihtiyati:        2,   // +2 menit untuk semua waktu (kecuali Terbit: -2 menit)
 }
 
 // TimezoneOffset memetakan nama timezone ke offset UTC (dalam jam).
