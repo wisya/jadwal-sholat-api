@@ -7,7 +7,7 @@ Sangat ringan, cepat, dan tanpa external dependency.
 - Zero external dependency (hanya menggunakan standard library Go)
 - Data kabupaten/kota seluruh Indonesia (embedded JSON)
 - Arsip SIHAT Kemenag offline (`method=static`)
-- Tiga metode perhitungan lokal (`default`, `mixed`, `tiered`)
+- Perhitungan lokal `tiered` sebagai metode bawaan
 - Output format JSON
 
 ## Endpoints
@@ -69,7 +69,7 @@ Untuk memperbarui sampel dari koordinat dalam `data/cities.json`, jalankan `pyth
 
 
 
-Pergantian titik dapat mengubah jadwal kedua metode. API menghitung sendiri jadwal secara offline. Hasil dapat berbeda dari jadwal resmi.
+Pergantian titik dapat mengubah jadwal hasil perhitungan. API menghitung sendiri jadwal secara offline. Hasil dapat berbeda dari jadwal resmi.
 
 Untuk membuat ulang data dari direktori utama dengan Python 3, jalankan perintah berikut. Importir memeriksa SHA-256 sebelum membaca sumber. Python dan koneksi internet hanya diperlukan saat memperbarui data.
 
@@ -106,22 +106,22 @@ go build .
 
 ### Metode perhitungan
 
-Parameter opsional `method` berlaku untuk jadwal hari ini, harian, bulanan, dan koordinat. Tanpa parameter atau dengan `method=default`, API mempertahankan perhitungan dan format respons lama. Nilai kosong, berulang, atau tidak dikenal menghasilkan HTTP 400.
+Tanpa parameter `method`, API menggunakan `tiered` untuk jadwal hari ini, harian, bulanan dan koordinat. `method=default` adalah alias `method=tiered`. Untuk migrasi dari `mixed`, hapus parameter tersebut. Nilai lama `mixed`, nilai kosong, berulang atau tidak dikenal menghasilkan HTTP 400.
 
-`method=mixed` memakai koordinat dan elevasi lokal. API menghitung ulang posisi Matahari satu kali pada perkiraan setiap waktu sebelum ihtiyati. Waktu dibulatkan ke atas, kecuali Terbit yang tetap dibulatkan ke bawah. Dzuhur memakai ihtiyati +3 menit, Terbit −2 menit dan waktu lainnya +2 menit. Imsak tetap 10 menit sebelum Subuh. Cache bulanan dipisahkan berdasarkan metode.
+`tiered` memakai koordinat dan elevasi lokal. API menghitung ulang posisi Matahari satu kali pada perkiraan setiap waktu sebelum ihtiyati. Waktu dibulatkan ke atas, kecuali Terbit yang tetap dibulatkan ke bawah. Dzuhur memakai ihtiyati +3 menit, Terbit −2 menit dan waktu lainnya +2 menit. Imsak tetap 10 menit sebelum Subuh. Cache bulanan dipisahkan berdasarkan metode.
 
-Untuk membandingkan jadwal kota dengan SIHAT, gunakan `method=tiered`. Metode ini memakai iterasi, pembulatan dan ihtiyati yang sama dengan `mixed`. Untuk Ashar, panjang bayangan acuan memakai deklinasi pukul 00.00 UTC. Sudut jam dan perata waktu memakai posisi Matahari pada perkiraan Ashar. Sudut Terbit dan Maghrib diganti menjadi −1° untuk elevasi di bawah 500 m dan −2° mulai 500 m. Mulai 1.750 m, sudut Subuh dan Isya menjadi −21° dan −19°. Imsak mengikuti Subuh. Perubahan kecil elevasi di sekitar ambang dapat menggeser hasil beberapa menit. Ambang ini perkiraan empiris dari [audit SIHAT](docs/audit-2026.md), belum dikonfirmasi Kemenag.
+Untuk Ashar, panjang bayangan acuan memakai deklinasi pukul 00.00 UTC. Sudut jam dan perata waktu memakai posisi Matahari pada perkiraan Ashar. Sudut Terbit dan Maghrib diganti menjadi −1° untuk elevasi di bawah 500 m dan −2° mulai 500 m. Mulai 1.750 m, sudut Subuh dan Isya menjadi −21° dan −19°. Imsak mengikuti Subuh. Perubahan kecil elevasi di sekitar ambang dapat menggeser hasil beberapa menit. Ambang ini perkiraan empiris dari [audit SIHAT](docs/audit-2026.md), belum dikonfirmasi Kemenag.
 
 Untuk jadwal berbasis ID, `tiered` memakai sudut Terbit dan Maghrib −1° di Tapanuli Selatan (1203), Lima Puluh Kota (1307) dan Payakumbuh (1376), serta −2° di Kota Bogor (3271) dan Lembata (5313). Profil ini berdasarkan perbandingan jadwal 2025 dan 2026. Endpoint koordinat selalu memakai kelompok elevasi. Untuk Pekajang (2192), selisih hingga empat menit masih ditemukan pada 2026.
 
 Contoh permintaan:
 
 ```http
-GET /api/v1/sholat/jadwal/3273/today?method=mixed
+GET /api/v1/sholat/jadwal/3273/today
 GET /api/v1/sholat/jadwal/3273/2026-01?method=tiered
 GET /api/v1/sholat/jadwal/3171/2026-01-15?method=default
-GET /api/v1/sholat/jadwal/3171/2026-01?method=mixed
-GET /api/v1/sholat/jadwal/koordinat?lat=-6.9218&lng=107.6062&elev=710&tz=Asia/Jakarta&method=mixed
+GET /api/v1/sholat/jadwal/3171/2026-01
+GET /api/v1/sholat/jadwal/koordinat?lat=-6.9218&lng=107.6062&elev=710&tz=Asia/Jakarta&method=tiered
 ```
 
-Dalam [audit SIHAT](docs/audit-2026.md), **local-event** merujuk pada `mixed`. Seluruh perhitungan berjalan offline.
+Seluruh perhitungan berjalan offline.

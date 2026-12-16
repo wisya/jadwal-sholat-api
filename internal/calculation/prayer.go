@@ -12,9 +12,8 @@ import (
 type Method string
 
 const (
-	Default Method = "default"
-	Mixed   Method = "mixed"
 	Tiered  Method = "tiered"
+	Default        = Tiered
 )
 
 // CalculatePrayerTimes menghitung jadwal sholat untuk satu hari.
@@ -67,15 +66,10 @@ func (method Method) calculate(cityID string, lat, lng, elevation, timezone floa
 	dzuhur := 12.0 + timezone - (lng / 15.0) - (eot / 60.0)
 
 	// 4) Koreksi ketinggian lokasi untuk Terbit/Maghrib
-	var sunriseAngle float64
-	if method == Tiered {
-		sunriseAngle = tieredHorizon(cityID, elevation)
-		if elevation >= 1750 {
-			p.FajrAngle--
-			p.IshaAngle--
-		}
-	} else {
-		sunriseAngle = -(0.8333 + 0.0347*math.Sqrt(math.Max(0, elevation)))
+	sunriseAngle := tieredHorizon(cityID, elevation)
+	if elevation >= 1750 {
+		p.FajrAngle--
+		p.IshaAngle--
 	}
 	sunHourAngle := hourAngle(lat, dec, sunriseAngle)
 
@@ -88,62 +82,42 @@ func (method Method) calculate(cityID string, lat, lng, elevation, timezone floa
 	maghrib := dzuhur + sunHourAngle
 	isya := dzuhur + hourAngle(lat, dec, p.IshaAngle)
 
-	// 6) Terapkan ihtiyati
-	ih := p.Ihtiyati / 60.0
-
 	dayName := config.NamaHari[date.Weekday()]
 	tanggal := fmt.Sprintf("%s, %02d/%02d/%04d", dayName, day, month, year)
 
-	if method == Mixed || method == Tiered {
-		// Konversi perkiraan jam lokal ke UTC sebelum menghitung ulang posisi Matahari.
-		at := func(localHour float64) (float64, float64) {
-			position := CalcSunPosition(jd + (localHour-timezone)/24)
-			transit := 12 + timezone - lng/15 - position.EquationOfTime/60
-			return transit, position.Declination
-		}
-		crossing := func(estimate, angle, sign float64) float64 {
-			transit, declination := at(estimate)
-			return transit + sign*hourAngle(lat, declination, angle)
-		}
-		subuh = crossing(subuh, p.FajrAngle, -1)
-		terbit = crossing(terbit, sunriseAngle, -1)
-		dhuha = crossing(dhuha, p.DhuhaAngle, -1)
-		dzuhur, _ = at(dzuhur)
-		transit, declination := at(ashar)
-		// Tiered memakai deklinasi awal (00 UTC) untuk panjang bayangan
-		// acuan, tetapi posisi saat Ashar untuk perpotongan sudut.
-		if method == Mixed {
-			asharAngle = asharAltitude(lat, declination)
-		}
-		ashar = transit + hourAngle(lat, declination, asharAngle)
-		maghrib = crossing(maghrib, sunriseAngle, 1)
-		isya = crossing(isya, p.IshaAngle, 1)
-
-		// Koreksi dalam menit bulat menjaga selisih Imsak dan Subuh tepat 10 menit.
-		up := func(h float64) float64 { return math.Ceil(h*60) + p.Ihtiyati }
-		return model.Jadwal{
-			Tanggal: tanggal,
-			Imsak:   minuteLabel(up(subuh) - p.ImsakBeforeFajr),
-			Subuh:   minuteLabel(up(subuh)),
-			Terbit:  minuteLabel(math.Floor(terbit*60) - p.Ihtiyati),
-			Dhuha:   minuteLabel(up(dhuha)),
-			Dzuhur:  minuteLabel(up(dzuhur) + 1),
-			Ashar:   minuteLabel(up(ashar)),
-			Maghrib: minuteLabel(up(maghrib)),
-			Isya:    minuteLabel(up(isya)),
-		}
+	// Konversi perkiraan jam lokal ke UTC sebelum menghitung ulang posisi Matahari.
+	at := func(localHour float64) (float64, float64) {
+		position := CalcSunPosition(jd + (localHour-timezone)/24)
+		transit := 12 + timezone - lng/15 - position.EquationOfTime/60
+		return transit, position.Declination
 	}
+	crossing := func(estimate, angle, sign float64) float64 {
+		transit, declination := at(estimate)
+		return transit + sign*hourAngle(lat, declination, angle)
+	}
+	subuh = crossing(subuh, p.FajrAngle, -1)
+	terbit = crossing(terbit, sunriseAngle, -1)
+	dhuha = crossing(dhuha, p.DhuhaAngle, -1)
+	dzuhur, _ = at(dzuhur)
+	transit, declination := at(ashar)
+	// Tiered memakai deklinasi awal (00 UTC) untuk panjang bayangan
+	// acuan, tetapi posisi saat Ashar untuk perpotongan sudut.
+	ashar = transit + hourAngle(lat, declination, asharAngle)
+	maghrib = crossing(maghrib, sunriseAngle, 1)
+	isya = crossing(isya, p.IshaAngle, 1)
 
+	// Koreksi dalam menit bulat menjaga selisih Imsak dan Subuh tepat 10 menit.
+	up := func(h float64) float64 { return math.Ceil(h*60) + p.Ihtiyati }
 	return model.Jadwal{
 		Tanggal: tanggal,
-		Imsak:   formatTime(subuh - p.ImsakBeforeFajr/60.0 + ih),
-		Subuh:   formatTime(subuh + ih),
-		Terbit:  formatTime(terbit - ih), // Terbit dikurangi ihtiyati
-		Dhuha:   formatTime(dhuha + ih),
-		Dzuhur:  formatTime(dzuhur + ih),
-		Ashar:   formatTime(ashar + ih),
-		Maghrib: formatTime(maghrib + ih),
-		Isya:    formatTime(isya + ih),
+		Imsak:   minuteLabel(up(subuh) - p.ImsakBeforeFajr),
+		Subuh:   minuteLabel(up(subuh)),
+		Terbit:  minuteLabel(math.Floor(terbit*60) - p.Ihtiyati),
+		Dhuha:   minuteLabel(up(dhuha)),
+		Dzuhur:  minuteLabel(up(dzuhur) + 1),
+		Ashar:   minuteLabel(up(ashar)),
+		Maghrib: minuteLabel(up(maghrib)),
+		Isya:    minuteLabel(up(isya)),
 	}
 }
 

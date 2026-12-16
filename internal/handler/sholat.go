@@ -37,13 +37,13 @@ func GetInfo(w http.ResponseWriter, r *http.Request) {
 			"desc":    "API jadwal sholat dengan perhitungan metode Kemenag RI",
 			"lang":    "Indonesia",
 			"version": "1.0.0",
-			"method":  "Kemenag RI (SIHAT)",
+			"method":  "tiered",
 			"parameters": map[string]string{
-				"subuh":    "-20°",
-				"isya":     "-18°",
+				"subuh":    "-20° (−21° mulai 1750 m)",
+				"isya":     "-18° (−19° mulai 1750 m)",
 				"dhuha":    "+4.5°",
 				"ashar":    "Syafi'i (shadow factor 1)",
-				"ihtiyati": "+2 menit",
+				"ihtiyati": "Dzuhur +3, Terbit -2, lainnya +2 menit",
 			},
 		},
 	})
@@ -123,12 +123,14 @@ func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bo
 		return calculation.Default, true
 	}
 	if len(values) == 1 {
-		method := calculation.Method(values[0])
-		if method == calculation.Default || method == calculation.Mixed || method == calculation.Tiered || method == service.Static {
-			return method, true
+		switch calculation.Method(values[0]) {
+		case "default", calculation.Tiered:
+			return calculation.Tiered, true
+		case service.Static:
+			return service.Static, true
 		}
 	}
-	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai default, mixed, tiered, atau static."})
+	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai tiered, default, atau static."})
 	return "", false
 }
 

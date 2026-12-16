@@ -1,5 +1,7 @@
 # Audit jadwal 2026
 
+> Catatan versi. Pada API saat ini, `default` adalah alias `tiered`. Kolom default dan mixed di bawah merekam metode lama sebelum migrasi. Untuk mengulang perbandingan ketiga metode, gunakan commit a5dda45. Skrip audit saat ini menguji tiered.
+
 Perbandingan mencakup 9 wilayah × 365 tanggal × 8 waktu = 26.280 nilai. Ini pengukuran terhadap [arsip pihak ketiga](https://github.com/iqbal-rahmatullah/scrapping-kemenag/blob/af54d3f8eb11d88a85348ca890c319cc146d2656/data/jadwal-sholat/2026.json). [Kode pengambil data](https://github.com/iqbal-rahmatullah/scrapping-kemenag/blob/af54d3f8eb11d88a85348ca890c319cc146d2656/services/getJadwalSholat.js) merujuk ke Bimas Islam Kemenag. Akses langsung ke situs Kemenag menghasilkan HTTP 403 sehingga keaslian dan versi jadwal belum dikonfirmasi langsung.
 
 Jakarta Pusat dibandingkan dengan Kota Jakarta. Kabupaten Puncak tercatat di Papua dalam arsip dan Papua Tengah dalam API. Koordinat dan elevasi acuan arsip belum diketahui. Hasil tidak mewakili semua 514 wilayah.

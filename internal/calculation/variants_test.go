@@ -80,9 +80,6 @@ func TestVariants(t *testing.T) {
 			want := fields(ref[d.Format(time.DateOnly)])
 			for _, mode := range modes {
 				got := simulate(city.Lat, city.Lng, city.Elevation, offset, d, mode)
-				if mode == "base" && got != CalculatePrayerTimes(city.Lat, city.Lng, city.Elevation, offset, d) {
-					t.Fatal("baseline mismatch")
-				}
 				labels := []string{group}
 				if group != "puncak" {
 					labels = append(labels, "all")
@@ -118,7 +115,7 @@ func TestVariants(t *testing.T) {
 	}
 }
 
-// Salinan untuk simulasi. Uji kesetaraan mode base menjaga konsistensi dengan API.
+// Simulasi historis. Mode base menggunakan rumus sebelum migrasi ke tiered.
 func simulate(lat, lng, elevation, timezone float64, date time.Time, mode string) model.Jadwal {
 	year := date.Year()
 	month := int(date.Month())

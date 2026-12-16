@@ -54,14 +54,14 @@
                   "data": {
                     "desc": "API jadwal sholat dengan perhitungan metode Kemenag RI",
                     "lang": "Indonesia",
-                    "method": "Kemenag RI (SIHAT)",
+                    "method": "tiered",
                     "name": "Jadwal Sholat API",
                     "parameters": {
                       "ashar": "Syafi'i (shadow factor 1)",
                       "dhuha": "+4.5°",
-                      "ihtiyati": "+2 menit",
-                      "isya": "-18°",
-                      "subuh": "-20°"
+                      "ihtiyati": "Dzuhur +3, Terbit -2, lainnya +2 menit",
+                      "isya": "-18° (−19° mulai 1750 m)",
+                      "subuh": "-20° (−21° mulai 1750 m)"
                     },
                     "version": "1.0.0"
                   }
@@ -210,11 +210,11 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["default", "mixed", "tiered", "static"],
-              "default": "default"
+              "enum": ["tiered", "default", "static"],
+              "default": "tiered"
             }
           },
           {
@@ -257,14 +257,14 @@
                     },
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
-                      "imsak": "04:34",
-                      "subuh": "04:44",
+                      "imsak": "04:35",
+                      "subuh": "04:45",
                       "terbit": "06:02",
-                      "dhuha": "06:29",
-                      "dzuhur": "12:00",
-                      "ashar": "15:22",
-                      "maghrib": "17:55",
-                      "isya": "19:08"
+                      "dhuha": "06:30",
+                      "dzuhur": "12:02",
+                      "ashar": "15:24",
+                      "maghrib": "17:56",
+                      "isya": "19:09"
                     }
                   }
                 }
@@ -283,11 +283,11 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["default", "mixed", "tiered", "static"],
-              "default": "default"
+              "enum": ["tiered", "default", "static"],
+              "default": "tiered"
             }
           },
           {
@@ -340,14 +340,14 @@
                     },
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
-                      "imsak": "04:34",
-                      "subuh": "04:44",
+                      "imsak": "04:35",
+                      "subuh": "04:45",
                       "terbit": "06:02",
-                      "dhuha": "06:29",
-                      "dzuhur": "12:00",
-                      "ashar": "15:22",
-                      "maghrib": "17:55",
-                      "isya": "19:08"
+                      "dhuha": "06:30",
+                      "dzuhur": "12:02",
+                      "ashar": "15:24",
+                      "maghrib": "17:56",
+                      "isya": "19:09"
                     }
                   }
                 }
@@ -366,11 +366,11 @@
           {
             "name": "method",
             "in": "query",
-            "description": "static tidak tersedia untuk koordinat bebas. default mempertahankan jadwal lama. mixed menghitung ulang posisi Matahari per waktu, membulatkan ke atas kecuali Terbit, dan memakai ihtiyati Dzuhur 3 menit. tiered mengikuti mixed dengan sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Kedua metode eksperimen ini belum disahkan Kemenag.",
+            "description": "static tidak tersedia untuk koordinat bebas. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["default", "mixed", "tiered"],
-              "default": "default"
+              "enum": ["tiered", "default"],
+              "default": "tiered"
             }
           },
           {
@@ -405,7 +405,7 @@
               "default": 0
             },
             "description": "Ketinggian tempat/elevasi di atas permukaan laut (meter, misal 710 untuk Bandung)",
-            "example": 710
+            "example": 0
           },
           {
             "name": "tz",
@@ -454,14 +454,14 @@
                     },
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
-                      "imsak": "04:22",
-                      "subuh": "04:32",
-                      "terbit": "05:49",
-                      "dhuha": "06:17",
-                      "dzuhur": "11:47",
+                      "imsak": "04:23",
+                      "subuh": "04:33",
+                      "terbit": "05:50",
+                      "dhuha": "06:19",
+                      "dzuhur": "11:48",
                       "ashar": "15:08",
-                      "maghrib": "17:40",
-                      "isya": "18:54"
+                      "maghrib": "17:39",
+                      "isya": "18:53"
                     }
                   }
                 }
