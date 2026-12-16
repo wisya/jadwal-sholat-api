@@ -24,24 +24,7 @@ func main() {
 	}
 	log.Println("✅ Data kota berhasil dimuat")
 
-	// 2) Setup routing (Go 1.22+ enhanced ServeMux)
-	mux := http.NewServeMux()
-
-	// Sholat endpoints
-	mux.HandleFunc("GET /api/v1/sholat", handler.GetInfo)
-	mux.HandleFunc("GET /api/v1/sholat/kota/semua", handler.GetAllCities)
-	mux.HandleFunc("GET /api/v1/sholat/kota/cari/{keyword}", handler.SearchCities)
-	mux.HandleFunc("GET /api/v1/sholat/kota/{id}", handler.GetCityByID)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/koordinat", handler.GetJadwalByKoordinat)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/today", handler.GetJadwalToday)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/{period}", handler.GetJadwal)
-
-	// Documentation endpoints
-	mux.HandleFunc("GET /api/v1/openapi.json", handler.ServeOpenAPI)
-	mux.HandleFunc("GET /api/v1/docs", handler.ServeDocs)
-
-	// Health endpoint
-	mux.HandleFunc("GET /api/v1/health", handler.HealthCheck)
+	mux := routes()
 
 	// 3) Terapkan middleware: Logger → CORS → Router
 	var h http.Handler = mux
@@ -87,4 +70,33 @@ func main() {
 	}
 
 	log.Println("✅ Server berhasil dimatikan dengan aman")
+}
+
+func routes() *http.ServeMux {
+	// 2) Setup routing (Go 1.22+ enhanced ServeMux)
+	mux := http.NewServeMux()
+
+	// Sholat endpoints
+	mux.HandleFunc("GET /api/v1/sholat", handler.GetInfo)
+	mux.HandleFunc("GET /api/v1/sholat/kota/semua", handler.GetAllCities)
+	mux.HandleFunc("GET /api/v1/sholat/kota/cari/{keyword}", handler.SearchCities)
+	mux.HandleFunc("GET /api/v1/sholat/kota/{id}", handler.GetCityByID)
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/koordinat", handler.GetJadwalByKoordinat)
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/today", handler.GetJadwalToday)
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/{period}", handler.GetJadwal)
+
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}", handler.GetJadwal)
+	mux.HandleFunc("GET /api/v1/sholat/kota/terdekat", handler.Nearest)
+	mux.HandleFunc("GET /api/v1/sholat/kiblat", handler.Qibla)
+	mux.HandleFunc("GET /api/v1/sholat/next/{id}", handler.Next)
+	mux.HandleFunc("GET /api/v1/sholat/hijriah/{tanggal}", handler.Hijri)
+
+	// Documentation endpoints
+	mux.HandleFunc("GET /api/v1/openapi.json", handler.ServeOpenAPI)
+	mux.HandleFunc("GET /api/v1/docs", handler.ServeDocs)
+
+	// Health endpoint
+	mux.HandleFunc("GET /api/v1/health", handler.HealthCheck)
+
+	return mux
 }

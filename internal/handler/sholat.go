@@ -141,11 +141,13 @@ func scheduleMethod(w http.ResponseWriter, q url.Values) (calculation.Method, bo
 		switch calculation.Method(values[0]) {
 		case "default", calculation.Tiered:
 			return calculation.Tiered, true
+		case service.Auto:
+			return service.Auto, true
 		case service.Static:
 			return service.Static, true
 		}
 	}
-	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai tiered, default, atau static."})
+	writeJSON(w, http.StatusBadRequest, model.APIResponse{Message: "Gunakan satu parameter method bernilai tiered, default, auto, atau static."})
 	return "", false
 }
 
@@ -191,6 +193,27 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 	}
 	id := r.PathValue("id")
 	period := r.PathValue("period")
+	if period == "" || len(period) == 4 {
+		start, end := q.Get("start"), q.Get("end")
+		if period != "" {
+			if start != "" || end != "" {
+				scheduleError(w, service.ErrInvalidPeriod)
+				return
+			}
+			start, end = period+"-01-01", period+"-12-31"
+		}
+		result, err := service.ScheduleRange(id, start, end, method)
+		if err != nil {
+			scheduleError(w, err)
+			return
+		}
+		scheduleJSON(result).serve(w, r, "public, max-age=86400")
+		return
+	}
+	if q.Has("start") || q.Has("end") {
+		scheduleError(w, service.ErrInvalidPeriod)
+		return
+	}
 	key := scheduleKey{id, period, method}
 	if v, ok := cachedSchedule(key); ok {
 		v.serve(w, r, "public, max-age=86400")
@@ -208,7 +231,7 @@ func GetJadwal(w http.ResponseWriter, r *http.Request) {
 	default:
 		writeJSON(w, http.StatusBadRequest, model.APIResponse{
 			Status:  false,
-			Message: "Format period tidak valid. Gunakan YYYY-MM-DD (harian) atau YYYY-MM (bulanan).",
+			Message: "Format period tidak valid. Gunakan YYYY-MM-DD, YYYY-MM atau YYYY.",
 		})
 		return
 	}
@@ -317,5 +340,6 @@ func GetJadwalByKoordinat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	result.Meta.Zone = tzStr
 	scheduleJSON(result).serve(w, r, cacheControl)
 }

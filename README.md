@@ -125,3 +125,18 @@ GET /api/v1/sholat/jadwal/koordinat?lat=-6.9218&lng=107.6062&elev=710&tz=Asia/Ja
 ```
 
 Seluruh perhitungan berjalan offline.
+
+## Pemilihan sumber dan fitur tambahan
+
+Parameter `method=auto` untuk ID kota memilih arsip setiap bulan yang tersedia dan menghitung bulan lainnya dengan tiered. Arsip rusak menghasilkan 500. `static` tetap mengembalikan 404 jika satu bulan yang diminta tidak tersedia. Pada koordinat bebas gunakan tiered. Setiap hasil jadwal menyertakan `data.meta` dengan metode, sumber aktual, zona waktu dan elevasi titik lokal. Elevasi ini tidak diterapkan ke data static. Sumber gabungan menyertakan rincian `sumber_bulanan`.
+
+| Contoh GET relatif terhadap `/api/v1/sholat` | Hasil |
+|---|---|
+| `/jadwal/3273/2026?method=auto` | Jadwal setahun, termasuk 29 Februari pada tahun kabisat |
+| `/jadwal/3273?start=2026-01-01&end=2026-01-07` | Rentang inklusif, maksimal 366 hari |
+| `/kota/terdekat?lat=-6.92&lng=107.61` | Titik acuan terdekat dan jarak garis besar dalam km, tanpa penentuan batas wilayah |
+| `/next/3273?method=auto` | Sholat wajib berikutnya dan detik tersisa, termasuk Subuh besok setelah Isya |
+| `/kiblat?lat=-6.92&lng=107.61` | Azimut lingkaran besar dari utara sejati searah jarum jam menuju Ka'bah |
+| `/hijriah/2026-01-15` | Estimasi kalender Islam sipil tabular, berganti pada tanggal sipil dan dapat berbeda dari rukyat |
+
+Untuk informasi ETag dan pengukuran handler, lihat [laporan performa](docs/performa.md).

@@ -33,11 +33,12 @@ type Jadwal struct {
 
 // JadwalResult untuk jadwal harian (1 hari) atau bulanan.
 type JadwalResult struct {
-	ID        string    `json:"id"`
-	Lokasi    string    `json:"lokasi"`
-	Provinsi  string    `json:"provinsi"`
-	Koordinat Koordinat `json:"koordinat"`
-	Jadwal    any       `json:"jadwal"` // Jadwal (harian) atau map[string]Jadwal (bulanan)
+	Meta      ScheduleMeta `json:"meta"`
+	ID        string       `json:"id"`
+	Lokasi    string       `json:"lokasi"`
+	Provinsi  string       `json:"provinsi"`
+	Koordinat Koordinat    `json:"koordinat"`
+	Jadwal    any          `json:"jadwal"` // Jadwal (harian) atau map[string]Jadwal (bulanan)
 }
 
 // Koordinat lokasi.
@@ -51,4 +52,12 @@ type APIResponse struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
 	Data    any    `json:"data,omitempty"`
+}
+
+type ScheduleMeta struct {
+	Method    string            `json:"method"`
+	Source    string            `json:"sumber"`
+	Zone      string            `json:"zona_waktu"`
+	Elevation float64           `json:"elevasi_m"`
+	Months    map[string]string `json:"sumber_bulanan,omitempty"`
 }
