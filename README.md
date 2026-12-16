@@ -85,10 +85,13 @@ Parameter opsional `method` berlaku untuk jadwal hari ini, harian, bulanan, dan 
 
 `method=mixed` memakai koordinat dan elevasi lokal. API menghitung ulang posisi Matahari satu kali pada perkiraan setiap waktu sebelum ihtiyati. Waktu dibulatkan ke atas, kecuali Terbit yang tetap dibulatkan ke bawah. Dzuhur memakai ihtiyati +3 menit, Terbit −2 menit dan waktu lainnya +2 menit. Imsak tetap 10 menit sebelum Subuh. Cache bulanan dipisahkan berdasarkan metode.
 
+Metode eksperimental `method=tiered` memakai iterasi, pembulatan dan ihtiyati yang sama dengan `mixed`. Sudut Terbit dan Maghrib diganti menjadi −1° untuk elevasi di bawah 500 m dan −2° mulai 500 m. Mulai 1.750 m, sudut Subuh dan Isya menjadi −21° dan −19°. Imsak mengikuti Subuh. Perubahan kecil elevasi di sekitar ambang dapat menggeser hasil beberapa menit. Ambang ini perkiraan empiris dari [audit SIHAT](docs/audit-2026.md), belum dikonfirmasi Kemenag.
+
 Contoh permintaan:
 
 ```http
 GET /api/v1/sholat/jadwal/3273/today?method=mixed
+GET /api/v1/sholat/jadwal/3273/2026-01?method=tiered
 GET /api/v1/sholat/jadwal/3171/2026-01-15?method=default
 GET /api/v1/sholat/jadwal/3171/2026-01?method=mixed
 GET /api/v1/sholat/jadwal/koordinat?lat=-6.9218&lng=107.6062&elev=710&tz=Asia/Jakarta&method=mixed

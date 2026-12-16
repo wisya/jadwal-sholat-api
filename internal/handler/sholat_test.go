@@ -132,7 +132,8 @@ func TestScheduleMethods(t *testing.T) {
 			}
 			base := request("", 200)
 			mixed := request("method=mixed", 200)
-			if base == mixed || request("method=default", 200) != base || request("method=mixed", 200) != mixed {
+			tiered := request("method=tiered", 200)
+			if tiered == base || request("method=tiered", 200) != tiered || (tc.name == "month" && tiered == mixed) || base == mixed || request("method=default", 200) != base || request("method=mixed", 200) != mixed {
 				t.Fatal("unexpected method selection or cache collision")
 			}
 			if tc.name != "today" {

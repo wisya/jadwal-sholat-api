@@ -110,6 +110,7 @@ func TestHorizon(t *testing.T) {
 		{"event1.76", 1.76 / 60, 1},
 		{"event1.93", 1.93 / 60, 1},
 		{"event-sea", 0, 1},
+		{"tiered", 0, 1},
 	} {
 		var errors [8]int
 		var count, total, exact int
@@ -132,6 +133,8 @@ func TestHorizon(t *testing.T) {
 					if got != minutes(Mixed.Calculate(c.Lat, c.Lng, c.Elevation, zone, d)) {
 						t.Fatalf("mixed implementation mismatch %s %s", r.ID, day)
 					}
+				case "tiered":
+					got = minutes(Tiered.Calculate(c.Lat, c.Lng, c.Elevation, zone, d))
 				case "production":
 					got = minutes(CalculatePrayerTimes(c.Lat, c.Lng, c.Elevation, zone, d))
 				case "local-mixed":
