@@ -43,11 +43,24 @@ docker run -p 3000:3000 jadwal-sholat-api
 
 ## Data wilayah
 
-API memuat 416 kabupaten dan 98 kota di 38 provinsi. ID mengikuti kode wilayah Kemendagri tanpa titik, misalnya `35.78` menjadi `3578` (Kota Surabaya). Gunakan ID dari endpoint daftar kota.
+API memuat **517 lokasi [SIHAT Kemenag](https://bimasislam.kemenag.go.id/jadwal-sholat) dan 5 ID kompatibilitas Jakarta**. Daftar lokasi diperiksa pada 16 Desember 2026. Nama, provinsi dan koordinat berasal dari [pemetaan SIHAT](docs/pemetaan-sihat.csv). Kolom nama_api, provinsi_api dan jarak_km menggambarkan data sebelum migrasi. SIHAT memakai 34 kelompok provinsi, termasuk pengelompokan lama di Papua. Beberapa nama lama API seperti Pasangkayu tetap dapat dicari.
 
-Nama, zona waktu dan titik rujukan daerah berasal dari [wilayah oleh Cahya DSN](https://github.com/cahyadsn/wilayah/blob/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql) dengan [lisensi MIT](data/LICENSE-wilayah.txt). Sumber ini mengacu pada Kepmendagri No. 300.2.2-2138 Tahun 2025. Delapan wilayah awal mempertahankan koordinat dan elevasi versi sebelumnya agar hasil jadwal tetap konsisten.
+Semua 514 ID lama dipertahankan. ID 3171–3175 memakai titik dan elevasi yang sama dengan 3191 karena SIHAT hanya menyediakan satu jadwal Kota Jakarta. Kepulauan Seribu (3101) memiliki titik tersendiri. Delapan ID tambahan berikut adalah kode internal API. Gunakan ID dari `/api/v1/sholat/kota/semua`.
 
-Koordinat dan elevasi mewakili satu titik per wilayah. Untuk lokasi lain dalam wilayah yang sama, gunakan endpoint `/api/v1/sholat/jadwal/koordinat` dengan parameter `lat`, `lng`, `elev` (meter), dan `tz`.
+| ID | Lokasi SIHAT |
+|---|---|
+| 2191 | Pulau Tambelan Kab. Bintan |
+| 2192 | Pekajang Kab. Lingga |
+| 2193 | Pulau Serasan Kab. Natuna |
+| 2194 | Pulau Midai Kab. Natuna |
+| 2195 | Pulau Laut Kab. Natuna |
+| 3191 | Kota Jakarta |
+| 8291 | Kota Sofifi |
+| 9191 | Kab. Yapen Waropen |
+
+SIHAT tidak memberikan elevasi dalam respons jadwal. Zona waktu dan elevasi wilayah lama mengikuti data lokal dari [Cahya DSN](https://github.com/cahyadsn/wilayah/blob/609533b3d8cd3c136af7cded23812dcd08132817/db/wilayah_level_1_2.sql) berlisensi [MIT](data/LICENSE-wilayah.txt) dan delapan data awal. Elevasi tersebut belum diukur ulang pada titik SIHAT. Jakarta memakai acuan lokal 8 m dari Jakarta Pusat. Tujuh lokasi tambahan selain Jakarta memakai 0 m sebagai nilai cadangan sehingga koreksi elevasi Terbit dan Maghrib tidak diterapkan di sana. Gunakan endpoint koordinat dengan parameter `elev` bila ketinggian diketahui.
+
+Pergantian titik dapat mengubah jadwal kedua metode. API menghitung sendiri jadwal secara offline. Hasil dapat berbeda dari jadwal resmi.
 
 Untuk membuat ulang data dari direktori utama dengan Python 3, jalankan perintah berikut. Importir memeriksa SHA-256 sebelum membaca sumber. Python dan koneksi internet hanya diperlukan saat memperbarui data.
 
