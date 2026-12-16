@@ -1,6 +1,7 @@
 package service
 
 import (
+	"errors"
 	"fmt"
 	"time"
 
@@ -8,6 +9,8 @@ import (
 	"github.com/wisya/jadwal-sholat-api/internal/config"
 	"github.com/wisya/jadwal-sholat-api/internal/model"
 )
+
+var ErrInvalidPeriod = errors.New("periode tidak valid")
 
 // calculateCityJadwalHarian helper internal untuk menghitung jadwal harian tanpa re-lookup city.
 func calculateCityJadwalHarian(city *model.City, date time.Time) *model.JadwalResult {
@@ -32,7 +35,7 @@ func GetJadwalHarian(cityID, dateStr string) (*model.JadwalResult, error) {
 
 	date, err := time.Parse("2006-01-02", dateStr)
 	if err != nil {
-		return nil, fmt.Errorf("format tanggal tidak valid, gunakan YYYY-MM-DD")
+		return nil, fmt.Errorf("%w, gunakan YYYY-MM-DD", ErrInvalidPeriod)
 	}
 
 	return calculateCityJadwalHarian(city, date), nil
@@ -47,7 +50,7 @@ func GetJadwalBulanan(cityID, monthStr string) (*model.JadwalResult, error) {
 
 	date, err := time.Parse("2006-01", monthStr)
 	if err != nil {
-		return nil, fmt.Errorf("format bulan tidak valid, gunakan YYYY-MM")
+		return nil, fmt.Errorf("%w, gunakan YYYY-MM", ErrInvalidPeriod)
 	}
 
 	year := date.Year()
@@ -72,31 +75,26 @@ func GetJadwalBulanan(cityID, monthStr string) (*model.JadwalResult, error) {
 	}, nil
 }
 
-// GetJadwalHariIni menghitung jadwal untuk hari ini sesuai timezone kota tanpa double lookup.
-func GetJadwalHariIni(cityID string) (*model.JadwalResult, error) {
+// GetJadwalHariIni mengembalikan waktu lokal yang dipakai untuk menentukan tanggal dan masa cache.
+func GetJadwalHariIni(cityID string) (*model.JadwalResult, time.Time, error) {
 	city := GetCityByID(cityID)
 	if city == nil {
-		return nil, fmt.Errorf("kota dengan ID %q tidak ditemukan", cityID)
+		return nil, time.Time{}, fmt.Errorf("kota dengan ID %q tidak ditemukan", cityID)
 	}
+	now := LocalTime(time.Now(), config.TimezoneOffset[city.Timezone])
+	return calculateCityJadwalHarian(city, now), now, nil
+}
 
-	offset := config.TimezoneOffset[city.Timezone]
-	loc := time.FixedZone(city.Timezone, int(offset*3600))
-	now := time.Now().In(loc)
-
-	return calculateCityJadwalHarian(city, now), nil
+// LocalTime memakai offset tetap karena zona waktu Indonesia tidak menerapkan DST.
+func LocalTime(now time.Time, offset float64) time.Time {
+	return now.In(time.FixedZone("", int(offset*3600)))
 }
 
 // GetJadwalByKoordinat menghitung jadwal sholat berdasarkan koordinat.
-func GetJadwalByKoordinat(lat, lng, elev float64, tzStr, dateStr string) (*model.JadwalResult, error) {
+func GetJadwalByKoordinat(lat, lng, elev, tz float64, dateStr string) (*model.JadwalResult, error) {
 	date, err := time.Parse("2006-01-02", dateStr)
 	if err != nil {
-		return nil, fmt.Errorf("format tanggal tidak valid, gunakan YYYY-MM-DD")
-	}
-
-	tz, ok := config.TimezoneOffset[tzStr]
-	if !ok {
-		// fallback ke WIB jika tidak ada atau tidak valid
-		tz = 7
+		return nil, fmt.Errorf("%w, gunakan YYYY-MM-DD", ErrInvalidPeriod)
 	}
 
 	jadwal := calculation.CalculatePrayerTimes(lat, lng, elev, tz, date)

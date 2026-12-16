@@ -31,14 +31,14 @@ func CalculatePrayerTimes(lat, lng, elevation, timezone float64, date time.Time)
 	// 4) Koreksi ketinggian lokasi untuk Terbit/Maghrib
 	elevCorr := 0.0347 * math.Sqrt(math.Max(0, elevation))
 	sunriseAngle := -(0.8333 + elevCorr)
-	sunsetAngle := -(0.8333 + elevCorr)
+	sunHourAngle := hourAngle(lat, dec, sunriseAngle)
 
 	// 5) Hitung masing-masing waktu
 	subuh := dzuhur - hourAngle(lat, dec, p.FajrAngle)
-	terbit := dzuhur - hourAngle(lat, dec, sunriseAngle)
+	terbit := dzuhur - sunHourAngle
 	dhuha := dzuhur - hourAngle(lat, dec, p.DhuhaAngle)
 	ashar := dzuhur + asharHourAngle(lat, dec)
-	maghrib := dzuhur + hourAngle(lat, dec, sunsetAngle)
+	maghrib := dzuhur + sunHourAngle
 	isya := dzuhur + hourAngle(lat, dec, p.IshaAngle)
 
 	// 6) Terapkan ihtiyati
@@ -89,6 +89,9 @@ func asharHourAngle(lat, dec float64) float64 {
 // ditambah ihtiyati sudah diterapkan sebelumnya.
 func formatTime(decimalHour float64) string {
 	decimalHour = math.Mod(decimalHour, 24)
+	if math.IsNaN(decimalHour) {
+		return "--:--"
+	}
 	if decimalHour < 0 {
 		decimalHour += 24
 	}
@@ -105,5 +108,13 @@ func formatTime(decimalHour float64) string {
 		hours -= 24
 	}
 
-	return fmt.Sprintf("%02d:%02d", hours, minutes)
+	return minuteLabels[hours*60+minutes]
+}
+
+var minuteLabels [1440]string
+
+func init() {
+	for i := range minuteLabels {
+		minuteLabels[i] = fmt.Sprintf("%02d:%02d", i/60, i%60)
+	}
 }
