@@ -155,3 +155,9 @@ Untuk informasi ETag dan pengukuran handler, lihat [laporan performa](docs/perfo
 Server lokal memakai `PORT=3000` secara bawaan. Image Docker berbasis scratch berjalan sebagai UID 65532 pada port 8080. Fly.io memakai pemeriksaan `/api/v1/health` dan waktu penghentian 15 detik. SIGTERM atau SIGINT menghentikan penerimaan koneksi baru dan memberi permintaan aktif hingga 10 detik untuk selesai. Batas baca header 5 detik, baca dan tulis 10 detik, idle 60 detik.
 
 `RATE_LIMIT_RPS` menentukan laju dan kapasitas awal per IP per proses, bawaan 30 dan 0 untuk menonaktifkan. Permintaan berlebih mendapat 429 dan Retry-After. Health check dan preflight CORS dikecualikan. Gunakan `TRUST_FLY_PROXY=1` hanya di belakang Fly Proxy yang mengatur Fly-Client-IP. Log akses JSON mencatat pola rute, status, ukuran dan durasi tanpa parameter GPS. Untuk audit massal lokal, jalankan instance terpisah dengan `RATE_LIMIT_RPS=0`.
+
+### Verifikasi empat platform
+
+Letakkan keempat checkout dengan nama repo aslinya dalam satu direktori. Dari repo API jalankan `bash tools/check_platforms.sh` dengan Go, Python 3, Node.js 20+, Java dan kotlinc. Jika memakai distribusi Kotlin berbasis JAR, set KOTLIN_LIB ke direktori lib Kotlin. Tidak ada unduhan jadwal.
+
+Skrip membuat ulang aset di direktori sementara, membandingkan byte dengan checkout aplikasi, dan menguji 522 ID pada tujuh tanggal termasuk pergantian tahun dan 29 Februari. Web dan Kotlin membandingkan delapan waktu. Garmin membandingkan enam waktu melalui simulasi rumus Monkey C di Node.js. Uji perangkat tetap diperlukan. Setelah memperbarui data API, jalankan tools/sync.py di web dan Kotlin serta tools/cities.py di Garmin sebelum verifikasi. Sertakan sw.js saat mendistribusikan arsip web.
