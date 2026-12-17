@@ -111,7 +111,7 @@ go build .
 - Cache mentah berada di `../sihat-YYYY/ID-MM.json`. Gunakan `--cache DIR` untuk memilih direktori induk. Jalankan kembali untuk melanjutkan unduhan. Gunakan `--refresh` untuk mengambil ulang data dari SIHAT.
 - Untuk satu bulan dan wilayah gunakan misalnya `2026 --month 1 --ids 3273`. Jakarta memakai 3191. Tanpa `--apply`, ZIP tetap utuh. Kombinasi `--offline --apply` menolak cache yang tidak lengkap untuk cakupan yang diminta.
 - `python3 -B tools/pack_sihat.py ../sihat-2026` menggabungkan hanya berkas JSON yang disediakan. Bulan lain tidak dihapus. ZIP diganti secara atomik setelah validasi. Periksa perubahan dan jalankan ulang binary hasil build untuk memakai arsip baru.
-- Workflow **Annual SIHAT archive** dijalankan setiap 2 Januari pukul 03.17 UTC setelah masuk cabang utama, atau secara manual melalui GitHub Actions. Hasilnya berupa artefak ZIP kandidat untuk ditinjau. Workflow tidak menulis ke cabang atau melakukan deploy. Unduh artefak dan gunakan berkas `sihat.zip` di dalamnya sebagai `data/sihat.zip` setelah ditinjau.
+- Workflow **Annual SIHAT archive** dijalankan setiap 20 Desember untuk tahun berikutnya dan 2 Januari untuk tahun berjalan pukul 03.17 UTC setelah masuk cabang utama, atau secara manual melalui GitHub Actions. Januari dan Desember Jakarta diperiksa sebelum batch penuh. Jika belum tersedia, ulangi manual setelah data terbit. Uji lokal dengan `SIHAT_YEAR=2026 go test -count=1 -tags regression -run TestAnnualRegression .` sesuai tahun target. Hasilnya berupa artefak ZIP kandidat untuk ditinjau. Workflow tidak menulis ke cabang atau melakukan deploy. Unduh artefak dan gunakan berkas `sihat.zip` di dalamnya sebagai `data/sihat.zip` setelah ditinjau.
 
 ### Metode perhitungan
 

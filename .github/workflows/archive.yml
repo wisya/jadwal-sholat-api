@@ -1,6 +1,7 @@
 name: Annual SIHAT archive
 on:
   schedule:
+    - cron: '17 3 20 12 *'
     - cron: '17 3 2 1 *'
   workflow_dispatch:
     inputs:
@@ -24,8 +25,20 @@ jobs:
       - name: Download and validate all months
         env:
           YEAR: ${{ inputs.year }}
-        run: python3 -B tools/update_sihat.py "${YEAR:-$(date -u +%Y)}" --cache "$RUNNER_TEMP" --apply
-      - run: go test ./... && go test -tags regression -run TestAnnualRegression .
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          year="${YEAR:-$(date -u +%Y)}"
+          if [[ "$SCHEDULE" == '17 3 20 12 *' ]]; then
+            year=$((year + 1))
+          fi
+          [[ "$year" =~ ^[0-9]{4}$ ]] || exit 1
+          echo "SIHAT_YEAR=$year" >> "$GITHUB_ENV"
+          # Check availability before starting the full batch. Reuse both samples.
+          for month in 1 12; do
+            python3 -B tools/update_sihat.py "$year" --cache "$RUNNER_TEMP" --month "$month" --ids 3191
+          done
+          python3 -B tools/update_sihat.py "$year" --cache "$RUNNER_TEMP" --apply
+      - run: go test ./... && go test -count=1 -v -tags regression -run TestAnnualRegression .
       - uses: actions/upload-artifact@v4
         with:
           name: sihat-reviewed-candidate

@@ -3,6 +3,8 @@
 package main
 
 import (
+	"os"
+	"strconv"
 	"testing"
 	"time"
 
@@ -21,13 +23,21 @@ func TestAnnualRegression(t *testing.T) {
 	if err := service.InitCities(data.CitiesJSON); err != nil {
 		t.Fatal(err)
 	}
+	year := 2026
+	if raw := os.Getenv("SIHAT_YEAR"); raw != "" {
+		n, err := strconv.Atoi(raw)
+		if err != nil || n < 1900 || n > 9999 {
+			t.Fatal("Invalid SIHAT_YEAR")
+		}
+		year = n
+	}
 	total, exact := 0, 0
 	for _, c := range service.GetAllCities() {
 		if c.ID >= "3171" && c.ID <= "3175" {
 			continue
 		}
 		for m := 1; m <= 12; m++ {
-			first := time.Date(2026, time.Month(m), 1, 0, 0, 0, 0, time.UTC)
+			first := time.Date(year, time.Month(m), 1, 0, 0, 0, 0, time.UTC)
 			res, err := service.GetJadwalBulanan(c.ID, first.Format("2006-01"), service.Static)
 			if err != nil {
 				t.Fatal(c.ID, err)
@@ -58,7 +68,9 @@ func TestAnnualRegression(t *testing.T) {
 			}
 		}
 	}
-	if total != 1509640 || exact < 1478485 {
+	days := time.Date(year, 12, 31, 0, 0, 0, 0, time.UTC).YearDay()
+	t.Logf("%d: %d/%d exact", year, exact, total)
+	if total != 517*days*8 || exact*365 < 1478485*days {
 		t.Fatalf("%d/%d cocok", exact, total)
 	}
 }
