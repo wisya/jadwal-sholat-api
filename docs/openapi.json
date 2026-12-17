@@ -440,7 +440,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
+            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026–2029, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
               "enum": ["tiered", "default", "static", "auto"],
@@ -514,7 +514,7 @@
           {
             "name": "method",
             "in": "query",
-            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
+            "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026–2029, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
               "enum": ["tiered", "default", "static", "auto"],

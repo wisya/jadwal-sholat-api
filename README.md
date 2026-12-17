@@ -92,7 +92,7 @@ GET /api/v1/sholat/jadwal/3273/2026-01?method=static
 GET /api/v1/sholat/jadwal/3273/today?method=static
 ```
 
-- Tahun 2026 lengkap untuk seluruh 517 lokasi. ID 3171–3175 menggunakan jadwal Jakarta 3191.
+- Tahun 2026–2029 lengkap untuk seluruh 517 lokasi. ID 3171–3175 menggunakan jadwal Jakarta 3191.
 - Juni 2025 lengkap untuk seluruh lokasi. Bulan lain tahun 2025 tersedia untuk ID 1203, 1271, 1307, 1376, 2192, 3191, 3271, 3273, 3307, 3471, 5171, 5313, 7371, 9171 dan 9405.
 - `today` mengikuti tanggal lokal kota. Periode yang tidak diarsipkan menghasilkan HTTP 404 tanpa beralih ke metode hitung. Koordinat bebas dengan `method=static` menghasilkan HTTP 400.
 

@@ -24,7 +24,14 @@ func TestFeatures(t *testing.T) {
 		}
 		return res.Data
 	}
-	for path, want := range map[string]int{"jadwal/3273/2028": 366, "jadwal/3273/2026?method=static": 365, "jadwal/3273?start=2028-02-28&end=2028-03-01": 3} {
+	for path, want := range map[string]int{
+		"jadwal/3273/2028":                            366,
+		"jadwal/3273/2027?method=static":              365,
+		"jadwal/3171/2028?method=static":              366,
+		"jadwal/3273/2029?method=static":              365,
+		"jadwal/3273/2026?method=static":              365,
+		"jadwal/3273?start=2028-02-28&end=2028-03-01": 3,
+	} {
 		if len(get(path, 200)["jadwal"].(map[string]any)) != want {
 			t.Fatal(path)
 		}
