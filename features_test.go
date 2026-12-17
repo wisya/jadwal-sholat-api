@@ -51,7 +51,11 @@ func TestFeatures(t *testing.T) {
 	get("next/3273", 200)
 	now := time.Date(2026, 12, 31, 16, 0, 0, 0, time.UTC)
 	next, err := service.NextPrayer("3273", now, service.Auto)
-	if err != nil || next.Prayer != "subuh" || next.At.Year() != 2027 || next.Meta.Source != "tiered" {
+	wantSource := "tiered"
+	if _, staticErr := service.GetJadwalHarian("3273", "2027-01-01", service.Static); staticErr == nil {
+		wantSource = "static"
+	}
+	if err != nil || next.Prayer != "subuh" || next.At.Year() != 2027 || next.Meta.Source != wantSource {
 		t.Fatal(next, err)
 	}
 }
