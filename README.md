@@ -1,5 +1,11 @@
 # Jadwal Sholat API 1.0
 
+**[Coba API langsung di Fly.io](https://jadwal-sholat-api.fly.dev/api/v1/docs)** — Pilih endpoint di halaman dokumentasi, lalu klik **Coba permintaan** untuk melihat respons JSON di browser.
+
+[Jadwal Jakarta hari ini](https://jadwal-sholat-api.fly.dev/api/v1/sholat/jadwal/3191/today) · [Arsip Bandung Januari 2027](https://jadwal-sholat-api.fly.dev/api/v1/sholat/jadwal/3273/2027-01?method=static) · [Status server](https://jadwal-sholat-api.fly.dev/api/v1/health)
+
+URL dasar API di Fly.io adalah `https://jadwal-sholat-api.fly.dev/api/v1`. Permintaan pertama setelah server lama tidak aktif bisa memerlukan beberapa detik.
+
 [Catatan rilis](CHANGELOG.md) · [OpenAPI](docs/openapi.json) · [Audit 2026](docs/audit-2026.md) · [Audit 2027–2029](docs/audit-sihat-2027-2029.md)
 
 API Go untuk menghitung jadwal sholat secara lokal dengan acuan SIHAT Kemenag. Hasil dapat berbeda dari jadwal resmi.
@@ -12,7 +18,7 @@ Versi 1.0.0 memakai jalur /api/v1. Data kota dan arsip dibundel dalam program se
 - Perhitungan lokal `tiered` sebagai metode bawaan
 - Output format JSON
 
-## Mulai cepat
+## Menjalankan API secara lokal
 
 Gunakan Go 1.26.5 atau Docker. Setelah server berjalan, buka [dokumentasi lokal](http://localhost:3000/api/v1/docs) atau jalankan contoh berikut di terminal lain.
 
