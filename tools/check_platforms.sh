@@ -21,7 +21,7 @@ for file in web/sw.js web/data/{archive,cities}.js kotlin/app/src/main/assets/{c
     cmp "$tmp/$file" "$root/../jadwal-sholat-$file"
 done
 go run ./tools/parity > "$tmp/samples.csv"
-test "$(wc -l < "$tmp/samples.csv")" -eq 3655
+test "$(wc -l < "$tmp/samples.csv")" -eq 4699
 (cd "$web"; node compare.js "$tmp/samples.csv")
 (cd "$garmin"; node tools/check.cjs "$tmp/samples.csv")
 cd "$android"

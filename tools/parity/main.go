@@ -23,7 +23,7 @@ func main() {
 		}
 	}
 	write("id", "lokasi", "tanggal", "imsak", "subuh", "terbit", "dhuha", "dzuhur", "ashar", "maghrib", "isya")
-	for _, day := range []string{"2025-01-01", "2026-06-21", "2026-12-31", "2027-01-01", "2028-02-28", "2028-02-29", "2028-03-01"} {
+	for _, day := range []string{"2025-01-01", "2026-06-21", "2026-12-31", "2027-01-01", "2028-02-28", "2028-02-29", "2028-03-01", "2029-01-01", "2029-12-31"} {
 		d, err := time.Parse(time.DateOnly, day)
 		if err != nil {
 			log.Fatal(err)
