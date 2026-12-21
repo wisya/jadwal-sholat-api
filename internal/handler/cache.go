@@ -25,15 +25,21 @@ type representation struct {
 // Data kota dan arsip tidak berubah selama proses berjalan.
 var responses = struct {
 	sync.Mutex
-	entries map[scheduleKey]representation
-	fifo    [256]scheduleKey
-	next    int
+	entries      map[scheduleKey]representation
+	fifo         [256]scheduleKey
+	next         int
+	hits, misses uint64
 }{entries: make(map[scheduleKey]representation)}
 
 func cachedSchedule(key scheduleKey) (representation, bool) {
 	responses.Lock()
 	defer responses.Unlock()
 	v, ok := responses.entries[key]
+	if ok {
+		responses.hits++
+	} else {
+		responses.misses++
+	}
 	return v, ok
 }
 func saveSchedule(key scheduleKey, v representation) {
@@ -75,4 +81,13 @@ func (v representation) serve(w http.ResponseWriter, r *http.Request, cache stri
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Write(v.body)
+}
+
+// DrainResponseStats returns response cache lookups since the last sample.
+func DrainResponseStats() (uint64, uint64) {
+	responses.Lock()
+	defer responses.Unlock()
+	h, m := responses.hits, responses.misses
+	responses.hits, responses.misses = 0, 0
+	return h, m
 }

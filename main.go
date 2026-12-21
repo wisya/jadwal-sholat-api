@@ -18,6 +18,15 @@ import (
 	"github.com/wisya/jadwal-sholat-api/internal/service"
 )
 
+func logCache() {
+	if h, m := handler.DrainResponseStats(); h+m > 0 {
+		slog.Info("response_cache", "hits", h, "misses", m)
+	}
+	hits, misses := service.DrainMonthStats()
+	if hits+misses > 0 {
+		slog.Info("month_cache", "hits", hits, "misses", misses)
+	}
+}
 func main() {
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
 	// 1) Load data kota dari embedded JSON
@@ -66,7 +75,17 @@ func main() {
 	}()
 
 	// Menunggu sinyal pemadaman (SIGINT/SIGTERM)
-	<-stop
+	ticker := time.NewTicker(time.Minute)
+	defer ticker.Stop()
+running:
+	for {
+		select {
+		case <-ticker.C:
+			logCache()
+		case <-stop:
+			break running
+		}
+	}
 	log.Println("🛑 Mematikan server secara halus (graceful shutdown)...")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
@@ -77,6 +96,7 @@ func main() {
 		log.Fatalf("❌ Gagal mematikan server secara halus: %v", err)
 	}
 
+	logCache()
 	log.Println("✅ Server berhasil dimatikan dengan aman")
 }
 

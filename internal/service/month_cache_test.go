@@ -29,6 +29,12 @@ func TestMonthCacheConcurrentLRU(t *testing.T) {
 		})
 	}
 	wg.Wait()
+	if h, m := cache.drainStats(); h != 31 || m != 1 {
+		t.Fatalf("hits=%d misses=%d", h, m)
+	}
+	if h, m := cache.drainStats(); h+m != 0 {
+		t.Fatal("stale counts")
+	}
 	if calls.Load() != 1 {
 		t.Fatalf("computed %d times", calls.Load())
 	}

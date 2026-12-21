@@ -161,3 +161,18 @@ Server lokal memakai `PORT=3000` secara bawaan. Image Docker berbasis scratch be
 Letakkan keempat checkout dengan nama repo aslinya dalam satu direktori. Dari repo API jalankan `bash tools/check_platforms.sh` dengan Go, Python 3, Node.js 20+, Java dan kotlinc. Jika memakai distribusi Kotlin berbasis JAR, set KOTLIN_LIB ke direktori lib Kotlin. Tidak ada unduhan jadwal.
 
 Skrip membuat ulang aset di direktori sementara, membandingkan byte dengan checkout aplikasi, dan menguji 522 ID pada sembilan tanggal termasuk pergantian tahun dan 29 Februari. Web dan Kotlin membandingkan delapan waktu. Garmin membandingkan enam waktu melalui simulasi rumus Monkey C di Node.js. Uji perangkat tetap diperlukan. Setelah memperbarui data API, jalankan tools/sync.py di web dan Kotlin serta tools/cities.py di Garmin sebelum verifikasi. Sertakan sw.js saat mendistribusikan arsip web.
+
+## Pemantauan dan performa
+
+Gunakan satu objek JSON per baris dari stdout API untuk rentang waktu terbatas.
+
+```sh
+python3 tools/log_summary.py < api.jsonl
+go test -run '^$' -bench BenchmarkAPI -benchmem -cpu 1 .
+```
+
+Ringkasan meliputi waktu proses server p50/p95/p99 dalam mikrodetik, proporsi HTTP 5xx, jumlah 429, serta rasio hit cache respons dan jadwal bulanan secara terpisah. Nilai rasio 0–1, null jika tidak ada sampel. Setiap proses mencatat hit dan miss per menit saat ada akses serta saat shutdown normal. Ambil interval lengkap karena satu baris cache mewakili waktu sejak sampel sebelumnya. Hit respons dapat melewati cache bulanan.
+
+Uji singkat lokal dengan GOMAXPROCS=1, delapan klien HTTP keep-alive, pembatasan laju dimatikan hanya untuk uji, 4.000 permintaan per skenario. Empat URL harian dan bulanan berulang mencapai sekitar 4.600 permintaan/detik (p95 server 55 µs). Tanggal harian bervariasi tahun 2029 pada empat kota dengan tiered, static dan auto mencapai sekitar 6.170 permintaan/detik (p95 server 40 µs). Semua respons valid dan berstatus 200. Persentil mencakup permintaan pemanasan. Angka ini bergantung pada klien, perangkat, ukuran respons dan cache.
+
+Lima kali memulai proses hingga respons jadwal harian pertama di loopback membutuhkan 7–10 ms. Fly.io juga perlu menyalakan mesin bila idle. Pertahankan min_machines_running = 0 sampai ada pengukuran eksternal setelah idle. Bandingkan latensi permintaan pertama dengan permintaan berikutnya sebelum memilih satu mesin selalu aktif dengan biaya tambahan.
