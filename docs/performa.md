@@ -1,5 +1,7 @@
 # Pengukuran handler HTTP
 
+> Pengukuran historis sebelum perluasan arsip. Rilis 1.0 memuat 25.498 berkas bulanan dalam ZIP sebesar 12.883.257 byte. Lihat [hasil uji lokal dan pemantauan](../README.md#pemantauan-dan-performa) untuk rilis ini.
+
 Go 1.26.5, Linux amd64, AMD EPYC 9V74, GOMAXPROCS 4. Benchmark mengulang input tetap menggunakan httptest tanpa jaringan, limiter dan logger. Nilai pada mesin ini tidak menjamin throughput produksi.
 
 | Handler | Awal ns/op | Baru ns/op | Awal B/op | Baru B/op |

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Jadwal Sholat API",
-    "description": "Jadwal dihitung lokal dengan acuan SIHAT Kemenag. Hasil dapat berbeda dari jadwal resmi.",
+    "description": "Jadwal sholat Indonesia untuk 522 ID lokasi atau koordinat. tiered menghitung di server, static membaca arsip SIHAT lokal, auto memilih sumber per bulan. Arsip lengkap untuk 2026–2029. Hasil hitung dapat berbeda dari jadwal resmi.",
     "version": "1.0.0"
   },
   "servers": [
@@ -12,7 +12,10 @@
       "variables": {
         "scheme": {
           "default": "https",
-          "enum": ["http", "https"]
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "jadwal-sholat-api.fly.dev"
@@ -37,7 +40,9 @@
   "paths": {
     "/sholat": {
       "get": {
-        "tags": ["General"],
+        "tags": [
+          "General"
+        ],
         "summary": "Informasi Metadata API",
         "description": "Mengembalikan informasi dasar mengenai API dan metode yang digunakan.",
         "responses": {
@@ -68,18 +73,23 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/kota/semua": {
       "get": {
-        "tags": ["Kota"],
+        "tags": [
+          "Kota"
+        ],
         "summary": "Daftar Semua Kota",
         "description": "517 lokasi SIHAT dan 5 ID kompatibilitas Jakarta. Gunakan ID dari daftar ini untuk meminta jadwal.",
         "responses": {
           "200": {
-            "description": "Berhasil",
+            "description": "Daftar lengkap 522 ID. Contoh dipersingkat menjadi dua entri.",
             "content": {
               "application/json": {
                 "schema": {
@@ -90,24 +100,29 @@
                   "message": "success",
                   "data": [
                     {
-                      "id": "3171",
-                      "lokasi": "KOTA JAKARTA PUSAT"
+                      "id": "1101",
+                      "lokasi": "KAB. ACEH SELATAN"
                     },
                     {
-                      "id": "3273",
-                      "lokasi": "KOTA BANDUNG"
+                      "id": "1102",
+                      "lokasi": "KAB. ACEH TENGGARA"
                     }
                   ]
                 }
               }
             }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/kota/cari/{keyword}": {
       "get": {
-        "tags": ["Kota"],
+        "tags": [
+          "Kota"
+        ],
         "summary": "Cari Kota",
         "description": "Mencari lokasi berdasarkan nama SIHAT atau alias lokal (minimal 3 karakter).",
         "parameters": [
@@ -137,6 +152,26 @@
                     {
                       "id": "3171",
                       "lokasi": "KOTA JAKARTA PUSAT"
+                    },
+                    {
+                      "id": "3172",
+                      "lokasi": "KOTA JAKARTA UTARA"
+                    },
+                    {
+                      "id": "3173",
+                      "lokasi": "KOTA JAKARTA BARAT"
+                    },
+                    {
+                      "id": "3174",
+                      "lokasi": "KOTA JAKARTA SELATAN"
+                    },
+                    {
+                      "id": "3175",
+                      "lokasi": "KOTA JAKARTA TIMUR"
+                    },
+                    {
+                      "id": "3191",
+                      "lokasi": "KOTA JAKARTA"
                     }
                   ]
                 }
@@ -159,13 +194,18 @@
           },
           "404": {
             "description": "Kota tidak ditemukan"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/kota/{id}": {
       "get": {
-        "tags": ["Kota"],
+        "tags": [
+          "Kota"
+        ],
         "summary": "Detail Kota",
         "description": "Mendapatkan data kota spesifik berdasarkan ID.",
         "parameters": [
@@ -176,7 +216,8 @@
             "schema": {
               "type": "string"
             },
-            "example": "3171"
+            "example": "3171",
+            "description": "ID kota dari daftar lokasi"
           }
         ],
         "responses": {
@@ -197,6 +238,12 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
+          },
+          "404": {
+            "description": "ID kota tidak ditemukan"
           }
         }
       }
@@ -223,7 +270,7 @@
             "name": "start",
             "example": "2026-01-01",
             "required": true,
-            "description": "",
+            "description": "Tanggal awal inklusif (YYYY-MM-DD)",
             "schema": {
               "type": "string"
             },
@@ -233,7 +280,7 @@
             "name": "end",
             "example": "2026-01-07",
             "required": true,
-            "description": "",
+            "description": "Tanggal akhir inklusif (YYYY-MM-DD), maksimal 366 hari termasuk tanggal awal",
             "schema": {
               "type": "string"
             },
@@ -257,13 +304,124 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "meta": {
+                      "method": "tiered",
+                      "sumber": "tiered",
+                      "zona_waktu": "Asia/Jakarta",
+                      "elevasi_m": 712.02
+                    },
+                    "id": "3273",
+                    "lokasi": "KOTA BANDUNG",
+                    "provinsi": "JAWA BARAT",
+                    "koordinat": {
+                      "lat": -6.9215833,
+                      "lng": 107.6059972
+                    },
+                    "jadwal": {
+                      "2026-01-01": {
+                        "tanggal": "Kamis, 01/01/2026",
+                        "imsak": "04:05",
+                        "subuh": "04:15",
+                        "terbit": "05:30",
+                        "dhuha": "06:03",
+                        "dzuhur": "11:57",
+                        "ashar": "15:22",
+                        "maghrib": "18:16",
+                        "isya": "19:27"
+                      },
+                      "2026-01-02": {
+                        "tanggal": "Jumat, 02/01/2026",
+                        "imsak": "04:05",
+                        "subuh": "04:15",
+                        "terbit": "05:30",
+                        "dhuha": "06:04",
+                        "dzuhur": "11:57",
+                        "ashar": "15:23",
+                        "maghrib": "18:17",
+                        "isya": "19:28"
+                      },
+                      "2026-01-03": {
+                        "tanggal": "Sabtu, 03/01/2026",
+                        "imsak": "04:06",
+                        "subuh": "04:16",
+                        "terbit": "05:31",
+                        "dhuha": "06:04",
+                        "dzuhur": "11:57",
+                        "ashar": "15:23",
+                        "maghrib": "18:17",
+                        "isya": "19:28"
+                      },
+                      "2026-01-04": {
+                        "tanggal": "Minggu, 04/01/2026",
+                        "imsak": "04:06",
+                        "subuh": "04:16",
+                        "terbit": "05:31",
+                        "dhuha": "06:05",
+                        "dzuhur": "11:58",
+                        "ashar": "15:24",
+                        "maghrib": "18:17",
+                        "isya": "19:28"
+                      },
+                      "2026-01-05": {
+                        "tanggal": "Senin, 05/01/2026",
+                        "imsak": "04:07",
+                        "subuh": "04:17",
+                        "terbit": "05:32",
+                        "dhuha": "06:05",
+                        "dzuhur": "11:58",
+                        "ashar": "15:24",
+                        "maghrib": "18:18",
+                        "isya": "19:29"
+                      },
+                      "2026-01-06": {
+                        "tanggal": "Selasa, 06/01/2026",
+                        "imsak": "04:07",
+                        "subuh": "04:17",
+                        "terbit": "05:32",
+                        "dhuha": "06:06",
+                        "dzuhur": "11:59",
+                        "ashar": "15:24",
+                        "maghrib": "18:18",
+                        "isya": "19:29"
+                      },
+                      "2026-01-07": {
+                        "tanggal": "Rabu, 07/01/2026",
+                        "imsak": "04:08",
+                        "subuh": "04:18",
+                        "terbit": "05:33",
+                        "dhuha": "06:06",
+                        "dzuhur": "11:59",
+                        "ashar": "15:25",
+                        "maghrib": "18:19",
+                        "isya": "19:29"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Parameter tidak valid"
           },
           "404": {
             "description": "Lokasi atau arsip tidak tersedia"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
+          },
+          "500": {
+            "description": "Terjadi kesalahan saat menyiapkan jadwal."
           }
         }
       }
@@ -299,13 +457,37 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "3273",
+                    "jarak_km": 0.014,
+                    "koordinat": {
+                      "lat": -6.9215833,
+                      "lng": 107.6059972
+                    },
+                    "lokasi": "KOTA BANDUNG",
+                    "provinsi": "JAWA BARAT"
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Parameter tidak valid"
           },
           "404": {
             "description": "Lokasi atau arsip tidak tersedia"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
@@ -341,13 +523,31 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "acuan": "utara sejati, searah jarum jam",
+                    "azimut_derajat": 295.17
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Parameter tidak valid"
           },
           "404": {
             "description": "Lokasi atau arsip tidak tersedia"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
@@ -388,13 +588,42 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "id": "3273",
+                    "sholat": "maghrib",
+                    "waktu": "2026-12-21T18:11:00+07:00",
+                    "detik_lagi": 9724,
+                    "meta": {
+                      "method": "tiered",
+                      "sumber": "tiered",
+                      "zona_waktu": "Asia/Jakarta",
+                      "elevasi_m": 712.02
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Parameter tidak valid"
           },
           "404": {
             "description": "Lokasi atau arsip tidak tersedia"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
+          },
+          "500": {
+            "description": "Terjadi kesalahan saat menyiapkan jadwal."
           }
         }
       }
@@ -420,20 +649,41 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "success",
+                  "data": {
+                    "hijriah": "1447-07-26",
+                    "masehi": "2026-01-15",
+                    "metode": "estimasi tabular sipil"
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Parameter tidak valid"
           },
           "404": {
             "description": "Lokasi atau arsip tidak tersedia"
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/jadwal/{id}/today": {
       "get": {
-        "tags": ["Jadwal"],
+        "tags": [
+          "Jadwal"
+        ],
         "summary": "Jadwal Hari Ini",
         "description": "Mendapatkan jadwal sholat hari ini untuk kota tertentu sesuai zona waktunya.",
         "parameters": [
@@ -443,7 +693,12 @@
             "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026–2029, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["tiered", "default", "static", "auto"],
+              "enum": [
+                "tiered",
+                "default",
+                "static",
+                "auto"
+              ],
               "default": "tiered"
             }
           },
@@ -454,7 +709,8 @@
             "schema": {
               "type": "string"
             },
-            "example": "3171"
+            "example": "3171",
+            "description": "ID kota dari daftar lokasi"
           }
         ],
         "responses": {
@@ -478,6 +734,12 @@
                   "status": true,
                   "message": "success",
                   "data": {
+                    "meta": {
+                      "method": "tiered",
+                      "sumber": "tiered",
+                      "zona_waktu": "Asia/Jakarta",
+                      "elevasi_m": 9.77
+                    },
                     "id": "3171",
                     "lokasi": "KOTA JAKARTA PUSAT",
                     "provinsi": "DKI JAKARTA",
@@ -485,31 +747,35 @@
                       "lat": -6.1700889,
                       "lng": 106.83105
                     },
-                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":9.77},
                     "jadwal": {
-                      "tanggal": "Kamis, 16/07/2026",
-                      "imsak": "04:35",
-                      "subuh": "04:45",
-                      "terbit": "06:02",
-                      "dhuha": "06:30",
-                      "dzuhur": "12:02",
-                      "ashar": "15:24",
-                      "maghrib": "17:56",
-                      "isya": "19:09"
+                      "tanggal": "Senin, 21/12/2026",
+                      "imsak": "04:03",
+                      "subuh": "04:13",
+                      "terbit": "05:33",
+                      "dhuha": "06:02",
+                      "dzuhur": "11:54",
+                      "ashar": "15:20",
+                      "maghrib": "18:08",
+                      "isya": "19:24"
                     }
                   }
                 }
               }
             }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/jadwal/{id}/{period}": {
       "get": {
-        "tags": ["Jadwal"],
-        "summary": "Jadwal Harian/Bulanan",
-        "description": "Mendapatkan jadwal sholat harian (YYYY-MM-DD) atau bulanan (YYYY-MM).",
+        "tags": [
+          "Jadwal"
+        ],
+        "summary": "Jadwal Harian, Bulanan, atau Tahunan",
+        "description": "Gunakan YYYY-MM-DD, YYYY-MM atau YYYY. Hasil satu hari berupa objek jadwal. Hasil beberapa hari dipetakan dengan kunci tanggal.",
         "parameters": [
           {
             "name": "method",
@@ -517,7 +783,12 @@
             "description": "auto memprioritaskan arsip per bulan lalu memakai tiered jika tidak tersedia. static mengambil tanggal dan waktu asli dari arsip SIHAT lokal tanpa perhitungan ulang. Tersedia untuk seluruh 2026–2029, Juni 2025 dan bulan lain 2025 di 15 lokasi. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["tiered", "default", "static", "auto"],
+              "enum": [
+                "tiered",
+                "default",
+                "static",
+                "auto"
+              ],
               "default": "tiered"
             }
           },
@@ -528,7 +799,8 @@
             "schema": {
               "type": "string"
             },
-            "example": "3171"
+            "example": "3171",
+            "description": "ID kota dari daftar lokasi"
           },
           {
             "name": "period",
@@ -562,6 +834,12 @@
                   "status": true,
                   "message": "success",
                   "data": {
+                    "meta": {
+                      "method": "tiered",
+                      "sumber": "tiered",
+                      "zona_waktu": "Asia/Jakarta",
+                      "elevasi_m": 9.77
+                    },
                     "id": "3171",
                     "lokasi": "KOTA JAKARTA PUSAT",
                     "provinsi": "DKI JAKARTA",
@@ -569,7 +847,6 @@
                       "lat": -6.1700889,
                       "lng": 106.83105
                     },
-                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":9.77},
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:35",
@@ -585,13 +862,18 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
           }
         }
       }
     },
     "/sholat/jadwal/koordinat": {
       "get": {
-        "tags": ["Jadwal"],
+        "tags": [
+          "Jadwal"
+        ],
         "summary": "Jadwal Berdasarkan Koordinat",
         "description": "Menghitung jadwal sholat berdasarkan koordinat lintang, bujur, dan elevasi manapun di dunia.",
         "parameters": [
@@ -601,7 +883,10 @@
             "description": "static dan auto tidak tersedia untuk koordinat bebas. tiered adalah metode bawaan. default adalah alias tiered. Perhitungan memakai sudut ufuk −1° di bawah 500 m dan −2° mulai 500 m. Mulai 1750 m, Subuh dan Isya memakai −21° dan −19°. Untuk Ashar, tiered memakai deklinasi 00.00 UTC untuk bayangan acuan. Untuk jadwal kota, sudut ufuk khusus berlaku pada ID 1203, 1307 dan 1376 (−1°) serta 3271 dan 5313 (−2°). Endpoint koordinat tetap memakai elevasi. Hasil perhitungan dapat berbeda dari jadwal resmi.",
             "schema": {
               "type": "string",
-              "enum": ["tiered", "default"],
+              "enum": [
+                "tiered",
+                "default"
+              ],
               "default": "tiered"
             }
           },
@@ -677,14 +962,19 @@
                   "status": true,
                   "message": "success",
                   "data": {
+                    "meta": {
+                      "method": "tiered",
+                      "sumber": "tiered",
+                      "zona_waktu": "Asia/Jakarta",
+                      "elevasi_m": 0
+                    },
                     "id": "koordinat",
-                    "lokasi": "Lat: -7.795600, Lng: 110.369500",
+                    "lokasi": "Lat: -7.7956, Lng: 110.3695",
                     "provinsi": "N/A",
                     "koordinat": {
                       "lat": -7.7956,
                       "lng": 110.3695
                     },
-                    "meta": {"method":"tiered","sumber":"tiered","zona_waktu":"Asia/Jakarta","elevasi_m":0},
                     "jadwal": {
                       "tanggal": "Kamis, 16/07/2026",
                       "imsak": "04:23",
@@ -696,6 +986,40 @@
                       "maghrib": "17:39",
                       "isya": "18:53"
                     }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Batas permintaan tercapai. Tunggu sesuai header Retry-After."
+          },
+          "500": {
+            "description": "Terjadi kesalahan saat menyiapkan jadwal."
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Status server",
+        "description": "Menampilkan waktu server, waktu mulai dan lama proses berjalan. Tidak menguji kelengkapan arsip.",
+        "responses": {
+          "200": {
+            "description": "Proses berjalan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                },
+                "example": {
+                  "status": true,
+                  "message": "ok",
+                  "data": {
+                    "humanReadable": "0s",
+                    "serverTime": "2026-12-21T08:28:56Z",
+                    "startedAt": "2026-12-21T08:28:56Z",
+                    "uptimeSeconds": 0
                   }
                 }
               }
@@ -717,7 +1041,17 @@
             "type": "string"
           },
           "data": {
-            "type": "object"
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            ]
           }
         }
       }

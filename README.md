@@ -1,7 +1,9 @@
-# Jadwal Sholat API
+# Jadwal Sholat API 1.0
+
+[Catatan rilis](CHANGELOG.md) · [OpenAPI](docs/openapi.json) · [Audit 2026](docs/audit-2026.md) · [Audit 2027–2029](docs/audit-sihat-2027-2029.md)
 
 API Go untuk menghitung jadwal sholat secara lokal dengan acuan SIHAT Kemenag. Hasil dapat berbeda dari jadwal resmi.
-Sangat ringan, cepat, dan tanpa external dependency.
+Versi 1.0.0 memakai jalur /api/v1. Data kota dan arsip dibundel dalam program sehingga permintaan jadwal tidak membutuhkan koneksi ke Kemenag.
 
 ## Fitur
 - Zero external dependency (hanya menggunakan standard library Go)
@@ -9,6 +11,19 @@ Sangat ringan, cepat, dan tanpa external dependency.
 - Arsip SIHAT Kemenag offline (`method=static`)
 - Perhitungan lokal `tiered` sebagai metode bawaan
 - Output format JSON
+
+## Mulai cepat
+
+Gunakan Go 1.26.5 atau Docker. Setelah server berjalan, buka [dokumentasi lokal](http://localhost:3000/api/v1/docs) atau jalankan contoh berikut di terminal lain.
+
+```sh
+base=http://localhost:3000/api/v1
+curl -fsS "$base/health"
+curl -fsS "$base/sholat/kota/cari/bandung"
+curl -fsS "$base/sholat/jadwal/3273/2028-02-29?method=static"
+curl -fsS "$base/sholat/jadwal/3191/2029-01?method=auto"
+curl -fsS "$base/sholat/jadwal/koordinat?lat=-7.7956&lng=110.3695&tz=Asia/Jakarta&elev=0&tanggal=2026-07-16"
+```
 
 ## Endpoints
 - `GET /api/v1/sholat` - Informasi metadata API
@@ -20,11 +35,36 @@ Sangat ringan, cepat, dan tanpa external dependency.
 - `GET /api/v1/sholat/jadwal/{id}/{YYYY-MM}` - Jadwal bulanan
 - `GET /api/v1/health` - Cek status server
 
+- `GET /api/v1/sholat/jadwal/{id}/{YYYY}` - Jadwal tahunan
+- `GET /api/v1/sholat/jadwal/{id}?start=YYYY-MM-DD&end=YYYY-MM-DD` - Rentang 1–366 hari
+- `GET /api/v1/sholat/jadwal/koordinat` - Jadwal di titik bebas
+- `GET /api/v1/sholat/kota/terdekat` - Kota terdekat dari lat dan lng
+- `GET /api/v1/sholat/next/{id}` - Sholat wajib berikutnya
+- `GET /api/v1/sholat/kiblat` - Arah kiblat dari lat dan lng
+- `GET /api/v1/sholat/hijriah/{tanggal}` - Estimasi tanggal Hijriah
+- `GET /api/v1/docs` - Dokumentasi HTML tanpa JavaScript
+- `GET /api/v1/openapi.json` - Spesifikasi OpenAPI 3.0.3
+
+### Membaca respons
+
+Respons JSON berisi `status` (boolean), `message` dan, jika tersedia, `data`. Untuk jadwal satu hari baca `data.jadwal.subuh`. Untuk bulan, tahun atau rentang, gunakan kunci tanggal seperti `data.jadwal["2028-02-29"].subuh`. Waktu menggunakan format HH:MM lokal. Periksa `data.meta.zona_waktu` dan `data.meta.sumber` sebelum menampilkan hasil.
+
+Untuk koordinat, isi `lat` (−90 hingga 90) dan `lng` (−180 hingga 180). Jika diketahui, kirim `elev` dalam meter (−500 hingga 9000, bawaan 0). Pilih `tz` dari Asia/Jakarta (bawaan), Asia/Makassar atau Asia/Jayapura. Gunakan `tanggal=YYYY-MM-DD` untuk tanggal tertentu.
+
+| HTTP | Tindakan klien |
+|---|---|
+| 200 | Baca data sesuai jenis permintaan. |
+| 304 | Gunakan respons yang tersimpan untuk ETag yang dikirim melalui If-None-Match. |
+| 400 | Periksa parameter, tanggal, koordinat, dan metode. |
+| 404 | Periksa ID dan cakupan arsip. Gunakan auto bila perhitungan lokal diperbolehkan. |
+| 429 | Tunggu sesuai Retry-After sebelum mencoba lagi. |
+| 500 | Periksa log dan integritas arsip di server. |
+
 ## Cara Menjalankan
 
 ### Menggunakan Go Run
 ```bash
-go run main.go
+go run .
 ```
 
 ### Menggunakan Docker
@@ -104,7 +144,7 @@ Gunakan Python 3.10+ di komputer pemeliharaan. Hanya skrip pengunduh yang menghu
 python3 -B tools/update_sihat.py 2027
 python3 -B tools/update_sihat.py 2027 --offline --apply
 go test ./...
-go test -tags regression -run TestAnnualRegression .
+SIHAT_YEAR=2027 go test -count=1 -tags regression -run TestAnnualRegression .
 go build .
 ```
 
@@ -141,7 +181,7 @@ Parameter `method=auto` untuk ID kota memilih arsip setiap bulan yang tersedia d
 
 | Contoh GET relatif terhadap `/api/v1/sholat` | Hasil |
 |---|---|
-| `/jadwal/3273/2026?method=auto` | Jadwal setahun, termasuk 29 Februari pada tahun kabisat |
+| `/jadwal/3273/2028?method=auto` | Jadwal setahun, termasuk 29 Februari pada tahun kabisat |
 | `/jadwal/3273?start=2026-01-01&end=2026-01-07` | Rentang inklusif, maksimal 366 hari |
 | `/kota/terdekat?lat=-6.92&lng=107.61` | Titik acuan terdekat dan jarak garis besar dalam km, tanpa penentuan batas wilayah |
 | `/next/3273?method=auto` | Sholat wajib berikutnya dan detik tersisa, termasuk Subuh besok setelah Isya |
@@ -176,3 +216,21 @@ Ringkasan meliputi waktu proses server p50/p95/p99 dalam mikrodetik, proporsi HT
 Uji singkat lokal dengan GOMAXPROCS=1, delapan klien HTTP keep-alive, pembatasan laju dimatikan hanya untuk uji, 4.000 permintaan per skenario. Empat URL harian dan bulanan berulang mencapai sekitar 4.600 permintaan/detik (p95 server 55 µs). Tanggal harian bervariasi tahun 2029 pada empat kota dengan tiered, static dan auto mencapai sekitar 6.170 permintaan/detik (p95 server 40 µs). Semua respons valid dan berstatus 200. Persentil mencakup permintaan pemanasan. Angka ini bergantung pada klien, perangkat, ukuran respons dan cache.
 
 Lima kali memulai proses hingga respons jadwal harian pertama di loopback membutuhkan 7–10 ms. Fly.io juga perlu menyalakan mesin bila idle. Pertahankan min_machines_running = 0 sampai ada pengukuran eksternal setelah idle. Bandingkan latensi permintaan pertama dengan permintaan berikutnya sebelum memilih satu mesin selalu aktif dengan biaya tambahan.
+
+## Verifikasi rilis 1.0
+
+Tag `v1.0` memakai versi `1.0.0` di VERSION, OpenAPI dan metadata. Jalankan dari akar repo dengan Go 1.26.5 dan Python 3.10+.
+
+```sh
+set -e
+go vet ./...
+go vet -tags audit ./...
+go test -race -count=1 ./...
+for year in 2026 2027 2028 2029; do
+  SIHAT_YEAR=$year go test -count=1 -v -tags regression -run TestAnnualRegression .
+done
+python3 -B -m unittest discover -s tools -p 'test_*.py'
+CGO_ENABLED=0 go build -trimpath -o /tmp/jadwal-api .
+```
+
+Perubahan arsip harus diuji dengan tahun sasaran. Tanpa SIHAT_YEAR, tes memakai 2026. Untuk 2026–2029, jumlah selisih masing-masing dari delapan waktu tidak boleh naik dibanding audit tahun yang sama. Tahun lain memakai ambang kecocokan proporsional 2026. Selisih maksimal satu menit, kecuali Pekajang (2192) hingga empat menit. Lihat [rincian acuan](docs/audit-sihat-2027-2029.md).

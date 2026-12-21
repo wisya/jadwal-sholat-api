@@ -23,7 +23,9 @@ pre{background:#103331;color:#ecfffa;padding:16px;border-radius:8px;overflow:aut
 <body><main>
 <b>REFERENSI API · v{{.Info.Version}}</b>
 <h1>{{.Info.Title}}</h1>
-Jadwal sholat dengan metode Kemenag RI. Semua respons API menggunakan JSON.
+<p>Gunakan <code>tiered</code> (bawaan) untuk menghitung jadwal, <code>static</code> untuk membaca arsip SIHAT Kemenag, atau <code>auto</code> untuk memakai arsip bila tersedia. Jadwal hasil perhitungan dapat berbeda dari jadwal resmi.</p>
+<p>Arsip lengkap 2026–2029 mencakup 517 lokasi dan mendukung 5 ID tambahan Jakarta. Periksa <code>data.meta.sumber</code> pada respons jadwal. Contoh respons di bawah merupakan cuplikan saat rilis.</p>
+<nav aria-label="Contoh arsip"><a href="/api/v1/sholat/jadwal/3273/2028-02-29?method=static">Bandung pada 29 Februari 2028</a><a href="/api/v1/sholat/jadwal/3191/2029?method=auto">Jakarta sepanjang 2029</a></nav>
 <nav aria-label="Berkas dan status"><a href="/api/v1/openapi.json">OpenAPI JSON</a><a href="/api/v1/health">Status server</a><a href="/api/v1/sholat/jadwal/3273/today?method=tiered">Coba tiered di Bandung</a></nav>
 <nav aria-label="Daftar endpoint">
 {{range $path,$item := .Paths}}<a href="#{{$path}}">{{$item.Get.Summary}}</a>{{end}}
