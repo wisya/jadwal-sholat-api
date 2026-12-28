@@ -103,28 +103,29 @@ running:
 func routes() *http.ServeMux {
 	// 2) Setup routing (Go 1.22+ enhanced ServeMux)
 	mux := http.NewServeMux()
+	handler.RegisterDiscovery(mux)
 
 	// Sholat endpoints
-	mux.HandleFunc("GET /api/v1/sholat", handler.GetInfo)
-	mux.HandleFunc("GET /api/v1/sholat/kota/semua", handler.GetAllCities)
-	mux.HandleFunc("GET /api/v1/sholat/kota/cari/{keyword}", handler.SearchCities)
-	mux.HandleFunc("GET /api/v1/sholat/kota/{id}", handler.GetCityByID)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/koordinat", handler.GetJadwalByKoordinat)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/today", handler.GetJadwalToday)
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/{period}", handler.GetJadwal)
+	mux.HandleFunc("GET /api/v1/sholat", handler.NoIndex(handler.GetInfo))
+	mux.HandleFunc("GET /api/v1/sholat/kota/semua", handler.NoIndex(handler.GetAllCities))
+	mux.HandleFunc("GET /api/v1/sholat/kota/cari/{keyword}", handler.NoIndex(handler.SearchCities))
+	mux.HandleFunc("GET /api/v1/sholat/kota/{id}", handler.NoIndex(handler.GetCityByID))
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/koordinat", handler.NoIndex(handler.GetJadwalByKoordinat))
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/today", handler.NoIndex(handler.GetJadwalToday))
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}/{period}", handler.NoIndex(handler.GetJadwal))
 
-	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}", handler.GetJadwal)
-	mux.HandleFunc("GET /api/v1/sholat/kota/terdekat", handler.Nearest)
-	mux.HandleFunc("GET /api/v1/sholat/kiblat", handler.Qibla)
-	mux.HandleFunc("GET /api/v1/sholat/next/{id}", handler.Next)
-	mux.HandleFunc("GET /api/v1/sholat/hijriah/{tanggal}", handler.Hijri)
+	mux.HandleFunc("GET /api/v1/sholat/jadwal/{id}", handler.NoIndex(handler.GetJadwal))
+	mux.HandleFunc("GET /api/v1/sholat/kota/terdekat", handler.NoIndex(handler.Nearest))
+	mux.HandleFunc("GET /api/v1/sholat/kiblat", handler.NoIndex(handler.Qibla))
+	mux.HandleFunc("GET /api/v1/sholat/next/{id}", handler.NoIndex(handler.Next))
+	mux.HandleFunc("GET /api/v1/sholat/hijriah/{tanggal}", handler.NoIndex(handler.Hijri))
 
 	// Documentation endpoints
-	mux.HandleFunc("GET /api/v1/openapi.json", handler.ServeOpenAPI)
+	mux.HandleFunc("GET /api/v1/openapi.json", handler.NoIndex(handler.ServeOpenAPI))
 	mux.HandleFunc("GET /api/v1/docs", handler.ServeDocs)
 
 	// Health endpoint
-	mux.HandleFunc("GET /api/v1/health", handler.HealthCheck)
+	mux.HandleFunc("GET /api/v1/health", handler.NoIndex(handler.HealthCheck))
 
 	return mux
 }

@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -15,6 +16,15 @@ func TestDocsWithoutJavaScript(t *testing.T) {
 			t.Errorf("missing %q", want)
 		}
 	}
+	// Structured metadata is inert. Reject executable scripts and stylesheet dependencies.
+	_, rest, found := strings.Cut(body, `<script type="application/ld+json">`)
+	metadata, _, closed := strings.Cut(rest, "</script>")
+	if !found || !closed || !json.Valid([]byte(metadata)) {
+		t.Fatal("invalid JSON-LD")
+	}
+	body = strings.Replace(body, `<script type="application/ld+json">`+metadata+"</script>", "", 1)
+	body = strings.Replace(body, `<link rel="canonical" href="`, "", 1)
+	body = strings.Replace(body, `<link rel="icon" href="/icon.png">`, "", 1)
 	for _, bad := range []string{"<script", "<link", "ZgotmplZ"} {
 		if strings.Contains(body, bad) {
 			t.Errorf("unexpected %q", bad)

@@ -240,3 +240,12 @@ CGO_ENABLED=0 go build -trimpath -o /tmp/jadwal-api .
 ```
 
 Perubahan arsip harus diuji dengan tahun sasaran. Tanpa SIHAT_YEAR, tes memakai 2026. Untuk 2026–2029, jumlah selisih masing-masing dari delapan waktu tidak boleh naik dibanding audit tahun yang sama. Tahun lain memakai ambang kecocokan proporsional 2026. Selisih maksimal satu menit, kecuali Pekajang (2192) hingga empat menit. Lihat [rincian acuan](docs/audit-sihat-2027-2029.md).
+
+## Metadata pencarian
+
+Ubah domain, nama situs dan keterangan halaman di `seo.json`. Jalankan
+`python3 tools/seo.py --write` untuk memperbarui HTML, robots.txt dan sitemap.xml.
+Periksa dengan `python3 tools/seo.py` sebelum mengemas situs. Gambar berbagi
+`preview.jpg` berada di direktori yang ditentukan oleh `assets` dalam konfigurasi.
+Setelah deploy, periksa URL publik dengan Inspeksi URL Google Search Console
+dan kirim `/sitemap.xml` pada properti domain yang sesuai.

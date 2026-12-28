@@ -1,0 +1,14 @@
+{
+  "origin": "https://jadwal-sholat-api.fly.dev",
+  "brand": "Jadwal Sholat API",
+  "assets": "internal/handler/seo",
+  "pages": [
+    {
+      "file": "internal/handler/docs.html",
+      "path": "/api/v1/docs",
+      "type": "TechArticle",
+      "title": "API Jadwal Sholat Indonesia – Dokumentasi REST dan Contoh JSON",
+      "description": "Coba permintaan jadwal sholat harian dan bulanan berdasarkan kota atau koordinat. Lihat contoh respons JSON, metode perhitungan dan arsip Kemenag RI."
+    }
+  ]
+}

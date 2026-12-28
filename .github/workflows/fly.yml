@@ -37,6 +37,7 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@bbcd1a56a152a17ba6a0f72011ea586b7364cbaa
         with:
           version: '0.5.38'
+      - run: if test -f tools/seo.py; then python3 tools/seo.py; fi
       - name: Deploy existing app
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

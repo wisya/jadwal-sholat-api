@@ -57,3 +57,21 @@ func TestReleaseDocs(t *testing.T) {
 		}
 	}
 }
+
+func TestSearchDiscovery(t *testing.T) {
+	mux := routes()
+	for path, expected := range map[string]string{"/api/v1/docs": "application/ld+json", "/robots.txt": "Sitemap: https://", "/sitemap.xml": "/api/v1/docs</loc>", "/preview.jpg": "\xff\xd8", "/icon.png": "PNG"} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		if w.Code != 200 || !strings.Contains(w.Body.String(), expected) || w.Header().Get("X-Robots-Tag") != "" {
+			t.Errorf("discovery failed for %s: %d", path, w.Code)
+		}
+	}
+	for _, path := range []string{"/api/v1/openapi.json", "/api/v1/health"} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		if w.Header().Get("X-Robots-Tag") != "noindex" {
+			t.Error(path)
+		}
+	}
+}

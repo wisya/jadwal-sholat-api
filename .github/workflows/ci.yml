@@ -11,6 +11,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
+      - run: python3 tools/seo.py
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./... && go vet -tags audit ./...
       - run: go test -race -count=1 ./...
