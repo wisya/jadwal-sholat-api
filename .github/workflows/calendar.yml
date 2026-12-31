@@ -28,7 +28,7 @@ jobs:
         with:
           path: jadwal-sholat-api
           persist-credentials: false
-      - name: Validate decisions and fetch sibling repositories
+      - name: Validate decisions and repository access
         env:
           GH_TOKEN: ${{ secrets.CALENDAR_SYNC_TOKEN }}
         run: |
@@ -37,10 +37,44 @@ jobs:
             echo "::error::Set CALENDAR_SYNC_TOKEN per calendar/README.md"
             exit 1
           fi
-          for target in web masjid kotlin watchface-garmin; do
-            repo="jadwal-sholat-$target"
-            git -c credential.helper='!gh auth git-credential' clone --depth 1 --branch main "https://github.com/wisya/$repo.git" "$repo"
+          failed=0
+          for target in api web masjid kotlin watchface-garmin; do
+            repo="wisya/jadwal-sholat-$target"
+            if ! gh api "repos/$repo/git/ref/heads/main" --silent 2> "$RUNNER_TEMP/calendar-access"; then
+              code=$(grep -oE 'HTTP [0-9]{3}' "$RUNNER_TEMP/calendar-access" | head -1 || true)
+              echo "::error::Cannot read main in $repo ($code). Check CALENDAR_SYNC_TOKEN repository selection and Contents permission."
+              failed=1
+            fi
           done
+          exit "$failed"
+      - uses: actions/checkout@v6
+        with:
+          repository: wisya/jadwal-sholat-web
+          path: jadwal-sholat-web
+          ref: main
+          token: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: wisya/jadwal-sholat-masjid
+          path: jadwal-sholat-masjid
+          ref: main
+          token: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: wisya/jadwal-sholat-kotlin
+          path: jadwal-sholat-kotlin
+          ref: main
+          token: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: wisya/jadwal-sholat-watchface-garmin
+          path: jadwal-sholat-watchface-garmin
+          ref: main
+          token: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version-file: jadwal-sholat-api/go.mod
