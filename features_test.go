@@ -52,9 +52,13 @@ func TestFeatures(t *testing.T) {
 	if v := get("kota/terdekat?lat=-6.9215833&lng=107.6059972", 200)["id"]; v != "3273" {
 		t.Fatal(v)
 	}
-	if v := get("hijriah/2024-07-08", 200)["hijriah"]; v != "1446-01-01" {
+	if v := get("hijriah/2024-07-08", 200)["hijriah"]; v != "1446-01-02" {
 		t.Fatal(v)
 	}
+	if v := get("hijriah/2019-06-04?koreksi=-1", 200); v["hijriah"] != "1440-09-29" || v["masehi"] != "2019-06-04" {
+		t.Fatal(v)
+	}
+	get("hijriah/2019-06-04?koreksi=3", 400)
 	get("next/3273", 200)
 	now := time.Date(2026, 12, 31, 16, 0, 0, 0, time.UTC)
 	next, err := service.NextPrayer("3273", now, service.Auto)

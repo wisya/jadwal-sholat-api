@@ -634,7 +634,7 @@
           "Jadwal"
         ],
         "summary": "Estimasi Hijriah",
-        "description": "Kalender tabular sipil berdasarkan tanggal Masehi. Dapat berbeda dari hasil rukyat.",
+        "description": "Umm al-Qura dengan penyesuaian Indonesia bila tersedia berdasarkan tanggal Masehi. Dapat berbeda dari hasil rukyat.",
         "parameters": [
           {
             "name": "tanggal",
@@ -645,6 +645,12 @@
               "type": "string"
             },
             "in": "path"
+          },
+          {
+            "name": "koreksi",
+            "in": "query",
+            "description": "Koreksi tanggal Hijriah dalam hari",
+            "schema": {"type": "integer", "minimum": -2, "maximum": 2, "default": 0}
           }
         ],
         "responses": {
@@ -661,7 +667,7 @@
                   "data": {
                     "hijriah": "1447-07-26",
                     "masehi": "2026-01-15",
-                    "metode": "estimasi tabular sipil"
+                    "metode": "Umm al-Qura Indonesia"
                   }
                 }
               }

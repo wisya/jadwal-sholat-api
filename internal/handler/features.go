@@ -71,10 +71,23 @@ func Next(w http.ResponseWriter, r *http.Request) {
 func Hijri(w http.ResponseWriter, r *http.Request) {
 	day := r.PathValue("tanggal")
 	date, err := time.Parse(time.DateOnly, day)
-	hijri, valid := service.CivilHijri(date)
+	q, ok := queryParams(w, r)
+	if !ok {
+		return
+	}
+	shift := 0
+	if values, found := q["koreksi"]; found {
+		n, e := strconv.Atoi(values[0])
+		if len(values) != 1 || e != nil || n < -2 || n > 2 {
+			scheduleError(w, service.ErrInvalidPeriod)
+			return
+		}
+		shift = n
+	}
+	hijri, method, valid := service.Hijri(date.AddDate(0, 0, shift))
 	if err != nil || !valid {
 		scheduleError(w, service.ErrInvalidPeriod)
 		return
 	}
-	scheduleJSON(map[string]string{"masehi": day, "hijriah": hijri, "metode": "estimasi tabular sipil"}).serve(w, r, "public, max-age=86400")
+	scheduleJSON(map[string]string{"masehi": day, "hijriah": hijri, "metode": method}).serve(w, r, "public, max-age=3600")
 }

@@ -192,7 +192,7 @@ Parameter `method=auto` untuk ID kota memilih arsip setiap bulan yang tersedia d
 | `/kota/terdekat?lat=-6.92&lng=107.61` | Titik acuan terdekat dan jarak garis besar dalam km, tanpa penentuan batas wilayah |
 | `/next/3273?method=auto` | Sholat wajib berikutnya dan detik tersisa, termasuk Subuh besok setelah Isya |
 | `/kiblat?lat=-6.92&lng=107.61` | Azimut lingkaran besar dari utara sejati searah jarum jam menuju Ka'bah |
-| `/hijriah/2026-01-15` | Estimasi kalender Islam sipil tabular, berganti pada tanggal sipil dan dapat berbeda dari rukyat |
+| `/hijriah/2026-01-15` | Umm al-Qura 1400–1500 H dengan penyesuaian Indonesia bila tersedia, estimasi tabular di luar rentang, berganti tengah malam dan dapat berbeda dari rukyat |
 
 Untuk informasi ETag dan pengukuran handler, lihat [laporan performa](docs/performa.md).
 
@@ -249,3 +249,5 @@ Periksa dengan `python3 tools/seo.py` sebelum mengemas situs. Gambar berbagi
 `preview.jpg` berada di direktori yang ditentukan oleh `assets` dalam konfigurasi.
 Setelah deploy, periksa URL publik dengan Inspeksi URL Google Search Console
 dan kirim `/sitemap.xml` pada properti domain yang sesuai.
+
+Panduan [pembaruan kalender setelah sidang isbat](calendar/README.md). Parameter `koreksi` di endpoint Hijriah menerima −2 sampai 2 hari.

@@ -1,0 +1,65 @@
+name: Sync Indonesian Hijri calendar
+on:
+  push:
+    branches: [main]
+    paths:
+      - calendar/decisions.json
+      - calendar/ummalqura.txt
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Open pull requests for changed calendars
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: calendar-sync
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    if: github.ref == 'refs/heads/main' && github.repository == 'wisya/jadwal-sholat-api'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: jadwal-sholat-api
+          persist-credentials: false
+      - name: Validate decisions and fetch sibling repositories
+        env:
+          GH_TOKEN: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+        run: |
+          python3 -B jadwal-sholat-api/tools/test_calendar_release.py
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set CALENDAR_SYNC_TOKEN per calendar/README.md"
+            exit 1
+          fi
+          for target in web masjid kotlin watchface-garmin; do
+            repo="jadwal-sholat-$target"
+            git -c credential.helper='!gh auth git-credential' clone --depth 1 --branch main "https://github.com/wisya/$repo.git" "$repo"
+          done
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: jadwal-sholat-api/go.mod
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Generate and test offline calendars
+        run: |
+          python3 jadwal-sholat-api/tools/calendar_release.py --write
+          python3 jadwal-sholat-api/tools/calendar_release.py
+          (cd jadwal-sholat-api && go test ./...)
+          (cd jadwal-sholat-masjid && node tests/hijri.cjs)
+          if ! git -C jadwal-sholat-web diff --quiet -- js/city-calendar.js; then
+            (cd jadwal-sholat-web && python3 tools/seo.py --write && python3 tools/seo.py)
+          fi
+          bash jadwal-sholat-api/tools/calendar_pr.sh
+      - name: Open calendar pull requests
+        if: github.event_name == 'push' || inputs.publish
+        env:
+          GH_TOKEN: ${{ secrets.CALENDAR_SYNC_TOKEN }}
+        run: bash jadwal-sholat-api/tools/calendar_pr.sh --publish
